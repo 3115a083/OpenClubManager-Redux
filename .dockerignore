@@ -17,3 +17,5 @@ release-assets
 club/schemas/*.xsd
 club/schemas/*.download
 SEPA-XML-Generator-main.zip
+
+private-receipts/

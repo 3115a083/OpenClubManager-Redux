@@ -1,6 +1,7 @@
 from django.utils.translation import gettext_lazy
 from datetime import date
 from django import forms
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
 from .models import *
@@ -85,6 +86,8 @@ class InviteForm(ScopedForm):
         super().__init__(*args, **kwargs)
         self.fields['member'].queryset = self.fields['member'].queryset.filter(user__isnull=True)
         if self.request.role != 'admin': self.fields['role'].choices = [('member', gettext_lazy('Mitglied')), ('trainer', gettext_lazy('Gruppenleitung'))]
+        if not settings.REDUX_MEMBER_PORTAL:
+            self.fields['role'].choices = [c for c in self.fields['role'].choices if c[0] != 'member']
 
 class ProfileForm(ScopedForm):
     class Meta:

@@ -139,7 +139,7 @@ def sha256(path):
 
 
 class Stack:
-    def __init__(self, env_file, project, compose_file=ROOT / 'compose.yaml'):
+    def __init__(self, env_file, project, compose_file=ROOT / 'compose.legacy.yaml'):
         if not re.fullmatch(r'openclubmanager-prod(?:-[a-z0-9-]+)?', project):
             raise OperationError(_('Für Produktion einen eigenen Projektnamen %(project)s verwenden.') % {'project': 'openclubmanager-prod[-NAME]'})
         self.project, self.env_file = project, env_file.absolute()

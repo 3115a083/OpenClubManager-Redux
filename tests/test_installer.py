@@ -53,7 +53,7 @@ class InstallerTests(unittest.TestCase):
                 path.write_text(text)
                 # Compose parsing is usable without a running Docker daemon.
                 if cli.shutil.which('docker'):
-                    result = subprocess.run(['docker', 'compose', '--env-file', str(path), '-f', str(ROOT / 'compose.yaml'), 'config', '--format', 'json'], capture_output=True, env=cli.ops.child_env({}))
+                    result = subprocess.run(['docker', 'compose', '--env-file', str(path), '-f', str(ROOT / 'compose.legacy.yaml'), 'config', '--format', 'json'], capture_output=True, env=cli.ops.child_env({}))
                     self.assertEqual(result.returncode, 0, 'Compose could not parse the generated synthetic configuration')
                     parsed = json.loads(result.stdout)
                     # `config` escapes dollar signs so its output can be reused as Compose YAML.

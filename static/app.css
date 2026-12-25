@@ -27,3 +27,13 @@ th[aria-sort="ascending"] .sort-button,th[aria-sort="descending"] .sort-button{c
 [dir="rtl"] input:is([type="email"], [type="url"], [name="iban"], [name="bic"], [autocomplete="one-time-code"]) {
   direction: ltr;
 }
+
+/* Redux finance extensions, responsive without inline scripts/styles. */
+.button-row{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.table-wrap{overflow-x:auto;max-width:100%}
+.table-wrap table{width:100%;border-collapse:collapse;white-space:normal}
+.table-wrap th,.table-wrap td{padding:.65rem .6rem;text-align:start;border-bottom:1px solid var(--border,#d8dfe5);font-variant-numeric:tabular-nums}
+.table-wrap td form{display:inline-block}
+.record-form p{display:flex;flex-direction:column;gap:.35rem}
+.record-form select[multiple]{min-height:8rem}
+.record-form input,.record-form select,.record-form textarea{max-width:100%}

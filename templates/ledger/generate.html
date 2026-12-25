@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% load i18n %}{% block content %}
+<h1>{{ title }}</h1><section class="panel"><form method="post" class="record-form">{% csrf_token %}{{ form.as_p }}<button class="button secondary">{% translate 'Vorschau' %}</button>
+{% if rows != None %}<h2>{% translate 'Vorschau' %} ({{ rows|length }})</h2><div class="table-wrap"><table><thead><tr><th>{% translate 'Mitglied' %}</th><th>{% translate 'Fällig am' %}</th><th>{% translate 'Betrag' %}</th></tr></thead><tbody>{% for member,period,due,amount in rows %}<tr><td>{{ member }}</td><td>{{ due }}</td><td>{{ amount }} €</td></tr>{% empty %}<tr><td colspan="3">{% translate 'Keine neuen Beiträge.' %}</td></tr>{% endfor %}</tbody></table></div>{% if rows %}<input type="hidden" name="fingerprint" value="{{ fingerprint }}"><button name="confirm" value="yes" class="button primary">{% translate 'Beiträge verbindlich erzeugen' %}</button>{% endif %}{% endif %}</form></section>
+{% endblock %}

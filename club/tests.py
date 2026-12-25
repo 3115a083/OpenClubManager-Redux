@@ -267,7 +267,7 @@ class SecurityTests(TestCase):
                 focused = fromstring(response.content).xpath('//*[@autofocus]')
                 self.assertEqual([(node.tag, node.get('name')) for node in focused], [('input', expected)])
 
-    def test_failed_login_retains_escaped_inputs_without_persisting_them(self):
+    def test_failed_login_retains_email_without_echoing_password(self):
         from html.parser import HTMLParser
         class Inputs(HTMLParser):
             def __init__(self): super().__init__(); self.values = {}
@@ -279,7 +279,7 @@ class SecurityTests(TestCase):
         for attempt in range(6):
             response = self.client.post('/anmelden/', entered)
             parser = Inputs(); parser.feed(response.content.decode())
-            self.assertEqual(parser.values, entered)
+            self.assertEqual(parser.values, {"email":entered["email"],"password":""})
             self.assertNotContains(response, 'onfocus="alert(1)')
             self.assertIn('no-store', response['Cache-Control'])
             self.assertNotIn('_auth_user_id', self.client.session)

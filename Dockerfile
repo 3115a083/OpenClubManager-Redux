@@ -4,8 +4,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && groupadd --gid 10001 app && useradd --uid 10001 --gid app --no-create-home app
 COPY --chown=app:app . .
-RUN python scripts/fetch_sepa_schema.py
-RUN mkdir -p /app/staticfiles && chown app:app /app/staticfiles && chmod +x /app/scripts/entrypoint.sh
+RUN mkdir -p /app/staticfiles /data/receipts && chown app:app /app/staticfiles /data/receipts && chmod 700 /data/receipts && chmod +x /app/scripts/entrypoint.sh
 USER 10001:10001
 EXPOSE 8000
 ENTRYPOINT ["/app/scripts/entrypoint.sh"]

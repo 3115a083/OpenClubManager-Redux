@@ -47,6 +47,6 @@ def render_pdf(sections, title):
                 writer.end_page()
         writer.close()
         with pymupdf.open(stream=buffer.getvalue(), filetype='pdf') as document:
-            document.set_metadata({'title': title, 'author': 'OpenClubManager'})
+            document.set_metadata({'title': title, 'author': 'OpenClubManager Redux'})
             document.subset_fonts()
             return document.tobytes(garbage=4, deflate=True)

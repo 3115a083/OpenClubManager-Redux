@@ -20,8 +20,9 @@ class SecurityMiddleware:
                 verified = Passkey.objects.filter(pk=key_id, user=request.user).exists()
                 needs_reauthentication = not verified
             else:
-                has_totp = TwoFactor.objects.filter(user=request.user, enabled=True).exists()
-                verified = has_totp and request.session.get('mfa_verified')
+                factor = TwoFactor.objects.filter(user=request.user, enabled=True).first()
+                has_totp = bool(factor)
+                verified = has_totp and request.session.get("mfa_generation") == str(factor.generation)
                 needs_reauthentication = not verified and (has_totp or request.user.passkeys.exists())
             if needs_reauthentication and request.path != '/abmelden/':
                 logout(request)
@@ -36,6 +37,14 @@ class SecurityMiddleware:
             safe_paths = ('/konto/', '/abmelden/', '/verein-wechseln/', '/static/', '/healthz/', '/sprache/')
             if settings.REQUIRE_PRIVILEGED_MFA and request.role and request.role != 'member' and not request.path.startswith(safe_paths) and not verified:
                 return redirect('account')
+        path=request.path
+        if not settings.REDUX_LEGACY_FINANCE and (path.startswith("/bank/") or path.startswith("/beitraege/") or path.startswith("/beitragsarten/")):
+            from django.http import Http404
+            from django.http import HttpResponseNotFound
+            return HttpResponseNotFound()
+        if not settings.REDUX_MEMBER_PORTAL and (path.startswith("/mein-mitglied/") or (request.role=="member" and not path.startswith(safe_paths))):
+            from django.http import HttpResponseForbidden
+            return HttpResponseForbidden()
         response = self.get_response(request)
         response['Content-Security-Policy'] = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         response['Permissions-Policy'] = 'camera=(), microphone=(), geolocation=()'

@@ -28,7 +28,7 @@ class ClubLogo(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
 class Access(models.Model):
-    ROLES = [('admin', gettext_lazy('Administration')), ('board', gettext_lazy('Vorstand')), ('treasurer', gettext_lazy('Kassenwart/in')), ('secretary', gettext_lazy('Schriftführer/in')), ('trainer', gettext_lazy('Gruppenleitung')), ('member', gettext_lazy('Mitglied'))]
+    ROLES = [('admin', gettext_lazy('Administration')), ('board', gettext_lazy('Vorstand')), ('treasurer', gettext_lazy('Kassenwart/in')), ('secretary', gettext_lazy('Schriftführer/in')), ('trainer', gettext_lazy('Gruppenleitung')), ('member', gettext_lazy('Mitglied')), ('auditor', gettext_lazy('Kassenprüfung'))]
     club = models.ForeignKey(Club, on_delete=models.CASCADE)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     role = models.CharField(gettext_lazy('Rolle'), max_length=20, choices=ROLES, default='member')
@@ -75,7 +75,7 @@ class Group(Scoped):
 
 class Audience(Scoped):
     audience_role = models.CharField(gettext_lazy('Zielgruppe'), max_length=20, choices=[('', gettext_lazy('Alle Mitglieder'))] + Access.ROLES, blank=True)
-    group = models.ForeignKey(Group, on_delete=models.SET_NULL, null=True, blank=True)
+    group = models.ForeignKey(Group, on_delete=models.PROTECT, null=True, blank=True)
     class Meta: abstract = True
 
 class Event(Audience):
@@ -387,6 +387,7 @@ class Throttle(models.Model):
     window = models.DateTimeField(default=timezone.now)
 
 class TwoFactor(models.Model):
+    generation = models.UUIDField(default=uuid.uuid4,editable=False)
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     secret = models.BinaryField()
     enabled = models.BooleanField(default=False)

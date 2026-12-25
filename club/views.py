@@ -72,6 +72,8 @@ def _finish_password_login(request, user, *, verified_totp):
     login(request, user, backend='club.auth.EmailBackend')
     request.session['login_time'] = int(time.time())
     request.session['mfa_verified'] = verified_totp
+    factor = TwoFactor.objects.filter(user=user,enabled=True).first() if verified_totp else None
+    request.session['mfa_generation'] = str(factor.generation) if factor else ''
     clear_throttle('login-email', user.get_username())
     audit(request, gettext_noop('Anmeldung'))
     return redirect('dashboard')
@@ -87,12 +89,12 @@ def signin(request):
     focus_field = None
     # Keep failed input only in this response, never in the session or audit log.
     entered = {field: request.POST.get(field, '')[:limit] if request.method == 'POST' else ''
-        for field, limit in (('email', 254), ('password', 128))}
+        for field, limit in (('email', 254),)}
     if request.method == 'POST':
         focus_field = 'email' if request.POST.get('focus_field') == 'email' else 'password'
         email = request.POST.get('email', '').strip().lower()[:254]
-        blocked_account = throttle('login-email', email)
         blocked_ip = throttle('login-ip', request.META.get('REMOTE_ADDR', ''), limit=60)
+        blocked_account = False if blocked_ip else throttle('login-email', email)
         if blocked_account or blocked_ip:
             error = gettext_lazy('Zu viele Anmeldeversuche. Bitte versuche es in 15 Minuten erneut.')
         else:
@@ -163,7 +165,12 @@ def signup(request):
             form.add_error(None, gettext_lazy('Zu viele Versuche. Bitte später erneut versuchen.'))
         elif form.is_valid():
             with transaction.atomic():
-                invite = Invite.objects.select_for_update().filter(token_hash=hashlib.sha256(form.cleaned_data['token'].encode()).hexdigest(), used_at__isnull=True, revoked=False, expires__gt=timezone.now()).first()
+                criteria = dict(token_hash=hashlib.sha256(form.cleaned_data['token'].encode()).hexdigest(), used_at__isnull=True, revoked=False, expires__gt=timezone.now())
+                invite = Invite.objects.filter(**criteria).first()
+                if invite:
+                    Club.objects.select_for_update().get(pk=invite.club_id)
+                    invite = Invite.objects.select_for_update().filter(**criteria).first()
+                if invite and invite.role == 'member' and not settings.REDUX_MEMBER_PORTAL: invite = None
                 if not invite: form.add_error(None, gettext_lazy('Diese Einladung ist ungültig, abgelaufen oder wurde bereits verwendet.'))
                 else:
                     User = get_user_model()
@@ -209,6 +216,12 @@ def password_reset(request):
 @club_required
 def dashboard(request):
     today = timezone.localdate()
+    if not settings.REDUX_LEGACY_FINANCE and request.role=="auditor":
+        return redirect("redux_finance")
+    from ledger.services import summary
+    from ledger.models import Preferences
+    redux_summary=summary(request.club,today.year) if request.role in FINANCE and not settings.REDUX_LEGACY_FINANCE else None
+    pref=Preferences.objects.filter(club=request.club,user=request.user).first()
     members = Member.objects.filter(club=request.club)
     events = audience(request, Event.objects.filter(club=request.club, starts__gte=timezone.now()))
     tasks = scoped(request, 'aufgaben').exclude(status='done')
@@ -223,7 +236,7 @@ def dashboard(request):
                 except ValueError: next_date = today.replace(year=today.year + 1, month=2, day=28)
             birthdays.append({'member': member, 'date': next_date, 'age': next_date.year - member.birthday.year})
         birthdays.sort(key=lambda b: b['date'])
-    return render(request, 'club/dashboard.html', {'active': 'dashboard', 'today': today, 'member_count': members.exclude(status='left').count() if request.role in MANAGERS else own_members(request).count(), 'new_members': members.filter(joined__gte=today - timedelta(days=30)).count() if request.role in MANAGERS else None, 'event_count': events.count(), 'task_count': tasks.count(), 'open_amount': payments.filter(paid_on=None).aggregate(total=Sum('amount'))['total'] or Decimal(0), 'paid_amount': payments.exclude(paid_on=None).aggregate(total=Sum('amount'))['total'] or Decimal(0), 'next_event': events.first(), 'events': events, 'tasks': tasks, 'news': audience(request, News.objects.filter(club=request.club)), 'birthdays': birthdays, 'own_members': own_members(request)})
+    return render(request, 'club/dashboard.html', {'active': 'dashboard', 'today': today, 'member_count': members.exclude(status='left').count() if request.role in MANAGERS else own_members(request).count(), 'new_members': members.filter(joined__gte=today - timedelta(days=30)).count() if request.role in MANAGERS else None, 'event_count': events.count(), 'task_count': tasks.count(), 'widgets':pref.widgets if pref else ['members','events','tasks','finance','news'], 'open_amount': redux_summary['open'] if redux_summary else (payments.filter(paid_on=None).aggregate(total=Sum('amount'))['total'] or Decimal(0)), 'paid_amount': redux_summary['balance'] if redux_summary else (payments.exclude(paid_on=None).aggregate(total=Sum('amount'))['total'] or Decimal(0)), 'next_event': events.first(), 'events': events, 'tasks': tasks, 'news': audience(request, News.objects.filter(club=request.club)), 'birthdays': birthdays, 'own_members': own_members(request)})
 
 ACTIVE = {'mitglieder': 'members', 'familien': 'family', 'gruppen': 'groups', 'termine': 'events', 'news': 'news', 'aufgaben': 'tasks', 'dienste': 'shifts', 'protokolle': 'minutes', 'beitraege': 'finance', 'beitragsarten': 'finance'}
 
@@ -269,7 +282,10 @@ def detail(request, key, pk):
         context['response_members'] = [{'member': m, 'response': RSVP.objects.filter(event=obj, member=m).first()} for m in own_members(request)]
         context['response_counts'] = {s: obj.responses.filter(status=s).count() for s in ('yes', 'maybe', 'no')}
         if request.role in MANAGERS: context['responses'] = obj.responses.select_related('member')
-    if key == 'mitglieder': context['history'] = Audit.objects.filter(club=request.club, object_type='Member', object_id=str(obj.pk)).select_related('actor')
+    if key == 'mitglieder':
+        context['history'] = Audit.objects.filter(club=request.club, object_type='Member', object_id=str(obj.pk)).select_related('actor')
+        from ledger.models import CustomValue
+        fields.extend({'label': v.field.name,'value': v.value,'long':False} for v in CustomValue.objects.filter(club=request.club,member=obj,field__active=True).select_related('field'))
     if key == 'familien': context['family_members'] = obj.members.all()
     if key == 'protokolle': context['minute_tasks'] = Task.objects.filter(club=request.club, minutes=obj) if request.role in MANAGERS else Task.objects.filter(club=request.club, minutes=obj, assignee=request.user)
     return render(request, 'club/detail.html', context)
@@ -447,13 +463,14 @@ def revoke_invite(request, pk):
 def access_role(request, pk):
     if request.role != 'admin': raise Http404
     role = request.POST.get('role')
-    if role not in dict(Access.ROLES): raise Http404
+    if role not in dict(Access.ROLES) or role == 'member' and not settings.REDUX_MEMBER_PORTAL: raise Http404
     with transaction.atomic():
         Club.objects.select_for_update().get(pk=request.club.pk)
         obj = get_object_or_404(Access.objects.select_for_update(), pk=pk, club=request.club)
         if obj.role == 'admin' and role != 'admin' and Access.objects.filter(club=request.club, role='admin').count() == 1:
             messages.error(request, gettext_lazy('Der letzte Administrationszugang muss erhalten bleiben.'))
         else:
+            Invite.objects.filter(club=request.club,email__iexact=obj.user.email,used_at__isnull=True).update(revoked=True)
             obj.role = role; obj.save(update_fields=['role']); audit(request, gettext_noop('Zugangsrolle geändert'), obj); messages.success(request, gettext_lazy('Rolle gespeichert.'))
     return redirect('settings')
 
@@ -469,6 +486,7 @@ def revoke_access(request, pk):
                 messages.error(request, gettext_lazy('Der letzte Administrationszugang muss erhalten bleiben.'))
             else:
                 audit(request, gettext_noop('Vereinszugang entzogen'), access)
+                Invite.objects.filter(club=request.club,email__iexact=access.user.email,used_at__isnull=True).update(revoked=True)
                 access.delete()
                 messages.success(request, gettext_lazy('Der Vereinszugang ist beendet. Das persönliche Konto und die Vereinsdaten bleiben erhalten.'))
                 return redirect('settings' if access.user_id != request.user.pk else 'clubs')
@@ -506,6 +524,7 @@ def _account(request):
             secret = cipher().decrypt(bytes(mfa.secret)).decode()
             if pyotp.TOTP(secret).verify(request.POST.get('otp', ''), valid_window=1):
                 mfa.enabled = True
+                mfa.generation = uuid.uuid4()
                 totp = pyotp.TOTP(secret)
                 step = int(time.time()) // 30
                 code = request.POST.get('otp', '')
@@ -514,6 +533,7 @@ def _account(request):
                 PasskeyChallenge.objects.filter(user=request.user).delete()
                 request.session.cycle_key()
                 request.session['mfa_verified'] = True
+                request.session['mfa_generation'] = str(mfa.generation)
                 audit(request, gettext_noop('Zwei-Faktor-Anmeldung aktiviert')); messages.success(request, gettext_lazy('Zwei-Faktor-Anmeldung ist jetzt aktiv.')); return redirect('account')
             messages.error(request, gettext_lazy('Der Code ist ungültig. Bitte erneut versuchen.'))
         elif request.POST.get('action') == 'disable-mfa' and mfa and mfa.enabled:

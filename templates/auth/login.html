@@ -16,7 +16,7 @@
     </div>
     <div class="field">
       <label for="password">{% translate 'Passwort' %}</label>
-      <input type="password" id="password" name="password" value="{{ entered.password }}" autocomplete="current-password" maxlength="128" {% if focus_field == 'password' %}autofocus aria-describedby="login-error" {% endif %}required>
+      <input type="password" id="password" name="password" autocomplete="current-password" maxlength="128" {% if focus_field == 'password' %}autofocus aria-describedby="login-error" {% endif %}required>
     </div>
     <button class="button primary full-width">{% translate 'Anmelden' %}</button>
   </form>

@@ -104,3 +104,25 @@ LOGGING = {
         'django.security': {'handlers': ['discard'], 'propagate': False},
     },
 }
+
+# Redux defaults. Legacy banking is only retained for explicitly enabled data migration.
+INSTALLED_APPS += ["ledger"]
+REDUX_MEMBER_PORTAL = os.environ.get("REDUX_MEMBER_PORTAL", "0") == "1"
+REDUX_LEGACY_FINANCE = os.environ.get("REDUX_LEGACY_FINANCE", "0") == "1"
+REDUX_API_ENABLED = os.environ.get("REDUX_API_ENABLED", "0") == "1"
+REDUX_RECEIPT_ROOT = os.environ.get("REDUX_RECEIPT_ROOT", str(BASE_DIR / "private-receipts"))
+REDUX_UPLOAD_LIMIT = 10 * 1024 * 1024
+REDUX_WEBHOOK_URL = os.environ.get("REDUX_WEBHOOK_URL", "")
+REDUX_WEBHOOK_SECRET = os.environ.get("REDUX_WEBHOOK_SECRET", "")
+REDUX_PAPERLESS_URL = os.environ.get("REDUX_PAPERLESS_URL", "")
+REDUX_PAPERLESS_TOKEN = os.environ.get("REDUX_PAPERLESS_TOKEN", "")
+REDUX_SMTP = os.environ.get("REDUX_SMTP", "0") == "1"
+REDUX_AUTO_REPORT = os.environ.get("REDUX_AUTO_REPORT","1") == "1"
+from urllib.parse import urlsplit
+for url in (REDUX_WEBHOOK_URL,REDUX_PAPERLESS_URL):
+    if url:
+        parsed=urlsplit(url)
+        if parsed.scheme not in ("http","https") or not parsed.hostname or parsed.username or parsed.password or parsed.fragment or parsed.query:
+            raise ImproperlyConfigured("Invalid Redux integration URL.")
+if REDUX_WEBHOOK_URL and len(REDUX_WEBHOOK_SECRET)<32:
+    raise ImproperlyConfigured("Set a webhook signing secret with at least 32 characters.")

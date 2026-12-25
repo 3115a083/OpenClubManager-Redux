@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, include
 from club.language import change_language
 from django.contrib.auth import views as auth_views
 from club import views
@@ -8,6 +8,7 @@ from club import passkey_views
 from club.installation import installation
 
 urlpatterns = [
+    path("", include("ledger.urls")),
     path('einrichten/', installation, name='installation'),
     path('sprache/', change_language, name='set_language'),
     path('', views.dashboard, name='dashboard'),

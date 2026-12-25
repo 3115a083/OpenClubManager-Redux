@@ -29,7 +29,7 @@ def audience(request, queryset):
 def scoped(request, key):
     if key not in RESOURCES: raise Http404
     model, _, _, readers, _ = RESOURCES[key]
-    if request.role not in readers: raise Http404
+    if request.role not in readers or request.role == "auditor": raise Http404
     qs = model.objects.filter(club=request.club)
     if model in (Event, News): return audience(request, qs)
     if model == Minutes and request.role not in MANAGERS: return qs.exclude(status='draft')

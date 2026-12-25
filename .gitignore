@@ -18,3 +18,5 @@ release.json
 release-assets/
 club/schemas/*.xsd
 club/schemas/*.download
+
+private-receipts/

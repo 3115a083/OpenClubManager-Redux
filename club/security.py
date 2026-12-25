@@ -27,6 +27,11 @@ def cipher():
 
 def audit(request, action, obj=None, club=None):
     Audit.objects.create(club=club or getattr(request, 'club', None), actor=request.user if request.user.is_authenticated else None, action=action, object_type=type(obj).__name__ if obj else '', object_id=str(obj.pk) if obj else '')
+    from django.conf import settings
+    from .models import Member, Event, Task, Minutes
+    if settings.REDUX_WEBHOOK_URL and isinstance(obj,(Member,Event,Task,Minutes)):
+        from ledger.models import Outbox
+        Outbox.objects.create(club=obj.club,topic=type(obj).__name__.lower()+".changed",object_id=obj.pk)
 
 def throttle(namespace, value, limit=5, seconds=900):
     key = hashlib.sha256((namespace + ':' + value.lower()).encode()).hexdigest()

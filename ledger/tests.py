@@ -1,0 +1,97 @@
+from datetime import date,timedelta
+from decimal import Decimal
+import hashlib
+import tempfile
+import uuid
+from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase,override_settings
+from django.utils import timezone
+from club.models import Club,Access,Member,Event
+from .models import *
+from .services import *
+
+@override_settings(STORAGES={"default":{"BACKEND":"django.core.files.storage.FileSystemStorage"},"staticfiles":{"BACKEND":"django.contrib.staticfiles.storage.StaticFilesStorage"}},REDUX_API_ENABLED=True,REDUX_LEGACY_FINANCE=False,REDUX_MEMBER_PORTAL=False,REQUIRE_PRIVILEGED_MFA=False)
+class LedgerTest(TestCase):
+    def setUp(self):
+        self.club=Club.objects.create(name="Club A")
+        self.other=Club.objects.create(name="Club B")
+        self.user=get_user_model().objects.create_user(username="treasurer",email="a@example.net",password="test-only-secret")
+        self.access=Access.objects.create(club=self.club,user=self.user,role="treasurer")
+        self.account=Account.objects.create(club=self.club,name="Cash")
+        self.foreign=Account.objects.create(club=self.other,name="Other")
+        self.member=Member.objects.create(club=self.club,first_name="Ada",last_name="Test",number="1",joined=date(2020,1,1))
+        self.tariff=Tariff.objects.create(club=self.club,name="Annual",amount=Decimal("100"))
+        self.year=timezone.localdate().year
+        self.client.force_login(self.user)
+        self.tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.override=override_settings(REDUX_RECEIPT_ROOT=self.tmp.name);self.override.enable();self.addCleanup(self.override.disable)
+    def demand(self):
+        rows=planned_demands(self.club,self.year,self.tariff)
+        generate(self.club,self.user,self.year,self.tariff,fingerprint(rows))
+        return Demand.objects.get(club=self.club)
+    def entry(self,**kwargs):
+        data=dict(request_id=uuid.uuid4(),kind="income",account=self.account,amount=Decimal("20.00"),date=timezone.localdate(),text="Test")
+        data.update(kwargs);return book(self.club,self.user,**data)
+    def test_partial_dues_and_reverse(self):
+        d=self.demand()
+        e=self.entry(kind="payment",allocations=[(d,Decimal("20"))])
+        self.assertEqual(outstanding(d),Decimal("80"))
+        reverse(self.club,self.user,e,uuid.uuid4())
+        self.assertEqual(outstanding(d),Decimal("100"))
+        self.assertEqual(summary(self.club,self.year)["balance"],0)
+        with self.assertRaises(ValidationError):reverse(self.club,self.user,e,uuid.uuid4())
+    def test_tenant_closed_idempotent(self):
+        with self.assertRaises(ValidationError):self.entry(account=self.foreign)
+        key=uuid.uuid4();self.entry(request_id=key)
+        with self.assertRaises(ValidationError):self.entry(request_id=key)
+        Year.objects.create(club=self.club,year=self.year,closed_at=timezone.now())
+        with self.assertRaises(ValidationError):self.entry()
+    def test_tariff_selection(self):
+        alternate=Tariff.objects.create(club=self.club,name="Reduced",amount=Decimal("50"),applies_to_all=False)
+        Assignment.objects.create(club=self.club,member=self.member,tariff=alternate,starts=date(2020,1,1),reduction=Decimal("10"),reason="Test")
+        self.assertEqual(planned_demands(self.club,self.year,self.tariff),[])
+        self.assertEqual(planned_demands(self.club,self.year,alternate)[0][3],Decimal("40"))
+    def test_report_and_views(self):
+        self.entry()
+        for path in ("/","/finanzen/","/finanzen/beitraege/","/verwaltung/accounts/","/dokumente/","/finanzen/buchen/","/finanzen/bericht/csv/","/finanzen/bericht/pdf/","/integrationen/"):
+            r=self.client.get(path)
+            self.assertEqual(r.status_code,200,path)
+            if path.endswith("pdf/"):self.assertTrue(r.content.startswith(b"%PDF-"))
+        r=self.client.post(f"/finanzen/jahr/{self.year}/bericht/")
+        self.assertEqual(r.status_code,302);self.assertEqual(Report.objects.count(),1)
+        self.assertTrue(document_path(Report.objects.first().document).exists())
+    def test_private_docs_and_auditor(self):
+        d=store_document(self.club,SimpleUploadedFile("receipt.pdf",b"%PDF-1.7\n"),"receipt")
+        self.assertEqual(self.client.get(f"/dokumente/{d.pk}/datei/").status_code,200)
+        self.access.role="auditor";self.access.save()
+        self.assertEqual(self.client.get("/finanzen/").status_code,200)
+        self.assertEqual(self.client.get("/finanzen/buchen/").status_code,404)
+        self.assertEqual(self.client.get("/mitglieder/").status_code,404)
+        self.assertEqual(self.client.get("/protokolle/").status_code,404)
+        other_doc=store_document(self.other,SimpleUploadedFile("x.pdf",b"%PDF-1.7\n"),"x")
+        self.assertEqual(self.client.get(f"/dokumente/{other_doc.pk}/datei/").status_code,404)
+    def test_api_proposal_requires_confirmation(self):
+        raw="test-only-token"
+        t=Token.objects.create(club=self.club,user=self.user,digest=hashlib.sha256(raw.encode()).hexdigest(),label="test",write=True,expires=timezone.now()+timedelta(days=1))
+        headers={"HTTP_AUTHORIZATION":"Bearer "+raw}
+        self.assertEqual(self.client.get("/api/v1/accounts/").status_code,401)
+        self.assertEqual(len(self.client.get("/api/v1/accounts/",**headers).json()["accounts"]),1)
+        data={"kind":"expense","account":str(self.account.pk),"amount":"12.50","date":timezone.localdate().isoformat(),"text":"test","method":"cash","request_id":str(uuid.uuid4())}
+        r=self.client.post("/api/v1/proposals/",data,content_type="application/json",**headers)
+        self.assertEqual(r.status_code,201,r.content);self.assertEqual(Entry.objects.count(),0)
+        path=r.json()["confirmation_path"]
+        self.assertEqual(self.client.post("/api/v1/proposals/",data,content_type="application/json",**headers).status_code,200)
+        self.assertEqual(self.client.get(path).status_code,200)
+        self.assertEqual(self.client.post(path,{"action":"approve"}).status_code,302)
+        self.assertEqual(Entry.objects.count(),1)
+        self.client.post(path,{"action":"approve"})
+        self.assertEqual(Entry.objects.count(),1)
+        t.revoked=True;t.save()
+        self.assertEqual(self.client.get("/api/v1/accounts/",**headers).status_code,401)
+    def test_ical_and_dashboard(self):
+        self.assertEqual(self.client.get("/termine/kalender.ics").status_code,200)
+        self.client.post("/dashboard/anpassen/",{"widgets":["finance"]})
+        self.assertEqual(Preferences.objects.get().widgets,["finance"])
