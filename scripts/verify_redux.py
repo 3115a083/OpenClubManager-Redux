@@ -29,8 +29,15 @@ def main():
             denied=run("exec","-T","db","psql","-v","ON_ERROR_STOP=1","-U","openclubmanager","-d","openclubmanager","-c","CREATE ROLE forbidden_qa",check=False)
             assert denied.returncode!=0
             print("Redux stack, PostgreSQL runtime role, proxy and receipt volume verified.")
-        except subprocess.CalledProcessError:
-            print("Redux Compose smoke test failed. Inspect only synthetic test container logs.")
+        except subprocess.CalledProcessError as exc:
+            # The entire stack and all credentials are disposable, synthetic test inputs.
+            log=run("logs","--no-color","--tail","75","db","app","worker","proxy",check=False)
+            diag=(exc.stdout or b"")+(exc.stderr or b"")+log.stdout+log.stderr
+            text=diag.decode(errors="replace")
+            for line in env.read_text().splitlines():
+                key,value=line.split("=",1)
+                if key.endswith("PASSWORD") or key.endswith("KEY"):text=text.replace(value,"[redacted]")
+            print(text[-20000:])
             raise
         finally:
             run("down","-v","--remove-orphans",check=False)
