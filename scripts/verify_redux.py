@@ -43,13 +43,15 @@ from decimal import Decimal
 from django.utils import timezone
 from django.core.files.uploadedfile import SimpleUploadedFile
 from club.models import Club
+from django.contrib.auth import get_user_model
 from ledger.models import Account
 from ledger.services import store_document,book
 import uuid
 c=Club.objects.create(name='Synthetic backup verification')
+actor=get_user_model().objects.create_user(username='synthetic-treasurer',email='synthetic@example.test')
 a=Account.objects.create(club=c,name='Test cash')
 d=store_document(c,SimpleUploadedFile('fixture.pdf',b'%PDF-1.7\\n'), 'Synthetic receipt')
-book(c,None,request_id=uuid.uuid4(),kind='income',account=a,amount=Decimal('12.50'),date=timezone.localdate(),text='Synthetic income',document=d)
+book(c,actor,request_id=uuid.uuid4(),kind='income',account=a,amount=Decimal('12.50'),date=timezone.localdate(),text='Synthetic income',document=d)
 """
             run("exec","-T","app","python",input=fixture.encode())
             dump=run("exec","-T","db","pg_dump","-U","openclubmanager","-d","openclubmanager","-Fc").stdout
