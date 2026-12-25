@@ -142,6 +142,14 @@ def resource(request,key,pk=None):
                     for name in fields:
                         val=form.cleaned_data.get(name)
                         if hasattr(val,"club_id"):scope(request.club,val)
+                    if isinstance(saved,Tariff) and pk and Demand.objects.filter(club=request.club,tariff_id=pk).exists():
+                        original=Tariff.objects.get(pk=pk,club=request.club)
+                        if original.months!=saved.months:raise ValidationError(_("Das Intervall eines verwendeten Tarifs kann nicht geändert werden."))
+                    if isinstance(saved,Assignment):
+                        qs=Assignment.objects.filter(club=request.club,member=saved.member).exclude(pk=saved.pk)
+                        from django.db.models import Q
+                        if saved.ends:qs=qs.filter(starts__lte=saved.ends)
+                        if qs.filter(Q(ends__isnull=True)|Q(ends__gte=saved.starts)).exists():raise ValidationError(_("Beitragszuweisungen dürfen sich nicht überschneiden."))
                     if isinstance(saved,Reimbursement) and not saved.document.financial:raise ValidationError(_("Finanzbeleg erforderlich."))
                     if isinstance(saved,Loan) and saved.returned and saved.returned>timezone.localdate():raise ValidationError(_("Rückgabedatum liegt in der Zukunft."))
                     saved.full_clean();saved.save();log(request.club,request.user,key+".saved",saved)

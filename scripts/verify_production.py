@@ -72,8 +72,16 @@ def main():
                 archive.seek(0)
                 stack.run('exec', '-T', 'app', 'python', '-c',
                     "import sys,tarfile; tarfile.open(fileobj=sys.stdin.buffer,mode='r|').extractall('/tmp/qa-deps',filter='data')", input=archive.read())
-            stack.run('exec', '-T', '-e', 'DJANGO_DEBUG=1', '-e', 'REQUIRE_PRIVILEGED_MFA=0', '-e', 'PYTHONPATH=/tmp/qa-deps',
-                'app', 'python', 'manage.py', 'test', 'club', '--keepdb', '--verbosity', '1')
+            test_result = subprocess.run(stack.prefix + ['exec', '-T', '-e', 'DJANGO_DEBUG=1', '-e', 'REQUIRE_PRIVILEGED_MFA=0',
+                '-e', 'PYTHONPATH=/tmp/qa-deps', 'app', 'python', 'manage.py', 'test', 'club', '--keepdb', '--verbosity', '1'],
+                env=stack.environment, cwd=ROOT, capture_output=True)
+            if test_result.returncode:
+                # Exclusively synthetic fixture tests; redact generated configuration credentials.
+                diagnostic=(test_result.stdout+test_result.stderr).decode(errors='replace')
+                for key in ('DJANGO_SECRET_KEY','POSTGRES_PASSWORD'):
+                    diagnostic=diagnostic.replace(stack.values[key],'[redacted]')
+                print(diagnostic[-25000:], file=sys.stderr)
+                raise ops.OperationError('Legacy PostgreSQL regression failed.')
             print('Anwendungstests mit eingeschränkter PostgreSQL-Rolle und eigener Testdatenbank bestanden.', flush=True)
             fixture = json.loads(stack.run('exec', '-T', 'app', 'python', input=(ROOT / 'tests/production_fixture.py').read_bytes()))
             stack.run('exec', '-T', 'app', 'python', 'manage.py', 'check_production')

@@ -4753,3 +4753,9 @@ msgstr "Financial auditor"
 
 msgid "Kalender exportieren"
 msgstr "Export calendar"
+
+msgid "Das Intervall eines verwendeten Tarifs kann nicht geändert werden."
+msgstr "The interval of a used tariff cannot be changed."
+
+msgid "Beitragszuweisungen dürfen sich nicht überschneiden."
+msgstr "Contribution assignments must not overlap."

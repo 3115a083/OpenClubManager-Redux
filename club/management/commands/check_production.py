@@ -34,12 +34,13 @@ class Command(BaseCommand):
         if not settings.REQUIRE_PRIVILEGED_MFA: problems.append('MFA-Pflicht ist deaktiviert.')
         problems += [str(issue.id) for issue in checks.run_checks(include_deployment_checks=True)
             if issue.level >= checks.WARNING and issue.id != 'security.W021']
-        if settings.EMAIL_BACKEND != 'django.core.mail.backends.smtp.EmailBackend': problems.append('SMTP-Backend ist nicht eingerichtet.')
-        if settings.EMAIL_HOST in ('', 'localhost', '127.0.0.1'): problems.append('SMTP-Host fehlt.')
-        if not (settings.EMAIL_USE_TLS ^ settings.EMAIL_USE_SSL): problems.append('Genau eine SMTP-TLS-Variante ist erforderlich.')
-        from email.utils import parseaddr
-        try: validate_email(parseaddr(settings.DEFAULT_FROM_EMAIL)[1])
-        except ValidationError: problems.append('Absenderadresse ist ungültig.')
+        if settings.REDUX_SMTP or settings.REDUX_LEGACY_FINANCE:
+            if settings.EMAIL_BACKEND != 'django.core.mail.backends.smtp.EmailBackend': problems.append('SMTP-Backend ist nicht eingerichtet.')
+            if settings.EMAIL_HOST in ('', 'localhost', '127.0.0.1'): problems.append('SMTP-Host fehlt.')
+            if not (settings.EMAIL_USE_TLS ^ settings.EMAIL_USE_SSL): problems.append('Genau eine SMTP-TLS-Variante ist erforderlich.')
+            from email.utils import parseaddr
+            try: validate_email(parseaddr(settings.DEFAULT_FROM_EMAIL)[1])
+            except ValidationError: problems.append('Absenderadresse ist ungültig.')
         executor = MigrationExecutor(connection)
         if executor.migration_plan(executor.loader.graph.leaf_nodes()):
             problems.append('Datenbankmigrationen stehen aus.')

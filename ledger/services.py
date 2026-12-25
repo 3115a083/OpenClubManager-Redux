@@ -144,6 +144,7 @@ def planned_demands(club,year,tariff):
     rows=[]
     for member in Member.objects.filter(club=club,status="active"):
         assignments=list(Assignment.objects.filter(club=club,member=member).select_related("tariff").order_by("-starts"))
+        existing=list(Demand.objects.filter(club=club,member=member,period__year=year).select_related("tariff"))
         for month in range(1,13,tariff.months):
             period=date(year,month,1);due=period.replace(day=tariff.due_day)
             if member.joined>add_months(period,tariff.months) or member.joined==add_months(period,tariff.months): continue
@@ -151,7 +152,7 @@ def planned_demands(club,year,tariff):
             if ass and ass.tariff_id!=tariff.pk:continue
             if not ass and not tariff.applies_to_all:continue
             amount=ZERO if ass and ass.exempt else max(ZERO,tariff.amount-(ass.reduction if ass else ZERO))
-            if not Demand.objects.filter(club=club,member=member,tariff=tariff,period=period).exists():
+            if not any(d.period<add_months(period,tariff.months) and period<add_months(d.period,d.tariff.months) for d in existing):
                 rows.append((member,period,due,amount))
     return rows
 

@@ -95,3 +95,62 @@ class LedgerTest(TestCase):
         self.assertEqual(self.client.get("/termine/kalender.ics").status_code,200)
         self.client.post("/dashboard/anpassen/",{"widgets":["finance"]})
         self.assertEqual(Preferences.objects.get().widgets,["finance"])
+    def test_recurring_and_reimbursement(self):
+        day=timezone.localdate()
+        r=Recurrence.objects.create(club=self.club,name="Rent",account=self.account,amount=Decimal("10"),next_date=day)
+        url=f"/finanzen/wiederkehrend/{r.pk}/buchen/"
+        self.client.post(url);self.client.post(url)
+        self.assertEqual(Entry.objects.count(),1)
+        r.refresh_from_db();self.assertGreater(r.next_date,day)
+        doc=store_document(self.club,SimpleUploadedFile("receipt.pdf",b"%PDF-1.7\n"),"receipt")
+        refund=Reimbursement.objects.create(club=self.club,member=self.member,description="Transit",amount=Decimal("5"),document=doc)
+        url=f"/finanzen/auslage/{refund.pk}/"
+        self.client.post(url,{"action":"pay","account":self.account.pk})
+        self.assertEqual(Entry.objects.count(),1)
+        self.client.post(url,{"action":"approve"})
+        self.client.post(url,{"action":"pay","account":self.account.pk})
+        self.client.post(url,{"action":"pay","account":self.account.pk})
+        self.assertEqual(Entry.objects.count(),2)
+        self.assertEqual(summary(self.club,self.year)["expense"],Decimal("15"))
+    def test_budget_and_transfer(self):
+        category=Category.objects.create(club=self.club,name="Event")
+        a=Account.objects.create(club=self.club,name="Cash 2")
+        self.entry(kind="opening",amount=Decimal("100"))
+        self.entry(kind="transfer",target=a,amount=Decimal("20"))
+        self.entry(kind="expense",category=category,amount=Decimal("5"))
+        Budget.objects.create(club=self.club,year=self.year,name="Plan",amount=Decimal("50"),category=category)
+        self.assertEqual(summary(self.club,self.year)["balance"],Decimal("95"))
+        r=self.client.get("/finanzen/");self.assertEqual(r.context["budgets"][0]["remaining"],Decimal("45"))
+    @override_settings(REDUX_WEBHOOK_URL="https://example.invalid/hooks",REDUX_WEBHOOK_SECRET="x"*32,REDUX_AUTO_REPORT=False)
+    def test_webhook_signing_and_worker(self):
+        import hmac
+        from unittest.mock import patch
+        from django.core.management import call_command
+        e=self.entry()
+        with patch("ledger.management.commands.redux_worker.outbound",return_value=b"ok") as send:
+            call_command("redux_worker")
+            call_command("redux_worker")
+            self.assertEqual(send.call_count,1)
+            url,body,headers=send.call_args.args
+            self.assertEqual(headers["X-Redux-Signature"],"sha256="+hmac.new(b"x"*32,body,hashlib.sha256).hexdigest())
+            self.assertIsNotNone(Outbox.objects.get(object_id=e.pk).sent_at)
+    @override_settings(REDUX_PAPERLESS_URL="https://paperless.example.invalid",REDUX_PAPERLESS_TOKEN="fixture")
+    def test_paperless_async_reference(self):
+        from unittest.mock import patch
+        doc=store_document(self.club,SimpleUploadedFile("receipt.pdf",b"%PDF-1.7\n"),"receipt")
+        reference=uuid.uuid4()
+        with patch("ledger.integration.outbound",return_value=('"' + str(reference) + '"').encode()) as upload:
+            self.client.post(f"/dokumente/{doc.pk}/paperless/")
+            self.client.post(f"/dokumente/{doc.pk}/paperless/")
+            self.assertEqual(upload.call_count,1)
+        doc.refresh_from_db();self.assertEqual(doc.paperless_ref,str(reference))
+    def test_inventory_and_custom_fields(self):
+        self.access.role="board";self.access.save()
+        self.assertEqual(self.client.post("/verwaltung/inventory/",{"name":"Tent","number":"1","condition":"good","active":True,"cost":"0"}).status_code,302)
+        item=Inventory.objects.get(club=self.club)
+        payload={"item":str(item.pk),"member":str(self.member.pk),"starts":timezone.localdate().isoformat()}
+        self.assertEqual(self.client.post("/verwaltung/loans/",payload).status_code,302)
+        self.assertEqual(self.client.post("/verwaltung/loans/",payload).status_code,200)
+        field=CustomField.objects.create(club=self.club,name="Test field")
+        CustomValue.objects.create(club=self.club,field=field,member=self.member,value="Visible value")
+        self.assertContains(self.client.get(f"/mitglieder/{self.member.pk}/"),"Visible value")

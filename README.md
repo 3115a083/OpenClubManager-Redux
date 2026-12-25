@@ -21,7 +21,7 @@ OpenClubManager Redux is a self-hosted club-management application with a manual
 
 Keine Bankanbindung oder automatische Abbuchung erforderlich. Mitgliedsanträge, Mitgliedsausweise und Mitgliederportal gehören nicht zum Redux-Workflow. Die übernommenen Legacy-Bank- und Portal-Routen sind standardmäßig deaktiviert. Alte Upstream-Werkzeuge und Datenmodelle bleiben aus Gründen der Herkunft und Regressionstests im Quellcode, sind aber **keine unterstützte Redux-Installationsmethode**.
 
-Redux ist ein vereinfachtes Einnahmen-/Ausgabenjournal, keine zertifizierte Buchhaltungs-, Steuer- oder GoBD-Lösung. EÜR und steuerlich gültige Spendenbescheinigungen sind nicht Bestandteil dieser Beta. Die PDF-Berichte nutzen feste Vorlagen mit Vereinslogo, keinen freien Vorlageneditor.
+Redux ist ein vereinfachtes Einnahmen-/Ausgabenjournal (keine doppelte Buchführung), keine zertifizierte Buchhaltungs-, Steuer- oder GoBD-Lösung. EÜR und steuerlich gültige Spendenbescheinigungen sind nicht Bestandteil dieser Beta. Die PDF-Berichte nutzen feste Vorlagen mit Vereinslogo, keinen freien Vorlageneditor.
 
 ## Installation: Docker Compose / TrueNAS SCALE / Dockge
 
@@ -70,7 +70,7 @@ Die PostgreSQL-Daten und lokalen Belege liegen in getrennten Docker-Volumes. Red
 - Kassenprüfern die Leseberechtigung „Kassenprüfung“ geben.
 - Jahresberichte archivieren und vergangene Geschäftsjahre nach Prüfung abschließen.
 
-Fehlbuchungen werden storniert und durch eine neue Buchung ersetzt. Abgeschlossene Jahre lassen sich nicht über die UI verändern. Die offenen Beiträge beziehen sich auf den heutigen Zahlungsstand des ausgewählten Beitragsjahrs, nicht auf den historischen Stichtag. Wiederkehrende Ausgaben sind Fälligkeitshinweise, keine Bankzahlungen. Auslagenerstattungen werden nach einer Freigabe als manuell ausgezahlte Ausgabe verbucht. Die Jahresautomatik archiviert einmal pro Jahr das Vorjahr, wenn dort Buchungen existieren. Nach Nachbuchungen einen neuen Bericht manuell archivieren; die Automatik schließt kein Jahr.
+Fehlbuchungen werden storniert und durch eine neue Buchung ersetzt. Abgeschlossene Jahre lassen sich nicht über die UI verändern. Beitragszeiträume werden nicht doppelt erzeugt, auch wenn ein neuer Tarif gewählt wird. Das Intervall bereits verwendeter Tarife bleibt unverändert. Die offenen Beiträge beziehen sich auf den heutigen Zahlungsstand des ausgewählten Beitragsjahrs, nicht auf den historischen Stichtag. Wiederkehrende Ausgaben sind Fälligkeitshinweise, keine Bankzahlungen. Auslagenerstattungen werden nach einer Freigabe als manuell ausgezahlte Ausgabe verbucht. Die Jahresautomatik archiviert einmal pro Jahr das Vorjahr, wenn dort Buchungen existieren. Nach Nachbuchungen einen neuen Bericht manuell archivieren; die Automatik schließt kein Jahr.
 
 ## Optionale Integrationen
 

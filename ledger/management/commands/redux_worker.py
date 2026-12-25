@@ -21,7 +21,7 @@ class Command(BaseCommand):
         while True:
             close_old_connections()
             if settings.REDUX_WEBHOOK_URL:
-                for key in Outbox.objects.filter(sent_at__isnull=True,attempts__lt=10).values_list("pk",flat=True)[:50]:
+                for key in Outbox.objects.filter(sent_at__isnull=True,attempts__lt=10).values_list("pk",flat=True)[:10]:
                     with transaction.atomic():
                         event=Outbox.objects.select_for_update().get(pk=key)
                         if event.sent_at or event.attempts>=10:continue

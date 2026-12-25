@@ -15,7 +15,7 @@ issues.
   an authenticated web confirmation. Optional services are disabled by default.
 - Outbound URLs are administrator configuration; do not point them at untrusted
   services. Use TLS outside trusted local networks. No HTTP redirects are followed.
-- Dependencies: sqlparse upgraded to 0.6.1 for CVE-2026-112307. Pillow
+- Dependencies: sqlparse upgraded to 0.6.1 for CVE-2026-112307; MCP updated to 1.30.0 and PyJWT to 2.15.0. The repeated local full dependency scan reported only the Pillow advisory. Pillow
   CVE-2026-137940 had no fix at the time of the local scan. It requires ImageMath
   division/modulo on signed 32-bit image pixels; Redux does not use ImageMath.
   Upload parsing is restricted to explicitly allowed PNG/JPEG formats (club logos
