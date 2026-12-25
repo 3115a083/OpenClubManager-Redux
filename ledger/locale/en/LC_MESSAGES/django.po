@@ -1,0 +1,526 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OpenClubManager Redux\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, python-format
+msgid "%(n)s Beiträge erzeugt."
+msgstr "%(n)s contributions created."
+
+msgid "API-Zugang erstellen"
+msgstr "Create API token"
+
+msgid "API-Zugänge"
+msgstr "API tokens"
+
+msgid "Abgelehnt"
+msgstr "Rejected"
+
+msgid "Ablehnen"
+msgstr "Reject"
+
+msgid "An Paperless senden"
+msgstr "Send to Paperless"
+
+msgid "An Paperless übergeben. Importstatus dort prüfen."
+msgstr "Submitted to Paperless. Check import status there."
+
+msgid "Anfangsbestand bereits erfasst."
+msgstr "Opening balance already recorded."
+
+msgid "Anschaffung am"
+msgstr "Acquired on"
+
+msgid "Anschaffungskosten"
+msgstr "Acquisition cost"
+
+msgid "Art"
+msgstr "Type"
+
+msgid "Ausgabe"
+msgstr "Expense"
+
+msgid "Ausgaben"
+msgstr "Expenses"
+
+msgid "Ausgeliehen am"
+msgstr "Borrowed on"
+
+msgid "Auslagenerstattung"
+msgstr "Expense reimbursement"
+
+msgid "Bar"
+msgstr "Cash"
+
+msgid "Befreit"
+msgstr "Exempt"
+
+msgid "Beitragsermäßigungen und Befreiungen"
+msgstr "Contribution reductions and exemptions"
+
+msgid "Beitragszahlung"
+msgstr "Contribution payment"
+
+msgid "Beitragszeitraum"
+msgstr "Contribution period"
+
+msgid "Beiträge"
+msgstr "Contributions"
+
+msgid "Beiträge erzeugen"
+msgstr "Generate contributions"
+
+msgid "Beiträge verbindlich erzeugen"
+msgstr "Confirm contribution generation"
+
+msgid "Beleg"
+msgstr "Receipt"
+
+msgid "Beleg muss als Finanzbeleg abgelegt sein."
+msgstr "Document must be a financial receipt."
+
+msgid "Beleg-ID"
+msgstr "Receipt ID"
+
+msgid "Belegdatei fehlt oder ist ungültig."
+msgstr "Receipt file is missing or invalid."
+
+msgid "Bereits erstattet."
+msgstr "Already reimbursed."
+
+msgid "Bericht archivieren"
+msgstr "Archive report"
+
+msgid "Beschlossen"
+msgstr "Adopted"
+
+msgid "Beschluss"
+msgstr "Resolution"
+
+msgid "Beschlüsse"
+msgstr "Resolutions"
+
+msgid "Bestätigt"
+msgstr "Confirmed"
+
+msgid "Betrag muss positiv sein und höchstens zwei Nachkommastellen haben."
+msgstr "Amount must be positive with at most two decimal places."
+
+msgid "Bezahlt / befreit"
+msgstr "Paid / exempt"
+
+msgid "Bezeichnung"
+msgstr "Label"
+
+msgid "Bitte einen Grund angeben."
+msgstr "Please provide a reason."
+
+msgid "Buchen"
+msgstr "Post"
+
+msgid "Buchung bereits storniert oder Gegenbuchung."
+msgstr "Entry already reversed or is a reversal."
+
+msgid "Buchung erfassen"
+msgstr "Record transaction"
+
+msgid "Buchung fehlgeschlagen."
+msgstr "Transaction failed."
+
+msgid "Buchung gespeichert."
+msgstr "Transaction saved."
+
+msgid "Buchungsdatum"
+msgstr "Transaction date"
+
+msgid "Buchungsdatum darf nicht in der Zukunft liegen."
+msgstr "Transaction date cannot be in the future."
+
+msgid "Buchungsvorschlag bestätigen"
+msgstr "Confirm transaction proposal"
+
+msgid "Budget"
+msgstr "Budget"
+
+msgid "Budgetplanung"
+msgstr "Budget planning"
+
+msgid "Budgets"
+msgstr "Budgets"
+
+msgid "Dashboard anpassen"
+msgstr "Customize dashboard"
+
+msgid "Dashboard-Elemente"
+msgstr "Dashboard widgets"
+
+msgid "Datei"
+msgstr "File"
+
+msgid "Datei gespeichert."
+msgstr "File saved."
+
+msgid "Datei hochladen"
+msgstr "Upload file"
+
+msgid "Datei wurde verändert."
+msgstr "File has been modified."
+
+msgid "Datei zu groß."
+msgstr "File too large."
+
+msgid "Diese Buchungs-ID wurde bereits verwendet."
+msgstr "This transaction ID has already been used."
+
+msgid "Dieses Geschäftsjahr ist abgeschlossen."
+msgstr "This financial year is closed."
+
+msgid "Dokumente"
+msgstr "Documents"
+
+msgid "Eigene Mitgliedsfelder"
+msgstr "Custom member fields"
+
+msgid "Einnahme"
+msgstr "Income"
+
+msgid "Einnahmen"
+msgstr "Income"
+
+msgid "Eintrag konnte nicht gespeichert werden. Prüfe die Eingaben."
+msgstr "Could not save record. Check your inputs."
+
+msgid "Erinnerung gesendet."
+msgstr "Reminder sent."
+
+msgid "Erinnerung senden"
+msgstr "Send reminder"
+
+msgid "Ermäßigung"
+msgstr "Reduction"
+
+msgid "Ermäßigung übersteigt den Beitrag."
+msgstr "Reduction exceeds contribution."
+
+msgid "Erstatten"
+msgstr "Reimburse"
+
+msgid "Erstattung zuerst freigeben."
+msgstr "Approve reimbursement first."
+
+msgid "Erstellen"
+msgstr "Create"
+
+msgid "Feld"
+msgstr "Field"
+
+msgid "Finanzbeleg"
+msgstr "Financial receipt"
+
+msgid "Finanzbeleg erforderlich."
+msgstr "Financial receipt required."
+
+msgid "Finanzen"
+msgstr "Finances"
+
+msgid "Forderungen (optional, in Auswahlreihenfolge zuordnen)"
+msgstr "Contribution demands (optional, allocated in listed order)"
+
+msgid "Freigeben"
+msgstr "Approve"
+
+msgid "Fällige wiederkehrende Ausgaben"
+msgstr "Due recurring expenses"
+
+msgid "Fälligkeitstag"
+msgstr "Due day"
+
+msgid "Gegenbuchung erstellt."
+msgstr "Reversal created."
+
+msgid "Gegenstand"
+msgstr "Item"
+
+msgid "Geschäftsjahr abgeschlossen"
+msgstr "Financial year closed"
+
+msgid "Geschäftsjahr abschließen"
+msgstr "Close financial year"
+
+msgid "Gespeichert."
+msgstr "Saved."
+
+msgid "Grund"
+msgstr "Reason"
+
+msgid "Gültig ab"
+msgstr "Valid from"
+
+msgid "Gültigkeit (Tage)"
+msgstr "Validity (days)"
+
+msgid "Halbjährlich"
+msgstr "Semiannually"
+
+msgid "Integrationen"
+msgstr "Integrations"
+
+msgid "Intervall (Monate)"
+msgstr "Interval (months)"
+
+msgid "Inventar"
+msgstr "Inventory"
+
+msgid "Inventarnummer"
+msgstr "Inventory number"
+
+msgid "Ist"
+msgstr "Actual"
+
+msgid "Jahresbericht"
+msgstr "Annual report"
+
+msgid "Jährlich"
+msgstr "Annually"
+
+msgid "Kassenbuch"
+msgstr "Cash journal"
+
+msgid "Keine Beiträge vorhanden."
+msgstr "No contributions."
+
+msgid "Keine Buchungen vorhanden."
+msgstr "No transactions."
+
+msgid "Keine Budgets vorhanden."
+msgstr "No budgets."
+
+msgid "Keine Dokumente."
+msgstr "No documents."
+
+msgid "Keine fälligen Ausgaben."
+msgstr "No expenses due."
+
+msgid "Keine neuen Beiträge."
+msgstr "No new contributions."
+
+msgid "Keine offenen Erstattungen."
+msgstr "No outstanding reimbursements."
+
+msgid "Keine offenen Vorschläge."
+msgstr "No pending proposals."
+
+msgid "Konten"
+msgstr "Accounts"
+
+msgid "Konten und Kassen"
+msgstr "Accounts and cash"
+
+msgid "Konto / Kasse"
+msgstr "Account / cash"
+
+msgid "Konto inaktiv."
+msgstr "Account inactive."
+
+msgid "Leihgaben"
+msgstr "Loans"
+
+msgid "Mitgliedsfeldwerte"
+msgstr "Member field values"
+
+msgid "Monatlich"
+msgstr "Monthly"
+
+msgid "Nein"
+msgstr "No"
+
+msgid "Neu"
+msgstr "New"
+
+msgid "Noch keine Konten angelegt."
+msgstr "No accounts created yet."
+
+msgid "Noch nicht fällig."
+msgstr "Not yet due."
+
+msgid ""
+"Nur Beitragszahlungen und Rückerstattungen können Forderungen zugeordnet "
+"werden."
+msgstr "Only contribution payments and refunds can be allocated to demands."
+
+msgid "Nur PDF, JPEG oder PNG erlaubt."
+msgstr "Only PDF, JPEG or PNG allowed."
+
+msgid "Nur vergangene Jahre können abgeschlossen werden."
+msgstr "Only past years can be closed."
+
+msgid "Nächste Fälligkeit"
+msgstr "Next due date"
+
+msgid "Offene Buchungsvorschläge"
+msgstr "Pending transaction proposals"
+
+msgid "Offene Erstattungen"
+msgstr "Outstanding reimbursements"
+
+msgid "Offener Mitgliedsbeitrag"
+msgstr "Outstanding membership contribution"
+
+msgid "Ohne Kategorie"
+msgstr "Uncategorized"
+
+msgid "Ohne Projekt"
+msgstr "No project"
+
+msgid ""
+"Paperless-Übergabe fehlgeschlagen. Importstatus vor erneutem Versuch prüfen."
+msgstr "Paperless submission failed. Verify import status before retrying."
+
+msgid "Projekt"
+msgstr "Project"
+
+msgid "Projekte"
+msgstr "Projects"
+
+msgid "Projekte und Veranstaltungen"
+msgstr "Projects and events"
+
+msgid "Quartalsweise"
+msgstr "Quarterly"
+
+msgid "Rest"
+msgstr "Remaining"
+
+msgid "Rückerstattung"
+msgstr "Refund"
+
+msgid "Rückgabe fällig"
+msgstr "Return due"
+
+msgid "Rückgabedatum liegt in der Zukunft."
+msgstr "Return date is in the future."
+
+msgid "SMTP, Empfänger oder offener Betrag fehlt."
+msgstr "SMTP, recipient or outstanding amount missing."
+
+msgid "Schreibvorschläge erlauben"
+msgstr "Allow write proposals"
+
+msgid "Seitennavigation"
+msgstr "Pagination"
+
+msgid "Soll"
+msgstr "Planned"
+
+msgid "Standardbeitrag"
+msgstr "Default contribution"
+
+msgid "Standort"
+msgstr "Location"
+
+msgid "Stornieren"
+msgstr "Reverse"
+
+msgid "Storno"
+msgstr "Reversal"
+
+msgid "Storno würde falschen Beitragssaldo erzeugen."
+msgstr "Reversal would cause an invalid contribution balance."
+
+msgid "Summe der Zuordnungen ist ungültig."
+msgstr "Invalid allocation total."
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Token jetzt kopieren. Er wird nur einmal angezeigt."
+msgstr "Copy token now. It is shown only once."
+
+msgid "Umbuchung"
+msgstr "Transfer"
+
+msgid "Ungültige Aktion."
+msgstr "Invalid action."
+
+msgid "Ungültige Buchungsart."
+msgstr "Invalid transaction type."
+
+msgid "Ungültige Dateigröße."
+msgstr "Invalid file size."
+
+msgid "Ungültige Zuordnung."
+msgstr "Invalid allocation."
+
+msgid "Ungültiger Speicherpfad."
+msgstr "Invalid storage path."
+
+msgid "Ungültiger Vereinsbezug."
+msgstr "Invalid club reference."
+
+msgid "Ungültiger Vorschlag."
+msgstr "Invalid proposal."
+
+msgid "Ungültiges Jahr."
+msgstr "Invalid year."
+
+msgid "Verbindlich buchen"
+msgstr "Confirm transaction"
+
+msgid "Versand fehlgeschlagen."
+msgstr "Delivery failed."
+
+msgid "Vorschau hat sich geändert. Bitte erneut prüfen."
+msgstr "Preview has changed. Check again."
+
+msgid "Vorschlag abgelaufen oder Zugang entzogen."
+msgstr "Proposal expired or access revoked."
+
+msgid "Vorschlag bereits bearbeitet."
+msgstr "Proposal already processed."
+
+msgid "Wert"
+msgstr "Value"
+
+msgid "Wiederkehrende Ausgabe gebucht."
+msgstr "Recurring expense recorded."
+
+msgid "Wiederkehrende Ausgaben"
+msgstr "Recurring expenses"
+
+msgid "Zahlung erfassen"
+msgstr "Record payment"
+
+msgid "Zahlungsart"
+msgstr "Payment method"
+
+msgid "Zielkonto"
+msgstr "Destination account"
+
+msgid "Zielkonto bei Umbuchung erforderlich und muss abweichen."
+msgstr "Transfer requires a different destination account."
+
+msgid "Zuordnung übersteigt den verfügbaren Betrag."
+msgstr "Allocation exceeds available amount."
+
+msgid "Zurückgegeben am"
+msgstr "Returned on"
+
+msgid "Zustand"
+msgstr "Condition"
+
+msgid "Kassenprüfung"
+msgstr "Financial auditor"
+
+msgid "Kalender exportieren"
+msgstr "Export calendar"
+
+msgid "Das Intervall eines verwendeten Tarifs kann nicht geändert werden."
+msgstr "The interval of a used tariff cannot be changed."
+
+msgid "Beitragszuweisungen dürfen sich nicht überschneiden."
+msgstr "Contribution assignments must not overlap."

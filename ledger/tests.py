@@ -154,3 +154,11 @@ class LedgerTest(TestCase):
         field=CustomField.objects.create(club=self.club,name="Test field")
         CustomValue.objects.create(club=self.club,field=field,member=self.member,value="Visible value")
         self.assertContains(self.client.get(f"/mitglieder/{self.member.pk}/"),"Visible value")
+    def test_english_catalog_and_tariff_overlap(self):
+        from django.utils.translation import override,gettext
+        with override("en-us"):
+            self.assertEqual(gettext("Buchungsvorschlag bestätigen"),"Confirm transaction proposal")
+        self.demand()
+        other=Tariff.objects.create(club=self.club,name="Monthly",amount=Decimal("10"),months=1,applies_to_all=False)
+        Assignment.objects.create(club=self.club,member=self.member,tariff=other,starts=date(2020,1,1))
+        self.assertEqual(planned_demands(self.club,self.year,other),[])

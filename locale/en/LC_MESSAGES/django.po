@@ -1,4 +1,3 @@
-#
 msgid ""
 msgstr ""
 "Project-Id-Version: OpenClubManager\n"
@@ -71,12 +70,8 @@ msgid "Vorübergehend nicht verfügbar"
 msgstr "Temporarily unavailable"
 
 #: club/finance_forms.py:21
-msgid ""
-"Nur die beschriebenen Platzhalter in {geschweiften Klammern} sind erlaubt. "
-"Keine Formatierungen, Attribute oder Code."
-msgstr ""
-"Only the listed placeholders in {curly braces} are allowed. No formatting, "
-"attributes or code."
+msgid "Nur die beschriebenen Platzhalter in {geschweiften Klammern} sind erlaubt. Keine Formatierungen, Attribute oder Code."
+msgstr "Only the listed placeholders in {curly braces} are allowed. No formatting, attributes or code."
 
 #: club/finance_forms.py:26
 msgid "Vereins-IBAN"
@@ -99,9 +94,7 @@ msgid "IBAN des Kontoinhabers"
 msgstr "Account holder's IBAN"
 
 #: club/finance_forms.py:57
-msgid ""
-"Beim Anlegen erforderlich. Leer lassen, um die gespeicherte IBAN "
-"beizubehalten."
+msgid "Beim Anlegen erforderlich. Leer lassen, um die gespeicherte IBAN beizubehalten."
 msgstr "Required for a new mandate. Leave blank to keep the saved IBAN."
 
 #: club/finance_forms.py:58
@@ -109,20 +102,12 @@ msgid "Eine kürzere Vorabfrist wurde mit dem Kontoinhaber vereinbart"
 msgstr "A shorter notification period has been agreed with the account holder"
 
 #: club/finance_forms.py:70
-msgid ""
-"Nur aktivieren, wenn ein gültiges Mandat vorliegt. Das unterschriebene "
-"Mandat muss separat aufbewahrt werden."
-msgstr ""
-"Only enable this if a valid mandate exists. Keep the signed mandate "
-"separately."
+msgid "Nur aktivieren, wenn ein gültiges Mandat vorliegt. Das unterschriebene Mandat muss separat aufbewahrt werden."
+msgstr "Only enable this if a valid mandate exists. Keep the signed mandate separately."
 
 #: club/finance_forms.py:71
-msgid ""
-"Nur ein tatsächliches Bank-Einreichungsdatum eintragen, auch bei "
-"Zurückweisung/Rückgabe. Ein XML-Download zählt nicht als Einreichung."
-msgstr ""
-"Enter the actual bank submission date, including rejected or returned "
-"collections. Downloading XML does not count as submission."
+msgid "Nur ein tatsächliches Bank-Einreichungsdatum eintragen, auch bei Zurückweisung/Rückgabe. Ein XML-Download zählt nicht als Einreichung."
+msgstr "Enter the actual bank submission date, including rejected or returned collections. Downloading XML does not count as submission."
 
 #: club/finance_forms.py:83
 msgid "Bitte einen zweistelligen ISO-Ländercode eingeben."
@@ -133,8 +118,7 @@ msgid "Das Mandatsdatum darf nicht in der Zukunft liegen."
 msgstr "The mandate date cannot be in the future."
 
 #: club/finance_forms.py:90
-msgid ""
-"Bitte ein Bank-Einreichungsdatum zwischen Mandatsdatum und heute angeben."
+msgid "Bitte ein Bank-Einreichungsdatum zwischen Mandatsdatum und heute angeben."
 msgstr "Enter a bank submission date between the mandate date and today."
 
 #: club/finance_forms.py:92
@@ -142,13 +126,8 @@ msgid "Bitte die Vereinbarung über eine kürzere Vorabfrist bestätigen."
 msgstr "Confirm the agreement for a shorter notification period."
 
 #: club/finance_forms.py:97
-msgid ""
-"Dieses Mandat wird bereits in Schreiben oder Exporten verwendet. Änderungen "
-"der Mandatsidentität benötigen einen gesonderten Mandatswechsel und werden "
-"hier nicht überschrieben."
-msgstr ""
-"This mandate is already used in letters or exports. Changes to its identity "
-"require a separate mandate change process and cannot be made here."
+msgid "Dieses Mandat wird bereits in Schreiben oder Exporten verwendet. Änderungen der Mandatsidentität benötigen einen gesonderten Mandatswechsel und werden hier nicht überschrieben."
+msgstr "This mandate is already used in letters or exports. Changes to its identity require a separate mandate change process and cannot be made here."
 
 #: club/finance_forms.py:112
 msgid "Beiträge auswählen"
@@ -187,12 +166,8 @@ msgid "Bitte höchstens 100 Beiträge pro E-Mail-Versand auswählen."
 msgstr "Select no more than 100 contributions per email batch."
 
 #: club/finance_views.py:57
-msgid ""
-"Eine bereits verwendete Gläubiger-ID kann nicht überschrieben werden. Ein "
-"Gläubigerwechsel benötigt neue Mandate."
-msgstr ""
-"A creditor identifier already in use cannot be overwritten. Changing the "
-"creditor requires new mandates."
+msgid "Eine bereits verwendete Gläubiger-ID kann nicht überschrieben werden. Ein Gläubigerwechsel benötigt neue Mandate."
+msgstr "A creditor identifier already in use cannot be overwritten. Changing the creditor requires new mandates."
 
 #: club/finance_views.py:59
 msgid "Finanzvorlage geändert"
@@ -228,12 +203,8 @@ msgid "SEPA-Mandat anlegen"
 msgstr "Create SEPA mandate"
 
 #: club/finance_views.py:100 club/finance_views.py:140
-msgid ""
-"Für einen ausgewählten Beitrag existiert bereits ein Schreiben mit anderer "
-"Zahlungsart. Bitte die ursprüngliche Zahlungsart auswählen."
-msgstr ""
-"A selected contribution already has a letter with a different payment "
-"method. Select the original payment method."
+msgid "Für einen ausgewählten Beitrag existiert bereits ein Schreiben mit anderer Zahlungsart. Bitte die ursprüngliche Zahlungsart auswählen."
+msgstr "A selected contribution already has a letter with a different payment method. Select the original payment method."
 
 #: club/finance_views.py:102 club/finance_views.py:142
 msgid "Vorschau"
@@ -259,37 +230,23 @@ msgid ""
 "\n"
 "Mit freundlichen Grüßen\n"
 "Der Vorstand"
-msgstr ""
-"Hello,\n"
-"\n"
-"Please find your contribution letter attached. Thank you for supporting our club.\n"
-"\n"
-"Kind regards,\n"
-"The board"
+msgstr "Hello,\n\nPlease find your contribution letter attached. Thank you for supporting our club.\n\nKind regards,\nThe board"
 
 #: club/finance_views.py:132
 msgid "Bezahlte Beiträge können nicht versandt werden."
 msgstr "Paid contributions cannot be emailed."
 
 #: club/finance_views.py:137
-msgid ""
-"Für einen ausgewählten Beitrag wurde bereits ein E-Mail-Versand angelegt. "
-"Bitte den Status im Schreibenarchiv prüfen."
-msgstr ""
-"An email delivery already exists for a selected contribution. Check its "
-"status in the letter archive."
+msgid "Für einen ausgewählten Beitrag wurde bereits ein E-Mail-Versand angelegt. Bitte den Status im Schreibenarchiv prüfen."
+msgstr "An email delivery already exists for a selected contribution. Check its status in the letter archive."
 
 #: club/finance_views.py:146
 msgid "Bitte den Versand an die angezeigten Empfänger bestätigen."
 msgstr "Confirm sending to the listed recipients."
 
 #: club/finance_views.py:150
-msgid ""
-"Die Beitrags-E-Mails wurden zum Versand vorgemerkt. Den Status findest du im"
-" Schreibenarchiv."
-msgstr ""
-"The contribution emails have been queued. Check their status in the letter "
-"archive."
+msgid "Die Beitrags-E-Mails wurden zum Versand vorgemerkt. Den Status findest du im Schreibenarchiv."
+msgstr "The contribution emails have been queued. Check their status in the letter archive."
 
 #: club/finance_views.py:155 templates/club/list.html:3
 msgid "Rechnungen per E-Mail"
@@ -300,12 +257,8 @@ msgid "Dieser Versandauftrag kann nicht erneut vorgemerkt werden."
 msgstr "This delivery cannot be queued again."
 
 #: club/finance_views.py:167
-msgid ""
-"Bitte die erneute Zustellung bestätigen. Bei unklarem Status sind doppelte "
-"E-Mails möglich."
-msgstr ""
-"Confirm sending again. If the delivery status is uncertain, duplicate emails"
-" are possible."
+msgid "Bitte die erneute Zustellung bestätigen. Bei unklarem Status sind doppelte E-Mails möglich."
+msgstr "Confirm sending again. If the delivery status is uncertain, duplicate emails are possible."
 
 #: club/finance_views.py:173
 msgid "Beitrags-E-Mail erneut vorgemerkt"
@@ -336,24 +289,16 @@ msgid "SEPA-XML erneut heruntergeladen"
 msgstr "SEPA XML downloaded again"
 
 #: club/finance_views.py:230
-msgid ""
-"Bitte bestätigen, dass die Datei nicht eingereicht oder vollständig von der "
-"Bank zurückgewiesen wurde."
-msgstr ""
-"Confirm that the file has not been submitted or was rejected in full by the "
-"bank."
+msgid "Bitte bestätigen, dass die Datei nicht eingereicht oder vollständig von der Bank zurückgewiesen wurde."
+msgstr "Confirm that the file has not been submitted or was rejected in full by the bank."
 
 #: club/finance_views.py:235
 msgid "SEPA-Export intern verworfen"
 msgstr "SEPA export discarded in app"
 
 #: club/finance_views.py:236
-msgid ""
-"Export intern verworfen. Das löst keine Stornierung bei der Bank aus. "
-"Beiträge können erneut exportiert werden."
-msgstr ""
-"Export discarded in the app. This does not cancel any bank instruction. "
-"Contributions can be exported again."
+msgid "Export intern verworfen. Das löst keine Stornierung bei der Bank aus. Beiträge können erneut exportiert werden."
+msgstr "Export discarded in the app. This does not cancel any bank instruction. Contributions can be exported again."
 
 #: club/forms.py:9 club/permissions.py:10 templates/club/list.html:7
 msgid "Familie"
@@ -380,17 +325,11 @@ msgid "Gruppenmitglieder"
 msgstr "Group members"
 
 #: club/forms.py:37
-msgid ""
-"Tatsächliches Versanddatum der SEPA-Vorabinformation. Die PDF-Erzeugung "
-"versendet nichts."
-msgstr ""
-"Actual date the SEPA pre-notification was sent. Generating a PDF does not "
-"send it."
+msgid "Tatsächliches Versanddatum der SEPA-Vorabinformation. Die PDF-Erzeugung versendet nichts."
+msgstr "Actual date the SEPA pre-notification was sent. Generating a PDF does not send it."
 
 #: club/forms.py:41
-msgid ""
-"Durch ein vorhandenes Beitragsschreiben oder einen SEPA-Export "
-"festgeschrieben."
+msgid "Durch ein vorhandenes Beitragsschreiben oder einen SEPA-Export festgeschrieben."
 msgstr "Locked by an existing contribution letter or SEPA export."
 
 #: club/forms.py:45
@@ -432,8 +371,7 @@ msgid "Passwort"
 msgstr "Password"
 
 #: club/forms.py:73
-msgid ""
-"Mindestens 12 Zeichen. Verwende ein eigenes Passwort für diese Anwendung."
+msgid "Mindestens 12 Zeichen. Verwende ein eigenes Passwort für diese Anwendung."
 msgstr "At least 12 characters. Use a unique password for this application."
 
 #: club/forms.py:74
@@ -456,12 +394,8 @@ msgid "Vereinslogo"
 msgstr "Club logo"
 
 #: club/forms.py:99
-msgid ""
-"PNG, JPEG oder WebP, höchstens 2 MB und 4 Millionen Pixel. Transparenz "
-"bleibt erhalten."
-msgstr ""
-"PNG, JPEG or WebP, up to 2 MB and 4 million pixels. Transparency is "
-"preserved."
+msgid "PNG, JPEG oder WebP, höchstens 2 MB und 4 Millionen Pixel. Transparenz bleibt erhalten."
+msgstr "PNG, JPEG or WebP, up to 2 MB and 4 million pixels. Transparency is preserved."
 
 #: club/invoice_email.py:24
 #, python-format
@@ -498,19 +432,12 @@ msgid "%(member)s: Postanschrift fehlt."
 msgstr "%(member)s: Postal address is missing."
 
 #: club/invoices.py:30
-msgid ""
-"Bitte zuerst Kontoinhaber, Absenderadresse und Vereins-IBAN in der "
-"Briefvorlage ergänzen."
-msgstr ""
-"First add the account holder, sender address and club IBAN to the letter "
-"settings."
+msgid "Bitte zuerst Kontoinhaber, Absenderadresse und Vereins-IBAN in der Briefvorlage ergänzen."
+msgstr "First add the account holder, sender address and club IBAN to the letter settings."
 
 #: club/invoices.py:42
-msgid ""
-"Die ausgefüllte Briefvorlage ist zu lang. Bitte Text oder wiederholte "
-"Platzhalter kürzen."
-msgstr ""
-"The completed letter is too long. Shorten the text or repeated placeholders."
+msgid "Die ausgefüllte Briefvorlage ist zu lang. Bitte Text oder wiederholte Platzhalter kürzen."
+msgstr "The completed letter is too long. Shorten the text or repeated placeholders."
 
 #: club/invoices.py:46
 #, python-format
@@ -531,22 +458,16 @@ msgid "Das Logo darf höchstens 2 MB groß sein."
 msgstr "The logo must be no larger than 2 MB."
 
 #: club/logos.py:23
-msgid ""
-"Das Logo darf höchstens 4 Millionen Pixel und 8192 Pixel je Seite haben."
-msgstr ""
-"The logo must have no more than 4 million pixels and 8192 pixels per side."
+msgid "Das Logo darf höchstens 4 Millionen Pixel und 8192 Pixel je Seite haben."
+msgstr "The logo must have no more than 4 million pixels and 8192 pixels per side."
 
 #: club/logos.py:25
 msgid "Bitte ein unbewegtes Bild als Vereinslogo verwenden."
 msgstr "Use a still image as the club logo."
 
 #: club/logos.py:44
-msgid ""
-"Bitte eine gültige PNG-, JPEG- oder WebP-Datei hochladen. SVG und andere "
-"Dateiformate sind nicht erlaubt."
-msgstr ""
-"Upload a valid PNG, JPEG or WebP file. SVG and other file formats are not "
-"allowed."
+msgid "Bitte eine gültige PNG-, JPEG- oder WebP-Datei hochladen. SVG und andere Dateiformate sind nicht erlaubt."
+msgstr "Upload a valid PNG, JPEG or WebP file. SVG and other file formats are not allowed."
 
 #: club/models.py:10 templates/club/clubs.html:1
 msgid "Vereinsname"
@@ -945,28 +866,20 @@ msgid "Referenzen benötigen 1–35 zulässige SEPA-Zeichen (ohne Umlaute)."
 msgstr "References require 1–35 permitted SEPA characters (without umlauts)."
 
 #: club/sepa.py:70
-msgid ""
-"Referenzen dürfen keine Rand-Leerzeichen, Rand-Schrägstriche oder // "
-"enthalten."
-msgstr ""
-"References cannot have leading or trailing spaces or slashes, or contain //."
+msgid "Referenzen dürfen keine Rand-Leerzeichen, Rand-Schrägstriche oder // enthalten."
+msgstr "References cannot have leading or trailing spaces or slashes, or contain //."
 
 #: club/sepa.py:79
 #, python-format
-msgid ""
-"Ein SEPA-Text enthält unzulässige Zeichen oder überschreitet %(maximum)s "
-"Zeichen. Bitte Namen, Adresse und Verwendungszweck prüfen."
-msgstr ""
-"A SEPA text contains invalid characters or exceeds %(maximum)s characters. "
-"Check names, addresses and payment references."
+msgid "Ein SEPA-Text enthält unzulässige Zeichen oder überschreitet %(maximum)s Zeichen. Bitte Namen, Adresse und Verwendungszweck prüfen."
+msgstr "A SEPA text contains invalid characters or exceeds %(maximum)s characters. Check names, addresses and payment references."
 
 #: club/sepa.py:113
 msgid "Gläubigeradresse benötigt Ort und ISO-Ländercode."
 msgstr "The creditor address requires a town and ISO country code."
 
 #: club/sepa.py:115
-msgid ""
-"Für dieses Gläubigerkonto ist in diesem Exportprofil eine BIC erforderlich."
+msgid "Für dieses Gläubigerkonto ist in diesem Exportprofil eine BIC erforderlich."
 msgstr "This export profile requires a BIC for the creditor account."
 
 #: club/sepa.py:123
@@ -982,11 +895,8 @@ msgid ": Beitrag ist bereits bezahlt."
 msgstr ": Contribution is already paid."
 
 #: club/sepa.py:128
-msgid ""
-": Beitrag wurde bereits exportiert. Die vorhandene Datei erneut "
-"herunterladen."
-msgstr ""
-": Contribution has already been exported. Download the existing file again."
+msgid ": Beitrag wurde bereits exportiert. Die vorhandene Datei erneut herunterladen."
+msgstr ": Contribution has already been exported. Download the existing file again."
 
 #: club/sepa.py:130
 msgid ": Lastschriftbetrag muss zwischen 0,01 und 999.999.999,99 € liegen."
@@ -1041,16 +951,11 @@ msgid "Vorabfrist muss 1–14 Kalendertage betragen."
 msgstr "The notification period must be 1–14 calendar days."
 
 #: club/sepa.py:156
-msgid ""
-"Versanddatum der Vorabinformation fehlt oder Vorabfrist wurde nicht "
-"eingehalten."
-msgstr ""
-"The pre-notification sending date is missing or the notification period has "
-"not been met."
+msgid "Versanddatum der Vorabinformation fehlt oder Vorabfrist wurde nicht eingehalten."
+msgstr "The pre-notification sending date is missing or the notification period has not been met."
 
 #: club/sepa.py:158
-msgid ""
-"Ein einmaliges/letztes Mandat darf nur einen Beitrag je Export enthalten."
+msgid "Ein einmaliges/letztes Mandat darf nur einen Beitrag je Export enthalten."
 msgstr "A one-off/final mandate can only contain one contribution per export."
 
 #: club/sepa.py:162
@@ -1062,20 +967,12 @@ msgid "Maximal 500 Beiträge je Export."
 msgstr "No more than 500 contributions per export."
 
 #: club/sepa.py:173
-msgid ""
-"Das SEPA-Prüfschema fehlt oder ist ungültig. Bitte die Serveradministration "
-"informieren."
-msgstr ""
-"The SEPA validation schema is missing or invalid. Contact the server "
-"administrator."
+msgid "Das SEPA-Prüfschema fehlt oder ist ungültig. Bitte die Serveradministration informieren."
+msgstr "The SEPA validation schema is missing or invalid. Contact the server administrator."
 
 #: club/sepa.py:234
-msgid ""
-"Die Datei erfüllt das DK-Prüfschema nicht. Gläubiger- und Mandatsdaten "
-"prüfen."
-msgstr ""
-"The file does not conform to the DK validation schema. Check creditor and "
-"mandate details."
+msgid "Die Datei erfüllt das DK-Prüfschema nicht. Gläubiger- und Mandatsdaten prüfen."
+msgstr "The file does not conform to the DK validation schema. Check creditor and mandate details."
 
 #: club/templatetags/club_tags.py:9
 msgid "Nicht zugewiesen"
@@ -1117,12 +1014,8 @@ msgid "Diese Einladung ist ungültig, abgelaufen oder wurde bereits verwendet."
 msgstr "This invitation is invalid, expired or has already been used."
 
 #: club/views.py:111
-msgid ""
-"Für diese E-Mail besteht bereits ein Konto. Melde dich zuerst an und öffne "
-"die Einladung erneut."
-msgstr ""
-"An account already exists for this email. Sign in first and then reopen the "
-"invitation."
+msgid "Für diese E-Mail besteht bereits ein Konto. Melde dich zuerst an und öffne die Einladung erneut."
+msgstr "An account already exists for this email. Sign in first and then reopen the invitation."
 
 #: club/views.py:121
 msgid "Für diese E-Mail besteht bereits ein Konto. Bitte zuerst anmelden."
@@ -1164,12 +1057,8 @@ msgid "%(resource)s anlegen"
 msgstr "Create %(resource)s"
 
 #: club/views.py:238
-msgid ""
-"Exportierte Beiträge können nicht gelöscht werden. Den Export gegebenenfalls"
-" zuerst intern verwerfen."
-msgstr ""
-"Exported contributions cannot be deleted. Discard the export in the app "
-"first if appropriate."
+msgid "Exportierte Beiträge können nicht gelöscht werden. Den Export gegebenenfalls zuerst intern verwerfen."
+msgstr "Exported contributions cannot be deleted. Discard the export in the app first if appropriate."
 
 #: club/views.py:241
 msgid "Mitglied ausgetreten"
@@ -1184,9 +1073,7 @@ msgid "Änderung gespeichert."
 msgstr "Change saved."
 
 #: club/views.py:248
-msgid ""
-"Dieser Eintrag wird noch von Beiträgen verwendet und kann nicht gelöscht "
-"werden."
+msgid "Dieser Eintrag wird noch von Beiträgen verwendet und kann nicht gelöscht werden."
 msgstr "This record is still used by contributions and cannot be deleted."
 
 #: club/views.py:250 templates/club/detail.html:9
@@ -1282,12 +1169,8 @@ msgid "Vereinszugang entzogen"
 msgstr "Club access revoked"
 
 #: club/views.py:401
-msgid ""
-"Der Vereinszugang ist beendet. Das persönliche Konto und die Vereinsdaten "
-"bleiben erhalten."
-msgstr ""
-"Club access has ended. The personal account and club data have been "
-"retained."
+msgid "Der Vereinszugang ist beendet. Das persönliche Konto und die Vereinsdaten bleiben erhalten."
+msgstr "Club access has ended. The personal account and club data have been retained."
 
 #: club/views.py:404 templates/club/revoke_access.html:1
 msgid "Vereinszugang beenden"
@@ -1387,12 +1270,8 @@ msgstr[0] "%(count)s member imported."
 msgstr[1] "%(count)s members imported."
 
 #: club/views.py:540
-msgid ""
-"Import abgebrochen. Keine Daten übernommen. Bitte Mitgliedsnummern und Daten"
-" erneut prüfen."
-msgstr ""
-"Import cancelled. No data was imported. Check member numbers and other "
-"details again."
+msgid "Import abgebrochen. Keine Daten übernommen. Bitte Mitgliedsnummern und Daten erneut prüfen."
+msgstr "Import cancelled. No data was imported. Check member numbers and other details again."
 
 #: club/views.py:545
 msgid "Bitte eine XLSX-Datei mit maximal 2 MB wählen."
@@ -1429,9 +1308,7 @@ msgid "Die Datei enthält keine Mitglieder."
 msgstr "The file contains no members."
 
 #: club/views.py:575
-msgid ""
-"Die Datei konnte nicht gelesen werden. Bitte eine gültige XLSX-Datei "
-"verwenden."
+msgid "Die Datei konnte nicht gelesen werden. Bitte eine gültige XLSX-Datei verwenden."
 msgstr "The file could not be read. Use a valid XLSX file."
 
 #: club/views.py:577 templates/club/import.html:1
@@ -1443,11 +1320,8 @@ msgid "Bitte erneut versuchen."
 msgstr "Please try again."
 
 #: templates/403.html:1
-msgid ""
-"Die Anfrage konnte nicht sicher geprüft werden. Lade die Seite neu und "
-"versuche es nochmals."
-msgstr ""
-"The request could not be securely validated. Reload the page and try again."
+msgid "Die Anfrage konnte nicht sicher geprüft werden. Lade die Seite neu und versuche es nochmals."
+msgstr "The request could not be securely validated. Reload the page and try again."
 
 #: templates/403.html:1 templates/404.html:1 templates/500.html:2
 #: templates/club/detail.html:2 templates/errors/error.html:22
@@ -1499,15 +1373,11 @@ msgid "Passwort vergessen?"
 msgstr "Forgot your password?"
 
 #: templates/auth/login.html:1
-msgid ""
-"Noch kein Zugang? Bitte deine Vereinsadministration um eine persönliche "
-"Einladung."
+msgid "Noch kein Zugang? Bitte deine Vereinsadministration um eine persönliche Einladung."
 msgstr "Need access? Ask your club administrator for a personal invitation."
 
 #: templates/auth/reset.html:1
-msgid ""
-"Wir senden dir einen Link zum Zurücksetzen, wenn für deine E-Mail ein Konto "
-"besteht."
+msgid "Wir senden dir einen Link zum Zurücksetzen, wenn für deine E-Mail ein Konto besteht."
 msgstr "We will send you a reset link if an account exists for your email."
 
 #: templates/auth/reset.html:1
@@ -1547,12 +1417,8 @@ msgid "Schau in dein Postfach."
 msgstr "Check your inbox."
 
 #: templates/auth/reset_done.html:1
-msgid ""
-"Wenn ein Konto mit dieser E-Mail besteht, erhältst du einen Link zum "
-"Zurücksetzen. Prüfe auch deinen Spam-Ordner."
-msgstr ""
-"If an account exists for this email, you will receive a reset link. Check "
-"your spam folder too."
+msgid "Wenn ein Konto mit dieser E-Mail besteht, erhältst du einen Link zum Zurücksetzen. Prüfe auch deinen Spam-Ordner."
+msgstr "If an account exists for this email, you will receive a reset link. Check your spam folder too."
 
 #: templates/auth/reset_email.txt:1
 msgid ""
@@ -1565,10 +1431,8 @@ msgstr ""
 "Open this link within one hour:"
 
 #: templates/auth/reset_email.txt:6
-msgid ""
-"Wenn du kein neues Passwort angefordert hast, brauchst du nichts zu tun."
-msgstr ""
-"If you did not request a new password, you do not need to do anything."
+msgid "Wenn du kein neues Passwort angefordert hast, brauchst du nichts zu tun."
+msgstr "If you did not request a new password, you do not need to do anything."
 
 #: templates/auth/reset_subject.txt:2
 msgid "Dein OpenClubManager-Passwort zurücksetzen"
@@ -1643,12 +1507,8 @@ msgid "Open Source. Auf deiner Hardware. In deiner Hand."
 msgstr "Open source. On your hardware. In your hands."
 
 #: templates/club/account.html:2
-msgid ""
-"Für deine Vereinsrolle ist Zwei-Faktor-Anmeldung erforderlich. Richte sie "
-"ein, um auf Vereinsdaten zuzugreifen."
-msgstr ""
-"Your club role requires two-factor authentication. Set it up to access club "
-"data."
+msgid "Für deine Vereinsrolle ist Zwei-Faktor-Anmeldung erforderlich. Richte sie ein, um auf Vereinsdaten zuzugreifen."
+msgstr "Your club role requires two-factor authentication. Set it up to access club data."
 
 #: templates/club/account.html:2
 msgid "Zwei-Faktor-Anmeldung"
@@ -1659,8 +1519,7 @@ msgid "Noch nicht aktiv"
 msgstr "Not enabled yet"
 
 #: templates/club/account.html:2
-msgid ""
-"Ein zusätzlicher Code aus deiner Authenticator-App schützt deinen Zugang."
+msgid "Ein zusätzlicher Code aus deiner Authenticator-App schützt deinen Zugang."
 msgstr "An additional code from your authenticator app protects your access."
 
 #: templates/club/account.html:2
@@ -1684,12 +1543,8 @@ msgid "QR-Code für die Einrichtung der Authenticator-App"
 msgstr "QR code for authenticator setup"
 
 #: templates/club/account.html:2
-msgid ""
-"Scanne den Code mit deiner Authenticator-App. Bewahre den "
-"Einrichtungsschlüssel an einem sicheren Ort auf."
-msgstr ""
-"Scan the code with your authenticator app. Keep the setup key in a safe "
-"place."
+msgid "Scanne den Code mit deiner Authenticator-App. Bewahre den Einrichtungsschlüssel an einem sicheren Ort auf."
+msgstr "Scan the code with your authenticator app. Keep the setup key in a safe place."
 
 #: templates/club/account.html:2
 msgid "Einrichtungsschlüssel"
@@ -1812,12 +1667,8 @@ msgid "Öffnen"
 msgstr "Open"
 
 #: templates/club/clubs.html:1
-msgid ""
-"Du bist noch keinem Verein zugeordnet. Nimm eine Einladung an oder lege "
-"deinen Verein an."
-msgstr ""
-"You are not assigned to a club yet. Accept an invitation or create your "
-"club."
+msgid "Du bist noch keinem Verein zugeordnet. Nimm eine Einladung an oder lege deinen Verein an."
+msgstr "You are not assigned to a club yet. Accept an invitation or create your club."
 
 #: templates/club/clubs.html:1
 msgid "Neuen Verein anlegen"
@@ -1997,22 +1848,16 @@ msgid "Kontaktdaten verwalten"
 msgstr "Manage contact details"
 
 #: templates/club/delete.html:1
-msgid ""
-"Das Mitglied wird als ausgetreten markiert. Die vorhandenen Daten bleiben "
-"erhalten."
-msgstr ""
-"The member will be marked as having left. Existing data will be retained."
+msgid "Das Mitglied wird als ausgetreten markiert. Die vorhandenen Daten bleiben erhalten."
+msgstr "The member will be marked as having left. Existing data will be retained."
 
 #: templates/club/delete.html:1
 msgid "Das Protokoll wird ins Archiv verschoben."
 msgstr "The meeting minutes will be moved to the archive."
 
 #: templates/club/delete.html:1
-msgid ""
-"Dieser Eintrag wird dauerhaft gelöscht. Zugeordnete Daten können dabei "
-"ebenfalls entfernt werden."
-msgstr ""
-"This record will be permanently deleted. Linked data may also be removed."
+msgid "Dieser Eintrag wird dauerhaft gelöscht. Zugeordnete Daten können dabei ebenfalls entfernt werden."
+msgstr "This record will be permanently deleted. Linked data may also be removed."
 
 #: templates/club/delete.html:1 templates/club/form.html:2
 #: templates/club/import.html:1 templates/club/revoke_access.html:1
@@ -2049,8 +1894,7 @@ msgid "%(value0)s Absagen"
 msgstr "%(value0)s declined"
 
 #: templates/club/detail.html:4
-msgid ""
-"Für Rückmeldungen muss dein Konto einer Mitgliedschaft zugeordnet sein."
+msgid "Für Rückmeldungen muss dein Konto einer Mitgliedschaft zugeordnet sein."
 msgstr "Your account must be linked to a membership to respond."
 
 #: templates/club/detail.html:5
@@ -2100,11 +1944,8 @@ msgid "%(value0)s Mitglieder geprüft"
 msgstr "%(value0)s members validated"
 
 #: templates/club/import.html:1
-msgid ""
-"Es wurden noch keine Daten übernommen. Prüfe die Vorschau und bestätige den "
-"Import."
-msgstr ""
-"No data has been imported yet. Check the preview and confirm the import."
+msgid "Es wurden noch keine Daten übernommen. Prüfe die Vorschau und bestätige den Import."
+msgstr "No data has been imported yet. Check the preview and confirm the import."
 
 #: templates/club/import.html:1
 msgid "Name"
@@ -2132,9 +1973,7 @@ msgid "und"
 msgstr "and"
 
 #: templates/club/import.html:1
-msgid ""
-". Datumswerte als JJJJ-MM-TT angeben. Maximal 1000 Mitglieder und 2 MB pro "
-"Datei."
+msgid ". Datumswerte als JJJJ-MM-TT angeben. Maximal 1000 Mitglieder und 2 MB pro Datei."
 msgstr ". Use YYYY-MM-DD dates. No more than 1,000 members and 2 MB per file."
 
 #: templates/club/import.html:1
@@ -2146,12 +1985,8 @@ msgid "Datei prüfen"
 msgstr "Validate file"
 
 #: templates/club/import.html:1
-msgid ""
-"Bei Fehlern wird der gesamte Import abgebrochen. Vereinszugänge kannst du "
-"anschließend unter „Verein & Zugänge“ einladen."
-msgstr ""
-"If errors occur, the entire import is cancelled. You can then invite people "
-"under “Club & access”."
+msgid "Bei Fehlern wird der gesamte Import abgebrochen. Vereinszugänge kannst du anschließend unter „Verein & Zugänge“ einladen."
+msgstr "If errors occur, the entire import is cancelled. You can then invite people under “Club & access”."
 
 #: templates/club/list.html:3
 msgid "DEIN VEREIN, GUT ORGANISIERT"
@@ -2300,14 +2135,8 @@ msgstr "Once records have been created, you will find them here."
 
 #: templates/club/revoke_access.html:1
 #, python-format
-msgid ""
-"Diese Person verliert ihren Zugang zu %(value0)s sofort. Ihr persönliches "
-"Konto, andere Vereinszugänge und die vorhandenen Vereinsdaten bleiben "
-"erhalten. Ein neuer Zugang erfordert eine Einladung."
-msgstr ""
-"This person immediately loses access to %(value0)s. Their personal account, "
-"access to other clubs and existing club data are retained. A new invitation "
-"is needed to restore access."
+msgid "Diese Person verliert ihren Zugang zu %(value0)s sofort. Ihr persönliches Konto, andere Vereinszugänge und die vorhandenen Vereinsdaten bleiben erhalten. Ein neuer Zugang erfordert eine Einladung."
+msgstr "This person immediately loses access to %(value0)s. Their personal account, access to other clubs and existing club data are retained. A new invitation is needed to restore access."
 
 #: templates/club/settings.html:2
 msgid "Dein Verein"
@@ -2318,20 +2147,12 @@ msgid "Vereine verwalten"
 msgstr "Manage clubs"
 
 #: templates/club/settings.html:3
-msgid ""
-"Ein vertrautes Zeichen für euren Verein – in der Navigation, Vereinsauswahl "
-"und auf PDF-Ausgaben."
-msgstr ""
-"A familiar symbol for your club – in the navigation, club selection and PDF "
-"exports."
+msgid "Ein vertrautes Zeichen für euren Verein – in der Navigation, Vereinsauswahl und auf PDF-Ausgaben."
+msgstr "A familiar symbol for your club – in the navigation, club selection and PDF exports."
 
 #: templates/club/settings.html:3
-msgid ""
-"Neue Beitragsschreiben übernehmen das aktuelle Logo. Bereits erzeugte "
-"Schreiben behalten ihr ursprüngliches Aussehen."
-msgstr ""
-"New contribution letters use the current logo. Previously generated letters "
-"keep their original appearance."
+msgid "Neue Beitragsschreiben übernehmen das aktuelle Logo. Bereits erzeugte Schreiben behalten ihr ursprüngliches Aussehen."
+msgstr "New contribution letters use the current logo. Previously generated letters keep their original appearance."
 
 #: templates/club/settings.html:3
 msgid "Logo speichern"
@@ -2346,12 +2167,8 @@ msgid "Einladung bereit"
 msgstr "Invitation ready"
 
 #: templates/club/settings.html:4
-msgid ""
-"Dieser Link wird nur jetzt angezeigt. Er gilt sieben Tage und kann einmal "
-"verwendet werden. Teile ihn ausschließlich mit der eingeladenen Person."
-msgstr ""
-"This link is only shown now. It is valid for seven days and can be used "
-"once. Share it only with the invited person."
+msgid "Dieser Link wird nur jetzt angezeigt. Er gilt sieben Tage und kann einmal verwendet werden. Teile ihn ausschließlich mit der eingeladenen Person."
+msgstr "This link is only shown now. It is valid for seven days and can be used once. Share it only with the invited person."
 
 #: templates/club/settings.html:4
 msgid "Einladungslink"
@@ -2416,23 +2233,16 @@ msgid "Aktivitätsprotokoll"
 msgstr "Activity log"
 
 #: templates/club/settings.html:7
-msgid ""
-"Die letzten 50 Aktionen. Inhalte, Passwörter und Einladungslinks werden hier"
-" nicht gespeichert."
-msgstr ""
-"The last 50 actions. Content, passwords and invitation links are not stored "
-"here."
+msgid "Die letzten 50 Aktionen. Inhalte, Passwörter und Einladungslinks werden hier nicht gespeichert."
+msgstr "The last 50 actions. Content, passwords and invitation links are not stored here."
 
 #: templates/club/settings.html:7
 msgid "Noch keine Aktivitäten."
 msgstr "No activity yet."
 
 #: templates/errors/error.html:21
-msgid ""
-"Bitte versuche es später erneut. Deine Anfrage konnte gerade nicht "
-"verarbeitet werden."
-msgstr ""
-"Please try again later. Your request could not be processed right now."
+msgid "Bitte versuche es später erneut. Deine Anfrage konnte gerade nicht verarbeitet werden."
+msgstr "Please try again later. Your request could not be processed right now."
 
 #: templates/errors/error.html:21
 msgid "Öffne die Übersicht oder lade die vorherige Seite erneut."
@@ -2448,9 +2258,7 @@ msgid "Zur Vereinskasse"
 msgstr "Back to club finances"
 
 #: templates/finance/archive.html:4
-msgid ""
-"Die letzten 100 Schreiben und Exporte. Gespeicherte Dateien erneut "
-"herunterladen."
+msgid "Die letzten 100 Schreiben und Exporte. Gespeicherte Dateien erneut herunterladen."
 msgstr "The last 100 letters and exports. Download saved files again."
 
 #: templates/finance/archive.html:5
@@ -2478,14 +2286,8 @@ msgid "Versand erneut vormerken"
 msgstr "Queue delivery again"
 
 #: templates/finance/archive.html:5
-msgid ""
-"SMTP-Zustellung ist keine Empfangsbestätigung. Bei unklarem Status zuerst "
-"das Postfach oder den Mailserver prüfen. Empfänger, Text und PDF bleiben "
-"unverändert."
-msgstr ""
-"SMTP acceptance does not confirm receipt. If the status is uncertain, check "
-"the mailbox or mail server first. The recipient, message and PDF remain "
-"unchanged."
+msgid "SMTP-Zustellung ist keine Empfangsbestätigung. Bei unklarem Status zuerst das Postfach oder den Mailserver prüfen. Empfänger, Text und PDF bleiben unverändert."
+msgstr "SMTP acceptance does not confirm receipt. If the status is uncertain, check the mailbox or mail server first. The recipient, message and PDF remain unchanged."
 
 #: templates/finance/archive.html:5
 msgid "Erneut senden; bei unklarem Status sind doppelte E-Mails möglich."
@@ -2517,17 +2319,11 @@ msgid "Export intern verwerfen"
 msgstr "Discard export in app"
 
 #: templates/finance/archive.html:6
-msgid ""
-"Dadurch wird keine Lastschrift bei der Bank storniert. Bereits eingereichte "
-"Dateien niemals erneut einreichen."
-msgstr ""
-"This does not cancel a direct debit at the bank. Never resubmit files that "
-"have already been submitted."
+msgid "Dadurch wird keine Lastschrift bei der Bank storniert. Bereits eingereichte Dateien niemals erneut einreichen."
+msgstr "This does not cancel a direct debit at the bank. Never resubmit files that have already been submitted."
 
 #: templates/finance/archive.html:6
-msgid ""
-"Die Datei wurde nicht eingereicht oder von der Bank vollständig "
-"zurückgewiesen."
+msgid "Die Datei wurde nicht eingereicht oder von der Bank vollständig zurückgewiesen."
 msgstr "The file has not been submitted or was rejected in full by the bank."
 
 #: templates/finance/archive.html:6
@@ -2559,35 +2355,16 @@ msgid "Kontodaten & Vorlage"
 msgstr "Bank details & template"
 
 #: templates/finance/generate.html:5
-msgid ""
-"Format pain.008.001.08 · Euro · CORE · strukturierte Adressen. Bankfristen "
-"und die Annahme dieses Formats mit deiner Bank klären. Vorabinformationen "
-"müssen bereits versandt sein. Ein Export führt keinen Einzug aus und bucht "
-"keine Zahlung."
-msgstr ""
-"Format pain.008.001.08 · Euro · CORE · structured addresses. Confirm "
-"submission deadlines and format acceptance with your bank. Pre-notifications"
-" must already have been sent. An export neither collects money nor records a"
-" payment."
+msgid "Format pain.008.001.08 · Euro · CORE · strukturierte Adressen. Bankfristen und die Annahme dieses Formats mit deiner Bank klären. Vorabinformationen müssen bereits versandt sein. Ein Export führt keinen Einzug aus und bucht keine Zahlung."
+msgstr "Format pain.008.001.08 · Euro · CORE · structured addresses. Confirm submission deadlines and format acceptance with your bank. Pre-notifications must already have been sent. An export neither collects money nor records a payment."
 
 #: templates/finance/generate.html:5
-msgid ""
-"Prüfe E-Mail-Adressen, Betreff und Text vor dem Versand. Jede Nachricht "
-"enthält nur das Schreiben dieses Mitglieds. Bereits angelegte "
-"Versandaufträge werden nicht doppelt erstellt."
-msgstr ""
-"Review email addresses, subject and message before sending. Each email "
-"contains only this member's letter. Existing deliveries are not created "
-"again."
+msgid "Prüfe E-Mail-Adressen, Betreff und Text vor dem Versand. Jede Nachricht enthält nur das Schreiben dieses Mitglieds. Bereits angelegte Versandaufträge werden nicht doppelt erstellt."
+msgstr "Review email addresses, subject and message before sending. Each email contains only this member's letter. Existing deliveries are not created again."
 
 #: templates/finance/generate.html:5
-msgid ""
-"Die Vorlage wird mit den Mitgliedsdaten ausgefüllt. Vorhandene Schreiben "
-"behalten Nummer und Inhalt. Die PDF-Erzeugung versendet keine "
-"Vorabinformation."
-msgstr ""
-"The template is filled with member details. Existing letters retain their "
-"number and content. Generating a PDF does not send a pre-notification."
+msgid "Die Vorlage wird mit den Mitgliedsdaten ausgefüllt. Vorhandene Schreiben behalten Nummer und Inhalt. Die PDF-Erzeugung versendet keine Vorabinformation."
+msgstr "The template is filled with member details. Existing letters retain their number and content. Generating a PDF does not send a pre-notification."
 
 #: templates/finance/generate.html:9
 msgid "Alle auswählen"
@@ -2602,12 +2379,8 @@ msgid "Empfänger prüfen"
 msgstr "Review recipients"
 
 #: templates/finance/generate.html:11
-msgid ""
-"Ich habe die Empfänger geprüft und möchte diese E-Mails mit PDF-Anhang "
-"versenden."
-msgstr ""
-"I have reviewed the recipients and want to send these emails with PDF "
-"attachments."
+msgid "Ich habe die Empfänger geprüft und möchte diese E-Mails mit PDF-Anhang versenden."
+msgstr "I have reviewed the recipients and want to send these emails with PDF attachments."
 
 #: templates/finance/generate.html:12
 msgid "Export prüfen"
@@ -2658,12 +2431,8 @@ msgid "Mandat"
 msgstr "Mandate"
 
 #: templates/finance/generate.html:14
-msgid ""
-"Die Datei wird mit dem DK-Prüfschema validiert. Bankabhängige Regeln und die"
-" tatsächliche Erreichbarkeit der Konten sind damit nicht bestätigt."
-msgstr ""
-"The file is validated against the DK schema. This does not confirm bank-"
-"specific rules or actual account reachability."
+msgid "Die Datei wird mit dem DK-Prüfschema validiert. Bankabhängige Regeln und die tatsächliche Erreichbarkeit der Konten sind damit nicht bestätigt."
+msgstr "The file is validated against the DK schema. This does not confirm bank-specific rules or actual account reachability."
 
 #: templates/finance/generate.html:15
 #, python-format
@@ -2677,12 +2446,8 @@ msgstr "%(value0)s · due on %(value1)s"
 
 #: templates/finance/generate.html:15
 #, python-format
-msgid ""
-"Vorabinformation: %(value0)s werden am %(value1)s vom Konto %(value2)s "
-"(%(value3)s) eingezogen."
-msgstr ""
-"Pre-notification: %(value0)s will be collected on %(value1)s from account "
-"%(value2)s (%(value3)s)."
+msgid "Vorabinformation: %(value0)s werden am %(value1)s vom Konto %(value2)s (%(value3)s) eingezogen."
+msgstr "Pre-notification: %(value0)s will be collected on %(value1)s from account %(value2)s (%(value3)s)."
 
 #: templates/finance/generate.html:15
 #, python-format
@@ -2738,9 +2503,7 @@ msgid "Noch keine Mandate"
 msgstr "No mandates yet"
 
 #: templates/finance/mandates.html:6
-msgid ""
-"Erfasse ein unterschriebenes Mandat, um Beiträge per Lastschrift "
-"einzuziehen."
+msgid "Erfasse ein unterschriebenes Mandat, um Beiträge per Lastschrift einzuziehen."
 msgstr "Record a signed mandate to collect contributions by direct debit."
 
 #: templates/finance/settings.html:4
@@ -2748,8 +2511,7 @@ msgid "Ein Absender, eine Vorlage. Persönliche Schreiben für deinen Verein."
 msgstr "One sender, one template. Personal letters for your club."
 
 #: templates/finance/settings.html:6
-msgid ""
-"Die Kontodaten werden für Beitragsschreiben und SEPA-Exporte verwendet."
+msgid "Die Kontodaten werden für Beitragsschreiben und SEPA-Exporte verwendet."
 msgstr "Bank details are used for contribution letters and SEPA exports."
 
 #: templates/finance/settings.html:6
@@ -2761,12 +2523,8 @@ msgid "Platzhalter für die Vorlage"
 msgstr "Template placeholders"
 
 #: templates/finance/settings.html:7
-msgid ""
-"Nur Text und diese Platzhalter sind möglich. Vorhandene Schreiben behalten "
-"ihre ursprüngliche Vorlage."
-msgstr ""
-"Only text and these placeholders are allowed. Existing letters retain their "
-"original template."
+msgid "Nur Text und diese Platzhalter sind möglich. Vorhandene Schreiben behalten ihre ursprüngliche Vorlage."
+msgstr "Only text and these placeholders are allowed. Existing letters retain their original template."
 
 #: templates/finance/settings.html:10
 msgid "Vorlage speichern"
@@ -2794,54 +2552,36 @@ msgid "Verein einrichten"
 msgstr "Set up your club"
 
 #: club/installation.py
-msgid ""
-"Dein Zugang wurde eingerichtet. Aktiviere jetzt die Zwei-Faktor-Anmeldung."
+msgid "Dein Zugang wurde eingerichtet. Aktiviere jetzt die Zwei-Faktor-Anmeldung."
 msgstr "Your account is ready. Enable two-factor authentication now."
 
 #: templates/auth/installation.html
-msgid ""
-"Wähle dein Passwort. Im nächsten Schritt sicherst du deinen Zugang mit einer"
-" Authenticator-App."
-msgstr ""
-"Choose your password. Next, secure your account with an authenticator app."
+msgid "Wähle dein Passwort. Im nächsten Schritt sicherst du deinen Zugang mit einer Authenticator-App."
+msgstr "Choose your password. Next, secure your account with an authenticator app."
 
 #: templates/auth/installation.html
 msgid "Zugang einrichten"
 msgstr "Set up account"
 
 #: templates/auth/installation.html
-msgid ""
-"Dieser Einrichtungszugang ist eine Stunde gültig und kann einmal verwendet "
-"werden."
+msgid "Dieser Einrichtungszugang ist eine Stunde gültig und kann einmal verwendet werden."
 msgstr "This setup link is valid for one hour and can be used once."
 
 #: templates/auth/login.html:4
 msgid "Mit Passkey anmelden"
 msgstr "Sign in with a passkey"
 
-#: templates/includes/account_passkeys.html:3
-#: templates/includes/account_passkeys.html:27
-#: templates/includes/account_passkeys.html:32
-#: templates/includes/passkey_status.html:3
-#: templates/includes/passkey_status.html:9
+#: templates/includes/account_passkeys.html:3 templates/includes/account_passkeys.html:27 templates/includes/account_passkeys.html:32 templates/includes/passkey_status.html:3 templates/includes/passkey_status.html:9
 msgid "Passkeys"
 msgstr "Passkeys"
 
 #: templates/includes/account_passkeys.html:4
-msgid ""
-"Mit einem Passkey kannst du dich ohne Passwort anmelden. Für einen YubiKey "
-"wähle im Browser „Sicherheitsschlüssel“ und folge den Anweisungen."
-msgstr ""
-"A passkey lets you sign in without a password. To use a YubiKey, choose "
-"“Security key” in your browser and follow the prompts."
+msgid "Mit einem Passkey kannst du dich ohne Passwort anmelden. Für einen YubiKey wähle im Browser „Sicherheitsschlüssel“ und folge den Anweisungen."
+msgstr "A passkey lets you sign in without a password. To use a YubiKey, choose “Security key” in your browser and follow the prompts."
 
 #: templates/includes/account_passkeys.html:11
-msgid ""
-"Zum Entfernen richte zuerst einen weiteren Passkey oder eine Authenticator-"
-"App ein."
-msgstr ""
-"To remove this passkey, first set up another passkey or an authenticator "
-"app."
+msgid "Zum Entfernen richte zuerst einen weiteren Passkey oder eine Authenticator-App ein."
+msgstr "To remove this passkey, first set up another passkey or an authenticator app."
 
 #: templates/includes/account_passkeys.html:14
 #, python-format
@@ -2853,12 +2593,8 @@ msgid "Entfernen bestätigen"
 msgstr "Confirm removal"
 
 #: templates/includes/account_passkeys.html:27
-msgid ""
-"Um deine Passkeys zu verwalten, melde dich ab und dann erneut mit einem "
-"Passkey an. Öffne anschließend innerhalb von fünf Minuten „Mein Konto“."
-msgstr ""
-"To manage your passkeys, sign out and sign back in with a passkey. Then open"
-" “My account” within five minutes."
+msgid "Um deine Passkeys zu verwalten, melde dich ab und dann erneut mit einem Passkey an. Öffne anschließend innerhalb von fünf Minuten „Mein Konto“."
+msgstr "To manage your passkeys, sign out and sign back in with a passkey. Then open “My account” within five minutes."
 
 #: templates/includes/account_passkeys.html:32
 msgid "Name des Passkeys"
@@ -2873,12 +2609,8 @@ msgid "Passkey hinzufügen"
 msgstr "Add a passkey"
 
 #: templates/includes/passkey_status.html:3
-msgid ""
-"Dieser Browser kann auf dieser Seite keine Passkeys verwenden. Öffne die "
-"HTTPS-Adresse in einem Browser mit Passkey-Unterstützung."
-msgstr ""
-"This browser cannot use passkeys on this page. Open the HTTPS address in a "
-"browser that supports passkeys."
+msgid "Dieser Browser kann auf dieser Seite keine Passkeys verwenden. Öffne die HTTPS-Adresse in einem Browser mit Passkey-Unterstützung."
+msgstr "This browser cannot use passkeys on this page. Open the HTTPS address in a browser that supports passkeys."
 
 #: templates/includes/passkey_status.html:4
 msgid "Folge den Anweisungen deines Browsers, um den Passkey zu bestätigen."
@@ -2893,16 +2625,11 @@ msgid "Dieser Passkey ist bereits für dein Konto registriert."
 msgstr "This passkey is already registered to your account."
 
 #: templates/includes/passkey_status.html:7
-msgid ""
-"Dieses Gerät unterstützt den angeforderten Passkey nicht. Versuche es mit "
-"einem FIDO2-Sicherheitsschlüssel mit PIN oder Biometrie."
-msgstr ""
-"This device does not support the requested passkey. Try a FIDO2 security key"
-" with a PIN or biometric verification."
+msgid "Dieses Gerät unterstützt den angeforderten Passkey nicht. Versuche es mit einem FIDO2-Sicherheitsschlüssel mit PIN oder Biometrie."
+msgstr "This device does not support the requested passkey. Try a FIDO2 security key with a PIN or biometric verification."
 
 #: templates/includes/passkey_status.html:8
-msgid ""
-"Der Vorgang ist fehlgeschlagen. Lade die Seite neu und versuche es erneut."
+msgid "Der Vorgang ist fehlgeschlagen. Lade die Seite neu und versuche es erneut."
 msgstr "Something went wrong. Reload the page and try again."
 
 #: templates/includes/passkey_status.html:9
@@ -2910,15 +2637,10 @@ msgid "Aktiviere JavaScript in deinem Browser, um Passkeys zu verwenden."
 msgstr "Enable JavaScript in your browser to use passkeys."
 
 #: templates/club/account.html:2
-msgid ""
-"Für deine Vereinsrolle ist Zwei-Faktor-Anmeldung erforderlich. Richte einen "
-"Passkey oder eine Authenticator-App ein, um auf Vereinsdaten zuzugreifen."
-msgstr ""
-"Your club role requires two-factor authentication. Set up a passkey or an "
-"authenticator app to access club data."
+msgid "Für deine Vereinsrolle ist Zwei-Faktor-Anmeldung erforderlich. Richte einen Passkey oder eine Authenticator-App ein, um auf Vereinsdaten zuzugreifen."
+msgstr "Your club role requires two-factor authentication. Set up a passkey or an authenticator app to access club data."
 
-#: templates/club/account.html:2 templates/auth/installation.html:7
-#: templates/includes/account_passkeys.html:11
+#: templates/club/account.html:2 templates/auth/installation.html:7 templates/includes/account_passkeys.html:11
 msgid "Authenticator-App"
 msgstr "Authenticator app"
 
@@ -2931,12 +2653,8 @@ msgid "Authenticator-App deaktivieren"
 msgstr "Disable authenticator app"
 
 #: templates/auth/installation.html:7
-msgid ""
-"Wähle dein Passwort. Im nächsten Schritt sicherst du deinen Zugang mit einem"
-" Passkey oder einer Authenticator-App."
-msgstr ""
-"Choose your password. In the next step, secure your account with a passkey "
-"or an authenticator app."
+msgid "Wähle dein Passwort. Im nächsten Schritt sicherst du deinen Zugang mit einem Passkey oder einer Authenticator-App."
+msgstr "Choose your password. In the next step, secure your account with a passkey or an authenticator app."
 
 #: club/passkey_views.py:42
 msgid "Das aktuelle Passwort ist ungültig."
@@ -2963,9 +2681,7 @@ msgid "Der Authenticator-Code ist ungültig. Bitte verwende einen neuen Code."
 msgstr "The authenticator code is invalid. Please use a new code."
 
 #: club/passkey_views.py:49
-msgid ""
-"Melde dich erneut mit einem Passkey an, um deine Sicherheitsschlüssel zu "
-"verwalten."
+msgid "Melde dich erneut mit einem Passkey an, um deine Sicherheitsschlüssel zu verwalten."
 msgstr "Sign in again with a passkey to manage your security keys."
 
 #: club/passkey_views.py:56 club/passkey_views.py:68
@@ -2997,8 +2713,7 @@ msgid "Passkey-Anmeldung fehlgeschlagen. Bitte starte die Anmeldung erneut."
 msgstr "Passkey sign-in failed. Please start again."
 
 #: club/passkey_views.py:107 club/passkey_views.py:98
-msgid ""
-"Der Passkey konnte nicht eingerichtet werden. Bitte versuche es erneut."
+msgid "Der Passkey konnte nicht eingerichtet werden. Bitte versuche es erneut."
 msgstr "Could not set up the passkey. Please try again."
 
 #: club/passkey_views.py:132
@@ -3006,9 +2721,7 @@ msgid "Richte zuerst einen weiteren Passkey oder eine Authenticator-App ein."
 msgstr "Set up another passkey or an authenticator app first."
 
 #: club/views.py:444
-msgid ""
-"Melde dich erneut mit einem Passkey an, um eine Authenticator-App "
-"einzurichten."
+msgid "Melde dich erneut mit einem Passkey an, um eine Authenticator-App einzurichten."
 msgstr "Sign in again with a passkey to set up an authenticator app."
 
 #: templates/auth/login_otp.html:6
@@ -3016,8 +2729,7 @@ msgid "Anmeldung bestätigen"
 msgstr "Confirm your sign-in"
 
 #: templates/auth/login_otp.html:7
-msgid ""
-"Gib den aktuellen sechsstelligen Code aus deiner Authenticator-App ein."
+msgid "Gib den aktuellen sechsstelligen Code aus deiner Authenticator-App ein."
 msgstr "Enter the current six-digit code from your authenticator app."
 
 #: templates/auth/login_otp.html:18
@@ -3029,10 +2741,8 @@ msgid "Verwende für dieses Konto die Anmeldung mit Passkey."
 msgstr "Use a passkey to sign in to this account."
 
 #: club/views.py
-msgid ""
-"Die Anmeldung ist abgelaufen. Bitte gib E-Mail und Passwort erneut ein."
-msgstr ""
-"Your sign-in attempt has expired. Enter your email and password again."
+msgid "Die Anmeldung ist abgelaufen. Bitte gib E-Mail und Passwort erneut ein."
+msgstr "Your sign-in attempt has expired. Enter your email and password again."
 
 #: club/bank_forms.py:10
 msgid "IBAN des Vereinskontos"
@@ -3047,12 +2757,8 @@ msgid "Bankexport (CSV oder CAMT-XML)"
 msgstr "Bank export (CSV or CAMT XML)"
 
 #: club/bank_forms.py:25
-msgid ""
-"Maximal 5 MB und 10.000 Buchungen. Empfohlen: XML CAMT V8 – gebuchte "
-"Umsätze."
-msgstr ""
-"Maximum 5 MB and 10,000 transactions. Recommended format: CAMT V8 XML for "
-"booked transactions."
+msgid "Maximal 5 MB und 10.000 Buchungen. Empfohlen: XML CAMT V8 – gebuchte Umsätze."
+msgstr "Maximum 5 MB and 10,000 transactions. Recommended format: CAMT V8 XML for booked transactions."
 
 #: club/bank_forms.py:28
 msgid "Die Datei darf höchstens 5 MB groß sein."
@@ -3103,12 +2809,8 @@ msgid "Zusätzlicher Text muss enthalten sein (optional)"
 msgstr "Additional text to match (optional)"
 
 #: club/bank_forms.py:83
-msgid ""
-"Zum Beispiel „Strom“, wenn derselbe Anbieter auch Wasser abrechnet. Die "
-"Regel schlägt eine Kategorie vor; du bestätigst die Zuordnung."
-msgstr ""
-"For example, enter “electricity” if the same supplier also bills for water. "
-"The rule suggests a category for you to confirm."
+msgid "Zum Beispiel „Strom“, wenn derselbe Anbieter auch Wasser abrechnet. Die Regel schlägt eine Kategorie vor; du bestätigst die Zuordnung."
+msgstr "For example, enter “electricity” if the same supplier also bills for water. The rule suggests a category for you to confirm."
 
 #: club/bank_forms.py:87
 msgid "Kontoauszug / Nachweis der Bestände"
@@ -3167,8 +2869,7 @@ msgid "Bankkategorie"
 msgstr "Bank category"
 
 #: club/bank_import.py:51 club/bank_import.py:55
-msgid ""
-"Ungültiger Betrag. Bitte Dezimaltrennzeichen und Spaltenzuordnung prüfen."
+msgid "Ungültiger Betrag. Bitte Dezimaltrennzeichen und Spaltenzuordnung prüfen."
 msgstr "Invalid amount. Check the decimal separator and column mapping."
 
 #: club/bank_import.py:57
@@ -3180,12 +2881,8 @@ msgid "Der Betrag ist zu groß."
 msgstr "The amount is too large."
 
 #: club/bank_import.py:68
-msgid ""
-"Ungültiges Datum. Unterstützt werden TT.MM.JJJJ, TT.MM.JJ, JJJJ-MM-TT und "
-"TT/MM/JJJJ."
-msgstr ""
-"Invalid date. Supported formats are DD.MM.YYYY, DD.MM.YY, YYYY-MM-DD and "
-"DD/MM/YYYY."
+msgid "Ungültiges Datum. Unterstützt werden TT.MM.JJJJ, TT.MM.JJ, JJJJ-MM-TT und TT/MM/JJJJ."
+msgstr "Invalid date. Supported formats are DD.MM.YYYY, DD.MM.YY, YYYY-MM-DD and DD/MM/YYYY."
 
 #: club/bank_import.py:75
 msgid "Die CSV-Zeichenkodierung wird nicht unterstützt."
@@ -3220,21 +2917,16 @@ msgid "Die CSV enthält keine Buchungen."
 msgstr "The CSV contains no transactions."
 
 #: club/bank_import.py:120
-msgid ""
-"Das Auftragskonto stimmt nicht mit dem ausgewählten Vereinskonto überein."
-msgstr ""
-"The account on the statement does not match the selected club account."
+msgid "Das Auftragskonto stimmt nicht mit dem ausgewählten Vereinskonto überein."
+msgstr "The account on the statement does not match the selected club account."
 
 #: club/bank_import.py:122
 msgid "Die Währung stimmt nicht mit dem Vereinskonto überein."
 msgstr "The currency does not match the club account."
 
 #: club/bank_import.py:127
-msgid ""
-"Soll und Haben müssen positive Beträge enthalten; nur eine Seite darf belegt"
-" sein."
-msgstr ""
-"Debit and credit amounts must be positive. Only one side can have an amount."
+msgid "Soll und Haben müssen positive Beträge enthalten; nur eine Seite darf belegt sein."
+msgstr "Debit and credit amounts must be positive. Only one side can have an amount."
 
 #: club/bank_import.py:137
 #, python-format
@@ -3242,15 +2934,11 @@ msgid "CSV-Zeile %(row)s: %(error)s"
 msgstr "CSV row %(row)s: %(error)s"
 
 #: club/bank_import.py:143
-msgid ""
-"Ungültiges oder unsicheres XML. DTDs und externe Entitäten sind nicht "
-"erlaubt."
+msgid "Ungültiges oder unsicheres XML. DTDs und externe Entitäten sind nicht erlaubt."
 msgstr "Invalid or unsafe XML. DTDs and external entities are prohibited."
 
 #: club/bank_import.py:147
-msgid ""
-"Unterstützt werden CAMT.053 V2 und V8 für gebuchte Umsätze. Bitte dieses "
-"XML-Exportformat wählen."
+msgid "Unterstützt werden CAMT.053 V2 und V8 für gebuchte Umsätze. Bitte dieses XML-Exportformat wählen."
 msgstr "Choose a CAMT.053 V2 or V8 XML export of booked transactions."
 
 #: club/bank_import.py:156
@@ -3274,24 +2962,15 @@ msgid "CAMT enthält keinen Kontoauszug."
 msgstr "The CAMT file contains no bank statement."
 
 #: club/bank_import.py:168
-msgid ""
-"CAMT enthält ein anderes Konto. Bitte jedes Vereinskonto getrennt "
-"importieren."
-msgstr ""
-"The CAMT file contains another account. Import each club account separately."
+msgid "CAMT enthält ein anderes Konto. Bitte jedes Vereinskonto getrennt importieren."
+msgstr "The CAMT file contains another account. Import each club account separately."
 
 #: club/bank_import.py:175
-msgid ""
-"CAMT enthält nicht gebuchte Umsätze. Bitte den Export „gebuchte Umsätze“ "
-"verwenden."
-msgstr ""
-"The CAMT file includes unbooked transactions. Export booked transactions "
-"only."
+msgid "CAMT enthält nicht gebuchte Umsätze. Bitte den Export „gebuchte Umsätze“ verwenden."
+msgstr "The CAMT file includes unbooked transactions. Export booked transactions only."
 
 #: club/bank_import.py:185
-msgid ""
-"Ein CAMT-Sammler enthält keine eindeutigen Einzelbeträge. Bitte einen "
-"aufgelösten Export verwenden."
+msgid "Ein CAMT-Sammler enthält keine eindeutigen Einzelbeträge. Bitte einen aufgelösten Export verwenden."
 msgstr "A CAMT batch lacks individual amounts. Use an itemized export."
 
 #: club/bank_import.py:188
@@ -3307,8 +2986,7 @@ msgid "CAMT-Soll-/Haben-Kennzeichnung ist ungültig."
 msgstr "The CAMT debit or credit indicator is invalid."
 
 #: club/bank_import.py:208
-msgid ""
-"Die Summe der CAMT-Einzelbeträge stimmt nicht mit der Bankbuchung überein."
+msgid "Die Summe der CAMT-Einzelbeträge stimmt nicht mit der Bankbuchung überein."
 msgstr "The CAMT line items do not add up to the booked amount."
 
 #: club/bank_import.py:211
@@ -3358,24 +3036,16 @@ msgid "Bankimport als Vorschau angelegt"
 msgstr "Bank import preview created"
 
 #: club/bank_views.py:134
-msgid ""
-"Diese Datei ist bereits hinterlegt. Es wird kein zweiter Import angelegt."
-msgstr ""
-"This file has already been uploaded. You can review its existing import."
+msgid "Diese Datei ist bereits hinterlegt. Es wird kein zweiter Import angelegt."
+msgstr "This file has already been uploaded. You can review its existing import."
 
 #: club/bank_views.py:137 templates/bank/account.html:3
 msgid "Bankexport hochladen"
 msgstr "Upload bank export"
 
 #: club/bank_views.py:138
-msgid ""
-"Wähle möglichst XML (CAMT V8 – gebuchte Umsätze). CSV-CAMT V2/V8 und CSV-"
-"MT940 lassen sich über die Spaltenzuordnung importieren. Text-MT940 wird "
-"noch nicht unterstützt."
-msgstr ""
-"Choose a CAMT V8 XML export of booked transactions if available. You can "
-"also import CSV-CAMT V2/V8 and CSV-MT940 by mapping their columns. Plain-"
-"text MT940 is unsupported."
+msgid "Wähle möglichst XML (CAMT V8 – gebuchte Umsätze). CSV-CAMT V2/V8 und CSV-MT940 lassen sich über die Spaltenzuordnung importieren. Text-MT940 wird noch nicht unterstützt."
+msgstr "Choose a CAMT V8 XML export of booked transactions if available. You can also import CSV-CAMT V2/V8 and CSV-MT940 by mapping their columns. Plain-text MT940 is unsupported."
 
 #: club/bank_views.py:156 club/banking.py:70
 msgid "Diese Datei wurde bereits importiert."
@@ -3394,8 +3064,7 @@ msgid "Bitte zuerst die CSV-Spaltenzuordnung bestätigen."
 msgstr "Confirm the CSV column mapping first."
 
 #: club/bank_views.py:178
-msgid ""
-"Die Vorschau wurde inzwischen geändert. Bitte erneut prüfen und bestätigen."
+msgid "Die Vorschau wurde inzwischen geändert. Bitte erneut prüfen und bestätigen."
 msgstr "The preview has changed. Review it and confirm again."
 
 #: club/bank_views.py:180
@@ -3404,10 +3073,8 @@ msgstr "Bank transactions imported"
 
 #: club/bank_views.py:181
 #, python-format
-msgid ""
-"%(count)s Buchungen importiert; %(skipped)s mögliche Dubletten übersprungen."
-msgstr ""
-"Transactions imported: %(count)s. Possible duplicates skipped: %(skipped)s."
+msgid "%(count)s Buchungen importiert; %(skipped)s mögliche Dubletten übersprungen."
+msgstr "Transactions imported: %(count)s. Possible duplicates skipped: %(skipped)s."
 
 #: club/bank_views.py:184
 msgid "Bankimport prüfen"
@@ -3434,12 +3101,8 @@ msgid "Bankkategorien"
 msgstr "Bank categories"
 
 #: club/bank_views.py:233
-msgid ""
-"Eine Regel benötigt genau eine Kategorie und eine IBAN oder Gläubiger-ID des"
-" Zahlungspartners."
-msgstr ""
-"A rule needs exactly one category and the counterparty’s IBAN or creditor "
-"ID."
+msgid "Eine Regel benötigt genau eine Kategorie und eine IBAN oder Gläubiger-ID des Zahlungspartners."
+msgstr "A rule needs exactly one category and the counterparty’s IBAN or creditor ID."
 
 #: club/bank_views.py:236
 msgid "Der zusätzliche Regeltext muss in dieser Buchung vorkommen."
@@ -3479,24 +3142,15 @@ msgid "Jahresabgleich %(year)s"
 msgstr "Annual reconciliation for %(year)s"
 
 #: club/banking.py:64
-msgid ""
-"Passende Regel für IBAN/Gläubiger-ID, Zahlungsrichtung und optionalen "
-"Buchungstext."
-msgstr ""
-"A rule matches the IBAN or creditor ID, transaction direction, and any "
-"specified description."
+msgid "Passende Regel für IBAN/Gläubiger-ID, Zahlungsrichtung und optionalen Buchungstext."
+msgstr "A rule matches the IBAN or creditor ID, transaction direction, and any specified description."
 
 #: club/banking.py:65
-msgid ""
-"Mehrere Regeln schlagen unterschiedliche Kategorien vor. Bitte manuell "
-"zuordnen."
-msgstr ""
-"Several rules suggest different categories. Choose a category manually."
+msgid "Mehrere Regeln schlagen unterschiedliche Kategorien vor. Bitte manuell zuordnen."
+msgstr "Several rules suggest different categories. Choose a category manually."
 
 #: club/banking.py:74
-msgid ""
-"Bitte für jede mögliche Dublette ausdrücklich übernehmen oder überspringen "
-"auswählen."
+msgid "Bitte für jede mögliche Dublette ausdrücklich übernehmen oder überspringen auswählen."
 msgstr "Choose whether to import or skip each possible duplicate."
 
 #: club/banking.py:92
@@ -3512,12 +3166,8 @@ msgid "Die Teilbeträge müssen zusammen genau dem Bankbetrag entsprechen."
 msgstr "The split amounts must add up to the exact bank transaction amount."
 
 #: club/banking.py:98
-msgid ""
-"Teilbeträge müssen die gleiche Zahlungsrichtung wie die Bankbuchung haben "
-"und dürfen nicht null sein."
-msgstr ""
-"Split amounts must have the same sign as the bank transaction and cannot be "
-"zero."
+msgid "Teilbeträge müssen die gleiche Zahlungsrichtung wie die Bankbuchung haben und dürfen nicht null sein."
+msgstr "Split amounts must have the same sign as the bank transaction and cannot be zero."
 
 #: club/models.py:164
 #, python-brace-format
@@ -3536,24 +3186,13 @@ msgid ""
 "Fälligkeit: {faelligkeit}\n"
 "\n"
 "Vielen Dank für deine Unterstützung unseres Vereins."
-msgstr ""
-"Dear {mitglied},\n"
-"\n"
-"Please pay your membership fee of {betrag} for {jahr}.\n"
-"\n"
-"Fee type: {beitragsart}\n"
-"Member number: {mitgliedsnummer}\n"
-"Due date: {faelligkeit}\n"
-"\n"
-"Thank you for supporting our club."
+msgstr "Dear {mitglied},\n\nPlease pay your membership fee of {betrag} for {jahr}.\n\nFee type: {beitragsart}\nMember number: {mitgliedsnummer}\nDue date: {faelligkeit}\n\nThank you for supporting our club."
 
 #: club/models.py:166
 msgid ""
 "Mit freundlichen Grüßen\n"
 "Der Vorstand"
-msgstr ""
-"Kind regards,\n"
-"The board"
+msgstr "Kind regards,\nThe board"
 
 #: club/models.py:182
 msgid "Kontobezeichnung"
@@ -3713,11 +3352,8 @@ msgid "Zuordnung konnte nicht gespeichert werden."
 msgstr "The assignment could not be saved."
 
 #: templates/bank/account.html:11
-msgid ""
-"Speichern nicht bestätigt. Bitte die Seite neu laden und die Zuordnung "
-"prüfen."
-msgstr ""
-"The save could not be confirmed. Reload the page and check the assignment."
+msgid "Speichern nicht bestätigt. Bitte die Seite neu laden und die Zuordnung prüfen."
+msgstr "The save could not be confirmed. Reload the page and check the assignment."
 
 #: templates/bank/account.html:12
 msgid "Alle Buchungen dieser Seite auswählen"
@@ -3759,9 +3395,7 @@ msgid "Zuordnungsregeln"
 msgstr "Assignment rules"
 
 #: templates/bank/account.html:18
-msgid ""
-"Regeln schlagen Kategorien vor. Bestehende Zuordnungen werden nicht "
-"verändert."
+msgid "Regeln schlagen Kategorien vor. Bestehende Zuordnungen werden nicht verändert."
 msgstr "Rules suggest categories. Existing assignments are kept."
 
 #: templates/bank/account.html:19
@@ -3774,12 +3408,8 @@ msgid "Aktivieren"
 msgstr "Enable"
 
 #: templates/bank/account.html:19
-msgid ""
-"Beim Zuordnen einer Buchung kannst du eine Regel für kommende Buchungen "
-"speichern."
-msgstr ""
-"When categorizing a transaction, you can save a rule for future "
-"transactions."
+msgid "Beim Zuordnen einer Buchung kannst du eine Regel für kommende Buchungen speichern."
+msgstr "When categorizing a transaction, you can save a rule for future transactions."
 
 #: templates/bank/categories.html:3
 msgid "FINANZVERWALTUNG"
@@ -3843,8 +3473,7 @@ msgstr "Create account"
 
 #: templates/bank/home.html:3
 msgid "Bankexporte importieren, Buchungen zuordnen und Bestände abgleichen."
-msgstr ""
-"Import bank statements, categorize transactions, and reconcile balances."
+msgstr "Import bank statements, categorize transactions, and reconcile balances."
 
 #: templates/bank/home.html:5
 msgid "Vereinskonten"
@@ -3855,12 +3484,8 @@ msgid "Buchungen öffnen"
 msgstr "Open transactions"
 
 #: templates/bank/home.html:7
-msgid ""
-"Lege zuerst das Vereinskonto mit seiner IBAN an. Danach kannst du "
-"Bankexporte hochladen."
-msgstr ""
-"First create the club account using its IBAN. You can then upload bank "
-"exports."
+msgid "Lege zuerst das Vereinskonto mit seiner IBAN an. Danach kannst du Bankexporte hochladen."
+msgstr "First create the club account using its IBAN. You can then upload bank exports."
 
 #: templates/bank/home.html:8
 msgid "Letzte Importe"
@@ -3880,12 +3505,8 @@ msgstr "Import complete"
 
 #: templates/bank/import.html:5
 #, python-format
-msgid ""
-"%(imported_count)s Buchungen übernommen, %(skipped_count)s mögliche "
-"Dubletten übersprungen."
-msgstr ""
-"Transactions imported: %(imported_count)s. Possible duplicates skipped: "
-"%(skipped_count)s."
+msgid "%(imported_count)s Buchungen übernommen, %(skipped_count)s mögliche Dubletten übersprungen."
+msgstr "Transactions imported: %(imported_count)s. Possible duplicates skipped: %(skipped_count)s."
 
 #: templates/bank/import.html:5
 msgid "Zu den Buchungen"
@@ -3897,12 +3518,8 @@ msgstr "1. Map CSV columns"
 
 #: templates/bank/import.html:6
 #, python-format
-msgid ""
-"Prüfe die vorgeschlagenen Spalten und das Dezimaltrennzeichen. Fehlende "
-"Währung wird mit %(currency)s ergänzt."
-msgstr ""
-"Review the proposed columns and decimal separator. Missing currencies will "
-"default to %(currency)s."
+msgid "Prüfe die vorgeschlagenen Spalten und das Dezimaltrennzeichen. Fehlende Währung wird mit %(currency)s ergänzt."
+msgstr "Review the proposed columns and decimal separator. Missing currencies will default to %(currency)s."
 
 #: templates/bank/import.html:7
 msgid "Zuordnung und Originalvorschau"
@@ -3918,12 +3535,8 @@ msgstr "Review transactions"
 
 #: templates/bank/import.html:8
 #, python-format
-msgid ""
-"%(count)s Buchungen erkannt. Bei mehr als 200 Buchungen zeigt diese Vorschau"
-" die ersten 200; übernommen werden alle bestätigten Buchungen."
-msgstr ""
-"Transactions found: %(count)s. The preview shows the first 200 transactions."
-" All confirmed transactions will be imported."
+msgid "%(count)s Buchungen erkannt. Bei mehr als 200 Buchungen zeigt diese Vorschau die ersten 200; übernommen werden alle bestätigten Buchungen."
+msgstr "Transactions found: %(count)s. The preview shows the first 200 transactions. All confirmed transactions will be imported."
 
 #: templates/bank/import.html:9
 msgid "Bestände aus dem CAMT-Kontoauszug"
@@ -3939,12 +3552,8 @@ msgid "am %(date)s: %(amount)s %(currency)s"
 msgstr "on %(date)s: %(amount)s %(currency)s"
 
 #: templates/bank/import.html:9
-msgid ""
-"Diese Bestände beziehen sich auf den jeweiligen Kontoauszug. Jahresbestände "
-"werden im Jahresabgleich gesondert erfasst."
-msgstr ""
-"These balances apply to the individual statement. Record annual balances "
-"separately in the annual reconciliation."
+msgid "Diese Bestände beziehen sich auf den jeweiligen Kontoauszug. Jahresbestände werden im Jahresabgleich gesondert erfasst."
+msgstr "These balances apply to the individual statement. Record annual balances separately in the annual reconciliation."
 
 #: templates/bank/import.html:10
 msgid "Mögliche Dublette"
@@ -3964,21 +3573,13 @@ msgid "Mögliche Dubletten entscheiden"
 msgstr "Resolve possible duplicates"
 
 #: templates/bank/import.html:12
-msgid ""
-"Diese Positionen ähneln bereits importierten Buchungen. Auch echte "
-"wiederholte Zahlungen sind möglich."
-msgstr ""
-"These entries resemble transactions already imported. They may also be "
-"genuine repeat payments."
+msgid "Diese Positionen ähneln bereits importierten Buchungen. Auch echte wiederholte Zahlungen sind möglich."
+msgstr "These entries resemble transactions already imported. They may also be genuine repeat payments."
 
 #: templates/bank/import.html:12
 #, python-format
-msgid ""
-"Zeile %(source_row)s: %(booked_on)s · %(name)s · %(amount)s %(currency)s · "
-"%(memo)s"
-msgstr ""
-"Row %(source_row)s: %(booked_on)s · %(name)s · %(amount)s %(currency)s · "
-"%(memo)s"
+msgid "Zeile %(source_row)s: %(booked_on)s · %(name)s · %(amount)s %(currency)s · %(memo)s"
+msgstr "Row %(source_row)s: %(booked_on)s · %(name)s · %(amount)s %(currency)s · %(memo)s"
 
 #: templates/bank/import.html:12
 msgid "Bitte entscheiden"
@@ -3993,12 +3594,8 @@ msgid "Weitere echte Buchung – übernehmen"
 msgstr "Separate transaction — import"
 
 #: templates/bank/import.html:13
-msgid ""
-"Ich habe Konto, Beträge und Vorschau geprüft und möchte die Buchungen "
-"übernehmen."
-msgstr ""
-"I have reviewed the account, amounts, and preview and want to import these "
-"transactions."
+msgid "Ich habe Konto, Beträge und Vorschau geprüft und möchte die Buchungen übernehmen."
+msgstr "I have reviewed the account, amounts, and preview and want to import these transactions."
 
 #: templates/bank/import.html:13
 msgid "Buchungen importieren"
@@ -4034,14 +3631,8 @@ msgstr "Category and split amounts"
 
 #: templates/bank/transaction.html:6
 #, python-format
-msgid ""
-"Eine Buchung kann auf mehrere Kategorien verteilt werden. Die Summe muss "
-"%(amount)s %(currency)s ergeben. Für weitere Teilbeträge zuerst die "
-"zusätzliche Zeile ausfüllen und speichern."
-msgstr ""
-"You can split a transaction across categories. The total must equal "
-"%(amount)s %(currency)s. To add another split, fill in the extra row and "
-"save."
+msgid "Eine Buchung kann auf mehrere Kategorien verteilt werden. Die Summe muss %(amount)s %(currency)s ergeben. Für weitere Teilbeträge zuerst die zusätzliche Zeile ausfüllen und speichern."
+msgstr "You can split a transaction across categories. The total must equal %(amount)s %(currency)s. To add another split, fill in the extra row and save."
 
 #: templates/bank/transaction.html:7
 #, python-format
@@ -4088,24 +3679,13 @@ msgid "Importierte Buchungstage: %(booked_on)s bis %(other_booked_on)s."
 msgstr "Imported booking dates: %(booked_on)s to %(other_booked_on)s."
 
 #: templates/bank/year.html:6
-msgid ""
-"Der Bestandsabgleich bestätigt rechnerische Übereinstimmung. "
-"Vollständigkeit, Belege und weitere Konten oder die Barkasse müssen "
-"gesondert geprüft werden."
-msgstr ""
-"Reconciliation checks whether the figures agree. Check completeness, "
-"supporting documents, other accounts, and petty cash separately."
+msgid "Der Bestandsabgleich bestätigt rechnerische Übereinstimmung. Vollständigkeit, Belege und weitere Konten oder die Barkasse müssen gesondert geprüft werden."
+msgstr "Reconciliation checks whether the figures agree. Check completeness, supporting documents, other accounts, and petty cash separately."
 
 #: templates/bank/year.html:7
 #, python-format
-msgid ""
-"Anfangsbestand: %(opening_balance)s %(currency)s · Errechneter Endbestand: "
-"%(expected)s %(currency)s · Endbestand laut Kontoauszug: %(closing_balance)s"
-" %(currency)s"
-msgstr ""
-"Opening balance: %(opening_balance)s %(currency)s · Calculated closing "
-"balance: %(expected)s %(currency)s · Closing balance on statement: "
-"%(closing_balance)s %(currency)s"
+msgid "Anfangsbestand: %(opening_balance)s %(currency)s · Errechneter Endbestand: %(expected)s %(currency)s · Endbestand laut Kontoauszug: %(closing_balance)s %(currency)s"
+msgstr "Opening balance: %(opening_balance)s %(currency)s · Calculated closing balance: %(expected)s %(currency)s · Closing balance on statement: %(closing_balance)s %(currency)s"
 
 #: templates/bank/year.html:7
 #, python-format
@@ -4184,12 +3764,8 @@ msgstr "Due on %(date)s"
 
 #: templates/pdf/invoice.html
 #, python-format
-msgid ""
-"Vorabinformation zur SEPA-Basislastschrift: Wir ziehen %(amount)s am "
-"%(date)s vom Konto %(iban)s des Kontoinhabers %(debtor)s ein."
-msgstr ""
-"SEPA Direct Debit advance notice: We will collect %(amount)s on %(date)s "
-"from account %(iban)s, held by %(debtor)s."
+msgid "Vorabinformation zur SEPA-Basislastschrift: Wir ziehen %(amount)s am %(date)s vom Konto %(iban)s des Kontoinhabers %(debtor)s ein."
+msgstr "SEPA Direct Debit advance notice: We will collect %(amount)s on %(date)s from account %(iban)s, held by %(debtor)s."
 
 #: templates/pdf/invoice.html
 #, python-format
@@ -4197,9 +3773,7 @@ msgid "Bitte überweise %(amount)s bis %(date)s an:"
 msgstr "Please transfer %(amount)s by %(date)s to:"
 
 #: templates/pdf/invoice.html
-msgid ""
-"Beitragsanforderung für den Vereinsmitgliedsbeitrag. Kein "
-"Umsatzsteuerausweis."
+msgid "Beitragsanforderung für den Vereinsmitgliedsbeitrag. Kein Umsatzsteuerausweis."
 msgstr "Membership fee notice. No VAT is itemized."
 
 #: club/pdf.py
@@ -4243,519 +3817,3 @@ msgstr "Installation completed"
 #: club/management/commands/seed_demo.py
 msgid "Fiktive Demodaten angelegt"
 msgstr "Sample data created"
-
-msgid "%(n)s Beiträge erzeugt."
-msgstr "%(n)s contributions created."
-
-msgid "API-Zugang erstellen"
-msgstr "Create API token"
-
-msgid "API-Zugänge"
-msgstr "API tokens"
-
-msgid "Abgelehnt"
-msgstr "Rejected"
-
-msgid "Ablehnen"
-msgstr "Reject"
-
-msgid "An Paperless senden"
-msgstr "Send to Paperless"
-
-msgid "An Paperless übergeben. Importstatus dort prüfen."
-msgstr "Submitted to Paperless. Check import status there."
-
-msgid "Anfangsbestand bereits erfasst."
-msgstr "Opening balance already recorded."
-
-msgid "Anschaffung am"
-msgstr "Acquired on"
-
-msgid "Anschaffungskosten"
-msgstr "Acquisition cost"
-
-msgid "Art"
-msgstr "Type"
-
-msgid "Ausgabe"
-msgstr "Expense"
-
-msgid "Ausgaben"
-msgstr "Expenses"
-
-msgid "Ausgeliehen am"
-msgstr "Borrowed on"
-
-msgid "Auslagenerstattung"
-msgstr "Expense reimbursement"
-
-msgid "Bar"
-msgstr "Cash"
-
-msgid "Befreit"
-msgstr "Exempt"
-
-msgid "Beitragsermäßigungen und Befreiungen"
-msgstr "Contribution reductions and exemptions"
-
-msgid "Beitragszahlung"
-msgstr "Contribution payment"
-
-msgid "Beitragszeitraum"
-msgstr "Contribution period"
-
-msgid "Beiträge"
-msgstr "Contributions"
-
-msgid "Beiträge erzeugen"
-msgstr "Generate contributions"
-
-msgid "Beiträge verbindlich erzeugen"
-msgstr "Confirm contribution generation"
-
-msgid "Beleg"
-msgstr "Receipt"
-
-msgid "Beleg muss als Finanzbeleg abgelegt sein."
-msgstr "Document must be a financial receipt."
-
-msgid "Beleg-ID"
-msgstr "Receipt ID"
-
-msgid "Belegdatei fehlt oder ist ungültig."
-msgstr "Receipt file is missing or invalid."
-
-msgid "Bereits erstattet."
-msgstr "Already reimbursed."
-
-msgid "Bericht archivieren"
-msgstr "Archive report"
-
-msgid "Beschlossen"
-msgstr "Adopted"
-
-msgid "Beschluss"
-msgstr "Resolution"
-
-msgid "Beschlüsse"
-msgstr "Resolutions"
-
-msgid "Bestätigt"
-msgstr "Confirmed"
-
-msgid "Betrag muss positiv sein und höchstens zwei Nachkommastellen haben."
-msgstr "Amount must be positive with at most two decimal places."
-
-msgid "Bezahlt / befreit"
-msgstr "Paid / exempt"
-
-msgid "Bezeichnung"
-msgstr "Label"
-
-msgid "Bitte einen Grund angeben."
-msgstr "Please provide a reason."
-
-msgid "Buchen"
-msgstr "Post"
-
-msgid "Buchung bereits storniert oder Gegenbuchung."
-msgstr "Entry already reversed or is a reversal."
-
-msgid "Buchung erfassen"
-msgstr "Record transaction"
-
-msgid "Buchung fehlgeschlagen."
-msgstr "Transaction failed."
-
-msgid "Buchung gespeichert."
-msgstr "Transaction saved."
-
-msgid "Buchungsdatum"
-msgstr "Transaction date"
-
-msgid "Buchungsdatum darf nicht in der Zukunft liegen."
-msgstr "Transaction date cannot be in the future."
-
-msgid "Buchungsvorschlag bestätigen"
-msgstr "Confirm transaction proposal"
-
-msgid "Budget"
-msgstr "Budget"
-
-msgid "Budgetplanung"
-msgstr "Budget planning"
-
-msgid "Budgets"
-msgstr "Budgets"
-
-msgid "Dashboard anpassen"
-msgstr "Customize dashboard"
-
-msgid "Dashboard-Elemente"
-msgstr "Dashboard widgets"
-
-msgid "Datei"
-msgstr "File"
-
-msgid "Datei gespeichert."
-msgstr "File saved."
-
-msgid "Datei hochladen"
-msgstr "Upload file"
-
-msgid "Datei wurde verändert."
-msgstr "File has been modified."
-
-msgid "Datei zu groß."
-msgstr "File too large."
-
-msgid "Diese Buchungs-ID wurde bereits verwendet."
-msgstr "This transaction ID has already been used."
-
-msgid "Dieses Geschäftsjahr ist abgeschlossen."
-msgstr "This financial year is closed."
-
-msgid "Dokumente"
-msgstr "Documents"
-
-msgid "Eigene Mitgliedsfelder"
-msgstr "Custom member fields"
-
-msgid "Einnahme"
-msgstr "Income"
-
-msgid "Einnahmen"
-msgstr "Income"
-
-msgid "Eintrag konnte nicht gespeichert werden. Prüfe die Eingaben."
-msgstr "Could not save record. Check your inputs."
-
-msgid "Erinnerung gesendet."
-msgstr "Reminder sent."
-
-msgid "Erinnerung senden"
-msgstr "Send reminder"
-
-msgid "Ermäßigung"
-msgstr "Reduction"
-
-msgid "Ermäßigung übersteigt den Beitrag."
-msgstr "Reduction exceeds contribution."
-
-msgid "Erstatten"
-msgstr "Reimburse"
-
-msgid "Erstattung zuerst freigeben."
-msgstr "Approve reimbursement first."
-
-msgid "Erstellen"
-msgstr "Create"
-
-msgid "Feld"
-msgstr "Field"
-
-msgid "Finanzbeleg"
-msgstr "Financial receipt"
-
-msgid "Finanzbeleg erforderlich."
-msgstr "Financial receipt required."
-
-msgid "Finanzen"
-msgstr "Finances"
-
-msgid "Forderungen (optional, in Auswahlreihenfolge zuordnen)"
-msgstr "Contribution demands (optional, allocated in listed order)"
-
-msgid "Freigeben"
-msgstr "Approve"
-
-msgid "Fällige wiederkehrende Ausgaben"
-msgstr "Due recurring expenses"
-
-msgid "Fälligkeitstag"
-msgstr "Due day"
-
-msgid "Gegenbuchung erstellt."
-msgstr "Reversal created."
-
-msgid "Gegenstand"
-msgstr "Item"
-
-msgid "Geschäftsjahr abgeschlossen"
-msgstr "Financial year closed"
-
-msgid "Geschäftsjahr abschließen"
-msgstr "Close financial year"
-
-msgid "Gespeichert."
-msgstr "Saved."
-
-msgid "Grund"
-msgstr "Reason"
-
-msgid "Gültig ab"
-msgstr "Valid from"
-
-msgid "Gültigkeit (Tage)"
-msgstr "Validity (days)"
-
-msgid "Halbjährlich"
-msgstr "Semiannually"
-
-msgid "Integrationen"
-msgstr "Integrations"
-
-msgid "Intervall (Monate)"
-msgstr "Interval (months)"
-
-msgid "Inventar"
-msgstr "Inventory"
-
-msgid "Inventarnummer"
-msgstr "Inventory number"
-
-msgid "Ist"
-msgstr "Actual"
-
-msgid "Jahresbericht"
-msgstr "Annual report"
-
-msgid "Jährlich"
-msgstr "Annually"
-
-msgid "Kassenbuch"
-msgstr "Cash journal"
-
-msgid "Keine Beiträge vorhanden."
-msgstr "No contributions."
-
-msgid "Keine Buchungen vorhanden."
-msgstr "No transactions."
-
-msgid "Keine Budgets vorhanden."
-msgstr "No budgets."
-
-msgid "Keine Dokumente."
-msgstr "No documents."
-
-msgid "Keine fälligen Ausgaben."
-msgstr "No expenses due."
-
-msgid "Keine neuen Beiträge."
-msgstr "No new contributions."
-
-msgid "Keine offenen Erstattungen."
-msgstr "No outstanding reimbursements."
-
-msgid "Keine offenen Vorschläge."
-msgstr "No pending proposals."
-
-msgid "Konten"
-msgstr "Accounts"
-
-msgid "Konten und Kassen"
-msgstr "Accounts and cash"
-
-msgid "Konto / Kasse"
-msgstr "Account / cash"
-
-msgid "Konto inaktiv."
-msgstr "Account inactive."
-
-msgid "Leihgaben"
-msgstr "Loans"
-
-msgid "Mitgliedsfeldwerte"
-msgstr "Member field values"
-
-msgid "Monatlich"
-msgstr "Monthly"
-
-msgid "Nein"
-msgstr "No"
-
-msgid "Neu"
-msgstr "New"
-
-msgid "Noch keine Konten angelegt."
-msgstr "No accounts created yet."
-
-msgid "Noch nicht fällig."
-msgstr "Not yet due."
-
-msgid ""
-"Nur Beitragszahlungen und Rückerstattungen können Forderungen zugeordnet "
-"werden."
-msgstr "Only contribution payments and refunds can be allocated to demands."
-
-msgid "Nur PDF, JPEG oder PNG erlaubt."
-msgstr "Only PDF, JPEG or PNG allowed."
-
-msgid "Nur vergangene Jahre können abgeschlossen werden."
-msgstr "Only past years can be closed."
-
-msgid "Nächste Fälligkeit"
-msgstr "Next due date"
-
-msgid "Offene Buchungsvorschläge"
-msgstr "Pending transaction proposals"
-
-msgid "Offene Erstattungen"
-msgstr "Outstanding reimbursements"
-
-msgid "Offener Mitgliedsbeitrag"
-msgstr "Outstanding membership contribution"
-
-msgid "Ohne Kategorie"
-msgstr "Uncategorized"
-
-msgid "Ohne Projekt"
-msgstr "No project"
-
-msgid ""
-"Paperless-Übergabe fehlgeschlagen. Importstatus vor erneutem Versuch prüfen."
-msgstr "Paperless submission failed. Verify import status before retrying."
-
-msgid "Projekt"
-msgstr "Project"
-
-msgid "Projekte"
-msgstr "Projects"
-
-msgid "Projekte und Veranstaltungen"
-msgstr "Projects and events"
-
-msgid "Quartalsweise"
-msgstr "Quarterly"
-
-msgid "Rest"
-msgstr "Remaining"
-
-msgid "Rückerstattung"
-msgstr "Refund"
-
-msgid "Rückgabe fällig"
-msgstr "Return due"
-
-msgid "Rückgabedatum liegt in der Zukunft."
-msgstr "Return date is in the future."
-
-msgid "SMTP, Empfänger oder offener Betrag fehlt."
-msgstr "SMTP, recipient or outstanding amount missing."
-
-msgid "Schreibvorschläge erlauben"
-msgstr "Allow write proposals"
-
-msgid "Seitennavigation"
-msgstr "Pagination"
-
-msgid "Soll"
-msgstr "Planned"
-
-msgid "Standardbeitrag"
-msgstr "Default contribution"
-
-msgid "Standort"
-msgstr "Location"
-
-msgid "Stornieren"
-msgstr "Reverse"
-
-msgid "Storno"
-msgstr "Reversal"
-
-msgid "Storno würde falschen Beitragssaldo erzeugen."
-msgstr "Reversal would cause an invalid contribution balance."
-
-msgid "Summe der Zuordnungen ist ungültig."
-msgstr "Invalid allocation total."
-
-msgid "Text"
-msgstr "Text"
-
-msgid "Token jetzt kopieren. Er wird nur einmal angezeigt."
-msgstr "Copy token now. It is shown only once."
-
-msgid "Umbuchung"
-msgstr "Transfer"
-
-msgid "Ungültige Aktion."
-msgstr "Invalid action."
-
-msgid "Ungültige Buchungsart."
-msgstr "Invalid transaction type."
-
-msgid "Ungültige Dateigröße."
-msgstr "Invalid file size."
-
-msgid "Ungültige Zuordnung."
-msgstr "Invalid allocation."
-
-msgid "Ungültiger Speicherpfad."
-msgstr "Invalid storage path."
-
-msgid "Ungültiger Vereinsbezug."
-msgstr "Invalid club reference."
-
-msgid "Ungültiger Vorschlag."
-msgstr "Invalid proposal."
-
-msgid "Ungültiges Jahr."
-msgstr "Invalid year."
-
-msgid "Verbindlich buchen"
-msgstr "Confirm transaction"
-
-msgid "Versand fehlgeschlagen."
-msgstr "Delivery failed."
-
-msgid "Vorschau hat sich geändert. Bitte erneut prüfen."
-msgstr "Preview has changed. Check again."
-
-msgid "Vorschlag abgelaufen oder Zugang entzogen."
-msgstr "Proposal expired or access revoked."
-
-msgid "Vorschlag bereits bearbeitet."
-msgstr "Proposal already processed."
-
-msgid "Wert"
-msgstr "Value"
-
-msgid "Wiederkehrende Ausgabe gebucht."
-msgstr "Recurring expense recorded."
-
-msgid "Wiederkehrende Ausgaben"
-msgstr "Recurring expenses"
-
-msgid "Zahlung erfassen"
-msgstr "Record payment"
-
-msgid "Zahlungsart"
-msgstr "Payment method"
-
-msgid "Zielkonto"
-msgstr "Destination account"
-
-msgid "Zielkonto bei Umbuchung erforderlich und muss abweichen."
-msgstr "Transfer requires a different destination account."
-
-msgid "Zuordnung übersteigt den verfügbaren Betrag."
-msgstr "Allocation exceeds available amount."
-
-msgid "Zurückgegeben am"
-msgstr "Returned on"
-
-msgid "Zustand"
-msgstr "Condition"
-
-msgid "Kassenprüfung"
-msgstr "Financial auditor"
-
-msgid "Kalender exportieren"
-msgstr "Export calendar"
-
-msgid "Das Intervall eines verwendeten Tarifs kann nicht geändert werden."
-msgstr "The interval of a used tariff cannot be changed."
-
-msgid "Beitragszuweisungen dürfen sich nicht überschneiden."
-msgstr "Contribution assignments must not overlap."
