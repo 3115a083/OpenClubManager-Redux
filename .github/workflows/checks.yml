@@ -1,0 +1,51 @@
+name: Tests and dependency security
+on:
+  workflow_call:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: python scripts/fetch_sepa_schema.py
+      - run: sudo apt-get update && sudo apt-get install -y gettext
+      - name: Check compiled translations and format placeholders
+        run: |
+          for source in locale/*/LC_MESSAGES/*.po config/framework_locale/*/LC_MESSAGES/django.po; do
+            msgfmt --check-format "$source" -o "$RUNNER_TEMP/catalog.mo"
+            # GNU gettext versions can serialize identical messages with different hash tables.
+            msgunfmt --sort-output --no-wrap "$RUNNER_TEMP/catalog.mo" -o "$RUNNER_TEMP/expected.po"
+            msgunfmt --sort-output --no-wrap "${source%.po}.mo" -o "$RUNNER_TEMP/shipped.po"
+            diff -u "$RUNNER_TEMP/expected.po" "$RUNNER_TEMP/shipped.po"
+          done
+      - run: python manage.py test club
+        env:
+          DJANGO_DEBUG: '1'
+      - run: python -m unittest discover -s tests -p 'test_*.py'
+      - run: python manage.py makemigrations --check --dry-run
+        env:
+          DJANGO_DEBUG: '1'
+      - run: pip-audit -r requirements.txt --no-deps --disable-pip
+      - run: docker build -t openclubmanager:test .
+  production-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: sudo apt-get update && sudo apt-get install -y age
+      - run: python scripts/verify_production.py
