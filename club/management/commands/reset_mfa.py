@@ -9,7 +9,8 @@ class Command(BaseCommand):
     help = 'MFA nach Identitätsprüfung mit Serverzugriff zurücksetzen und Sitzungen widerrufen.'
     def add_arguments(self, parser): parser.add_argument('--email', required=True)
     def handle(self, *args, **options):
-        user = get_user_model().objects.filter(username=options['email'].strip().lower()).first()
+        from club.auth import find_login_user
+        user = find_login_user(options['email'])
         if not user: raise CommandError('Konto nicht gefunden.')
         if input(f'TOTP und alle Passkeys für {user.email} zurücksetzen? Zum Bestätigen RESET eingeben: ') != 'RESET': raise CommandError('Abgebrochen.')
         with transaction.atomic():

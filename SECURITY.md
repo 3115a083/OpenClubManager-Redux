@@ -9,6 +9,16 @@ issues.
   a trusted reverse proxy, no public database ports and private receipt paths.
 - Financial transactions are append-only in the application, not immutable against
   a database administrator. Role and club membership are checked on each API call.
+- Default first-login credentials are intentionally known (`admin` / `admin`).
+  Start new databases in an access-restricted network and rotate both credentials
+  plus enroll MFA before making the instance public. For public provisioning set
+  `REDUX_BOOTSTRAP_ADMIN=0` before the first start and use the one-time setup link.
+  The initial account has no club access until the mandatory rotation succeeds.
+- OAuth/OIDC is opt-in. Authorization codes use S256 PKCE and a five-minute,
+  single-use state bound to the browser session. OIDC ID tokens are verified with
+  Authlib (issuer, audience, signature, expiration and nonce). Use only trusted
+  HTTPS identity providers. Link accounts explicitly with local reauthentication;
+  never trust email or provider roles. Local MFA is not bypassed by OAuth.
 - Secrets belong in a private environment file. Rotate API tokens and disable
   unused connectors. Telegram is restricted to a configured private chat.
 - The API has limited read projections and all external financial writes require

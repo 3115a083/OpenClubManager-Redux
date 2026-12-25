@@ -21,7 +21,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">{% translate 'Zum Inhalt' %}</a>
-  {% if user.is_authenticated %}
+  {% if user.is_authenticated and not first_login_required %}
   <div class="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="{% translate 'Hauptnavigation' %}">
       <button class="sidebar-close button quiet" id="menu-close" type="button" aria-label="{% translate 'Menü schließen' %}">{% translate 'Menü schließen' %}</button>
@@ -47,6 +47,6 @@
         {% if messages %}<div class="messages" role="status">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
         {% block content %}{% endblock %}
       </main>
-  {% if user.is_authenticated %}<footer class="app-footer"><span>OpenClubManager Redux</span><span>{% translate 'Gemeinsam mehr bewegen.' %}</span></footer></div></div>{% else %}<footer class="auth-footer">{% translate 'Open Source. Auf deiner Hardware. In deiner Hand.' %}</footer></div>{% endif %}
+  {% if user.is_authenticated and not first_login_required %}<footer class="app-footer"><span>OpenClubManager Redux</span><span>{% translate 'Gemeinsam mehr bewegen.' %}</span></footer></div></div>{% else %}<footer class="auth-footer">{% translate 'Open Source. Auf deiner Hardware. In deiner Hand.' %}</footer></div>{% endif %}
 </body>
 </html>
