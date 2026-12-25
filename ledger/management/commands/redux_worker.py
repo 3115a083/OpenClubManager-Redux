@@ -19,7 +19,7 @@ class Command(BaseCommand):
         parser.add_argument("--watch",action="store_true")
     def handle(self,*args,**options):
         while True:
-            close_old_connections()
+            if options["watch"]:close_old_connections()
             if settings.REDUX_WEBHOOK_URL:
                 for key in Outbox.objects.filter(sent_at__isnull=True,attempts__lt=10).values_list("pk",flat=True)[:10]:
                     with transaction.atomic():

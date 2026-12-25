@@ -97,7 +97,7 @@ docker compose run --rm --no-deps --entrypoint tar app -C /data -czf - receipts 
 docker compose up -d
 ```
 
-Bei nicht aktivierten Profilen nur bestehende Dienste stoppen. Restore zuerst in einer isolierten Installation mit neuen Volumes testen. Datenbankdump mit `pg_restore` unter dem lokalen Datenbankadministrator und Belege mit originaler UID/GID wiederherstellen, dann Integrität, Belegzugriff und Salden prüfen. Nutze kein Upstream-Backupskript für Redux, da es die separate Belegablage nicht berücksichtigt. Automatisierte Restore-Prüfung für Redux steht noch aus.
+Bei nicht aktivierten Profilen nur bestehende Dienste stoppen. Restore zuerst in einer isolierten Installation mit neuen Volumes testen. Datenbankdump mit `pg_restore` unter dem lokalen Datenbankadministrator und Belege mit originaler UID/GID wiederherstellen, dann Integrität, Belegzugriff und Salden prüfen. Nutze kein Upstream-Backupskript für Redux, da es die separate Belegablage nicht berücksichtigt. Die CI prüft einen isolierten Datenbank-/Beleg-Restore mit synthetischen Testdaten. Ein Restore deiner echten Installation muss separat geübt werden.
 
 ## Entwicklung und Sicherheit
 
@@ -110,7 +110,7 @@ DJANGO_DEBUG=1 python manage.py test ledger
 DJANGO_DEBUG=1 python manage.py runserver
 ```
 
-Entwicklungsmodus nutzt SQLite. Produktion erfordert PostgreSQL. Die Legacy-Tests verwenden ausschließlich explizit aktivierte Altfunktionen. CI baut die Container und prüft einen isolierten Produktionsstack; Release-Workflow veröffentlicht nur nach erfolgreicher Prüfung von main. Die externe unabhängige Prüfung, Image-Digest-Pinning und der Test auf TrueNAS stehen vor produktiver Freigabe an. Hinweise: [SECURITY.md](SECURITY.md).
+Entwicklungsmodus nutzt SQLite. Produktion erfordert PostgreSQL. Die Legacy-Tests verwenden ausschließlich explizit aktivierte Altfunktionen. CI baut die Container und prüft einen isolierten Produktionsstack; Release-Workflow veröffentlicht nur nach erfolgreicher Prüfung von main. Die Basisimages für Python, PostgreSQL und Caddy sind per Digest fixiert. Externe unabhängige Prüfung, Image-/OS-Sicherheitsprüfung, Fixierung des veröffentlichten Redux-Image-Digests und Test auf TrueNAS stehen vor produktiver Freigabe an. Hinweise: [SECURITY.md](SECURITY.md).
 
 ## Lizenz und Herkunft
 

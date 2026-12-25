@@ -29,9 +29,6 @@ def main():
             denied=run("exec","-T","db","psql","-v","ON_ERROR_STOP=1","-U","openclubmanager","-d","openclubmanager","-c","CREATE ROLE forbidden_qa",check=False)
             assert denied.returncode!=0
             print("Redux stack, PostgreSQL runtime role, proxy and receipt volume verified.",flush=True)
-            for image in ("postgres:17-alpine","caddy:2-alpine"):
-                digest=subprocess.check_output(["docker","image","inspect","--format","{{index .RepoDigests 0}}",image],text=True).strip()
-                print("Verified dependency image: "+digest,flush=True)
             # Provision disposable databases through local bootstrap administration;
             # run the app suite and restore as the restricted production runtime role.
             for database in ("test_openclubmanager","redux_restore_qa"):
