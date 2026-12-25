@@ -1,0 +1,193 @@
+name: openclubmanager-redux
+x-runtime: &runtime
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 128
+  tmpfs: ["/tmp:size=64m,mode=1777"]
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: "3"}
+
+services:
+  db:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment:
+      POSTGRES_DB: openclubmanager
+      POSTGRES_USER: openclubmanager_bootstrap
+      POSTGRES_PASSWORD: ${DB_BOOTSTRAP_PASSWORD:?Set DB_BOOTSTRAP_PASSWORD}
+      REDUX_DB_PASSWORD: ${REDUX_DB_PASSWORD:?Set REDUX_DB_PASSWORD}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=trust
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    configs:
+      - source: db_init
+        target: /docker-entrypoint-initdb.d/10-redux.sql
+    networks: [backend]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U openclubmanager -d openclubmanager']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+
+  app:
+    <<: *runtime
+    image: ${REDUX_IMAGE:-ghcr.io/3115a083/openclubmanager-redux:0.1.0-beta}
+    environment: &app_env
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY}
+      DJANGO_DEBUG: "0"
+      DJANGO_ALLOWED_HOSTS: ${CLUB_DOMAIN:?Set CLUB_DOMAIN},localhost,127.0.0.1
+      CSRF_TRUSTED_ORIGINS: https://${CLUB_DOMAIN}
+      TRUST_PROXY: "1"
+      POSTGRES_HOST: db
+      POSTGRES_DB: openclubmanager
+      POSTGRES_USER: openclubmanager
+      POSTGRES_PASSWORD: ${REDUX_DB_PASSWORD}
+      REQUIRE_PRIVILEGED_MFA: "1"
+      REDUX_RECEIPT_ROOT: /data/receipts
+      REDUX_API_ENABLED: ${REDUX_API_ENABLED:-0}
+      REDUX_AUTO_REPORT: ${REDUX_AUTO_REPORT:-1}
+      REDUX_WEBHOOK_URL: ${REDUX_WEBHOOK_URL:-}
+      REDUX_WEBHOOK_SECRET: ${REDUX_WEBHOOK_SECRET:-}
+      REDUX_PAPERLESS_URL: ${REDUX_PAPERLESS_URL:-}
+      REDUX_PAPERLESS_TOKEN: ${REDUX_PAPERLESS_TOKEN:-}
+      REDUX_SMTP: ${REDUX_SMTP:-0}
+      EMAIL_HOST: ${EMAIL_HOST:-localhost}
+      EMAIL_PORT: ${EMAIL_PORT:-587}
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+      EMAIL_USE_TLS: ${EMAIL_USE_TLS:-1}
+      EMAIL_USE_SSL: ${EMAIL_USE_SSL:-0}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-noreply@localhost}
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [backend, app_egress]
+    volumes: [receipts:/data/receipts]
+    tmpfs: ["/tmp:size=64m,mode=1777", "/app/staticfiles:uid=10001,gid=10001,mode=0755,size=128m"]
+    mem_limit: 768m
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/healthz/",timeout=5)']
+      interval: 30s
+      timeout: 8s
+      retries: 5
+      start_period: 60s
+
+  worker:
+    <<: *runtime
+    image: ${REDUX_IMAGE:-ghcr.io/3115a083/openclubmanager-redux:0.1.0-beta}
+    command: [python, manage.py, redux_worker, --watch]
+    environment: *app_env
+    volumes: [receipts:/data/receipts]
+    networks: [backend, app_egress]
+    depends_on:
+      app: {condition: service_healthy}
+    mem_limit: 384m
+    healthcheck:
+      test: [CMD, python, -c, 'import time,pathlib; assert time.time()-pathlib.Path("/tmp/redux-worker-heartbeat").stat().st_mtime < 180']
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+
+  proxy:
+    <<: *runtime
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    environment:
+      CLUB_DOMAIN: ${CLUB_DOMAIN}
+    networks: [backend, newt, automation]
+    user: "10001:10001"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        cat > /tmp/Caddyfile <<'CADDY'
+        {
+          admin off
+          auto_https off
+        }
+        :8080 {
+          @club host {$$CLUB_DOMAIN}
+          handle @club {
+            request_body {
+              max_size 12MB
+            }
+            reverse_proxy app:8000 {
+              header_up X-Forwarded-Proto https
+              header_up -X-Forwarded-For
+            }
+          }
+          respond 404
+        }
+        CADDY
+        exec caddy run --config /tmp/Caddyfile --adapter caddyfile
+    tmpfs: ["/tmp:size=16m,mode=1777", "/data:size=16m,uid=10001,gid=10001,mode=0700", "/config:size=16m,uid=10001,gid=10001,mode=0700"]
+    depends_on:
+      app: {condition: service_healthy}
+    mem_limit: 128m
+    healthcheck:
+      test: [CMD-SHELL, 'wget -q -O /dev/null --header="Host: $$CLUB_DOMAIN" http://127.0.0.1:8080/healthz/']
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  telegram:
+    <<: *runtime
+    profiles: [telegram]
+    image: ${REDUX_IMAGE:-ghcr.io/3115a083/openclubmanager-redux:0.1.0-beta}
+    command: [python, -m, integrations.telegram]
+    environment:
+      CLUB_DOMAIN: ${CLUB_DOMAIN}
+      REDUX_INTERNAL_URL: http://proxy:8080
+      REDUX_API_TOKEN: ${TELEGRAM_REDUX_TOKEN:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+    networks: [automation, bot_egress]
+    depends_on:
+      proxy: {condition: service_healthy}
+    mem_limit: 128m
+
+  mcp:
+    <<: *runtime
+    profiles: [mcp]
+    image: ${REDUX_MCP_IMAGE:-ghcr.io/3115a083/openclubmanager-redux-mcp:0.1.0-beta}
+    command: [python, -m, integrations.mcp_server]
+    environment:
+      CLUB_DOMAIN: ${CLUB_DOMAIN}
+      REDUX_INTERNAL_URL: http://proxy:8080
+      REDUX_API_TOKEN: ${MCP_REDUX_TOKEN:-}
+      MCP_BEARER_TOKEN: ${MCP_BEARER_TOKEN:-}
+      MCP_DOMAIN: ${MCP_DOMAIN:-localhost}
+    networks: [automation, newt]
+    depends_on:
+      proxy: {condition: service_healthy}
+    mem_limit: 256m
+
+configs:
+  db_init:
+    content: |
+      \set ON_ERROR_STOP on
+      \getenv app_password REDUX_DB_PASSWORD
+      BEGIN;
+      SET LOCAL log_statement = 'none';
+      SET LOCAL log_min_error_statement = 'panic';
+      CREATE ROLE openclubmanager LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD :'app_password';
+      ALTER DATABASE openclubmanager OWNER TO openclubmanager;
+      REVOKE ALL ON DATABASE openclubmanager FROM PUBLIC;
+      ALTER ROLE openclubmanager_bootstrap PASSWORD NULL;
+      COMMIT;
+
+networks:
+  backend: {internal: true}
+  automation: {internal: true}
+  app_egress: {}
+  bot_egress: {}
+  newt: {external: true}
+
+volumes:
+  postgres_data:
+  receipts:

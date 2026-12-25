@@ -1,0 +1,42 @@
+name: Publish Redux beta images
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: ./.github/workflows/checks.yml
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build both images
+        env:
+          REPO: ${{ github.repository }}
+          REVISION: ${{ github.sha }}
+        run: |
+          set -eu
+          image="ghcr.io/${REPO,,}"
+          docker build --label "org.opencontainers.image.source=https://github.com/$REPO" --label "org.opencontainers.image.revision=$REVISION" --label org.opencontainers.image.licenses=AGPL-3.0-only -t "$image:0.1.0-beta" .
+          docker build -f Dockerfile.mcp --label "org.opencontainers.image.source=https://github.com/$REPO" --label "org.opencontainers.image.revision=$REVISION" --label org.opencontainers.image.licenses=AGPL-3.0-only -t "$image-mcp:0.1.0-beta" .
+      - name: Push to GHCR
+        env:
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          set -eu
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+          image="ghcr.io/${REPO,,}"
+          docker push "$image:0.1.0-beta"
+          docker push "$image-mcp:0.1.0-beta"
+          docker logout ghcr.io
