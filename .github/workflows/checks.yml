@@ -58,6 +58,7 @@ jobs:
       # CVE-2026-137940 requires ImageMath division/modulo of untrusted mode-I images.
       # Redux only accepts PNG/JPEG and never calls ImageMath; see SECURITY.md.
       - run: pip-audit -r requirements.txt -r requirements-mcp.txt --no-deps --disable-pip --ignore-vuln CVE-2026-137940
+      - run: python -m scripts.verify_mcp
       - run: docker build -t redux:qa .
       - run: docker build -f Dockerfile.mcp -t redux-mcp:qa .
       - run: python scripts/verify_redux.py

@@ -101,10 +101,31 @@ services:
     environment:
       CLUB_DOMAIN: ${CLUB_DOMAIN}
     networks: [backend, newt, automation]
-    configs:
-      - source: caddyfile
-        target: /etc/caddy/Caddyfile
-    tmpfs: ["/tmp:size=16m", "/data:size=16m", "/config:size=16m"]
+    user: "10001:10001"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        cat > /tmp/Caddyfile <<'CADDY'
+        {
+          admin off
+          auto_https off
+        }
+        :8080 {
+          @club host {$$CLUB_DOMAIN}
+          handle @club {
+            request_body {
+              max_size 12MB
+            }
+            reverse_proxy app:8000 {
+              header_up X-Forwarded-Proto https
+              header_up -X-Forwarded-For
+            }
+          }
+          respond 404
+        }
+        CADDY
+        exec caddy run --config /tmp/Caddyfile --adapter caddyfile
+    tmpfs: ["/tmp:size=16m,mode=1777", "/data:size=16m,uid=10001,gid=10001,mode=0700", "/config:size=16m,uid=10001,gid=10001,mode=0700"]
     depends_on:
       app: {condition: service_healthy}
     mem_limit: 128m
@@ -159,25 +180,6 @@ configs:
       REVOKE ALL ON DATABASE openclubmanager FROM PUBLIC;
       ALTER ROLE openclubmanager_bootstrap PASSWORD NULL;
       COMMIT;
-  caddyfile:
-    content: |
-      {
-        admin off
-        auto_https off
-      }
-      :8080 {
-        @club host {$$CLUB_DOMAIN}
-        handle @club {
-          request_body {
-            max_size 12MB
-          }
-          reverse_proxy app:8000 {
-            header_up X-Forwarded-Proto https
-            header_up -X-Forwarded-For
-          }
-        }
-        respond 404
-      }
 
 networks:
   backend: {internal: true}

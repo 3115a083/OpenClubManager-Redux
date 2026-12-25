@@ -230,7 +230,9 @@ def report_pdf(club,year):
     return render_pdf([(str(body),bytes(logo.image) if logo else None,None)],title)
 
 @financial
+@transaction.atomic
 def report(request,format):
+    lock(request.club)
     year=year_from(request)
     if format=="pdf":
         r=HttpResponse(report_pdf(request.club,year),content_type="application/pdf")
@@ -252,7 +254,9 @@ def archive_report(request,year):
     build_report(request.club,year)
     return redirect("redux_finance")
 
+@transaction.atomic
 def build_report(club,year):
+    lock(club)
     data=report_pdf(club,year)
     d=store_document(club,SimpleUploadedFile(f"jahresbericht-{year}.pdf",data,content_type="application/pdf"),f"Jahresbericht {year}",True,"Jahresbericht")
     return Report.objects.create(club=club,year=year,document=d)
