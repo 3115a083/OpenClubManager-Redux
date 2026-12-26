@@ -4,7 +4,7 @@
 
 OpenClubManager Redux is a self-hosted club-management application with a manual cash journal, membership dues, document storage and optional integrations. It is an independent AGPL-licensed continuation of [OpenClubManager](https://github.com/AnSieger/OpenClubManager), based on upstream commit `14b1493041c42a48a70af70da8aa30fca9bb3eba`.
 
-**Version 0.1.2-beta.** Test with synthetic data before using real club data. A successful CI run and an independent review are required before production use.
+**Version 0.1.2-beta.** The `latest` image aliases track the most recent successfully tested beta from `main`. PostgreSQL and Caddy remain pinned by digest. To pin Redux itself, set `REDUX_IMAGE=ghcr.io/3115a083/openclubmanager-redux:0.1.2-beta` and (if used) `REDUX_MCP_IMAGE=ghcr.io/3115a083/openclubmanager-redux-mcp:0.1.2-beta` in the stack environment. Test with synthetic data before using real club data. A successful CI run and an independent review are required before production use.
 
 ## Funktionen
 

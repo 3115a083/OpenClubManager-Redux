@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: redux-publication-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   verify:
     uses: ./.github/workflows/checks.yml
@@ -39,6 +42,10 @@ jobs:
           image="ghcr.io/${REPO,,}"
           docker push --platform linux/amd64 "$image:0.1.2-beta"
           docker push --platform linux/amd64 "$image-mcp:0.1.2-beta"
+          docker tag "$image:0.1.2-beta" "$image:latest"
+          docker tag "$image-mcp:0.1.2-beta" "$image-mcp:latest"
+          docker push --platform linux/amd64 "$image:latest"
+          docker push --platform linux/amd64 "$image-mcp:latest"
           docker logout ghcr.io
       - name: Verify published tags by anonymous pull
         env:
@@ -50,4 +57,8 @@ jobs:
           trap 'rm -rf "$DOCKER_CONFIG"' EXIT
           docker pull --platform linux/amd64 "$image:0.1.2-beta"
           docker pull --platform linux/amd64 "$image-mcp:0.1.2-beta"
-          docker image inspect --format '{{json .RepoDigests}}' "$image:0.1.2-beta" "$image-mcp:0.1.2-beta"
+          docker pull --platform linux/amd64 "$image:latest"
+          docker pull --platform linux/amd64 "$image-mcp:latest"
+          test "$(docker image inspect --format '{{.Id}}' "$image:latest")" = "$(docker image inspect --format '{{.Id}}' "$image:0.1.2-beta")"
+          test "$(docker image inspect --format '{{.Id}}' "$image-mcp:latest")" = "$(docker image inspect --format '{{.Id}}' "$image-mcp:0.1.2-beta")"
+          docker image inspect --format '{{json .RepoDigests}}' "$image:0.1.2-beta" "$image-mcp:0.1.2-beta" "$image:latest" "$image-mcp:latest"
