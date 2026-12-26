@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% load i18n %}
 {% block content %}
 <div class="page-heading"><h1>{{ title }}</h1></div>
-<section class="panel"><form method="post" class="record-form" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="button primary">{% translate 'Speichern' %}</button> {% if back_key %}<a class="button secondary" href="{% url 'redux_resource' back_key %}">{% translate 'Zurück' %}</a>{% else %}<a class="button secondary" href="{% if back %}{% url back %}{% else %}{% url 'dashboard' %}{% endif %}">{% translate 'Zurück' %}</a>{% endif %}</form></section>
+<section class="panel"><form method="post" class="record-form" novalidate enctype="multipart/form-data">{% csrf_token %}{% include 'includes/record_fields.html' %}<button class="button primary">{% translate 'Speichern' %}</button> {% if back_key %}<a class="button secondary" href="{% url 'redux_resource' back_key %}">{% translate 'Zurück' %}</a>{% else %}<a class="button secondary" href="{% if back %}{% url back %}{% else %}{% url 'dashboard' %}{% endif %}">{% translate 'Zurück' %}</a>{% endif %}</form></section>
 {% endblock %}

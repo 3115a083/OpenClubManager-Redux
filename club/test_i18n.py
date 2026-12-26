@@ -127,7 +127,7 @@ class LanguageTests(TestCase):
 
     def test_all_sections_and_forms_render_in_both_languages(self):
         self.client.force_login(self.user)
-        paths = ['/', '/konto/', '/einstellungen/', '/verein-wechseln/', '/mitglieder/import/',
+        paths = ['/', '/konto/', '/app-einstellungen/', '/einstellungen/', '/verein-wechseln/', '/mitglieder/import/',
                  '/geburtstage/', '/beitraege/vorlage/', '/beitraege/mandate/',
                  '/beitraege/mandate/neu/', '/beitraege/rechnung/', '/beitraege/sepa/', '/beitraege/archiv/']
         for key in ('mitglieder','familien','gruppen','termine','news','aufgaben','dienste','protokolle','beitraege','beitragsarten'):
@@ -142,7 +142,8 @@ class LanguageTests(TestCase):
             members = self.client.get('/mitglieder/')
             self.assertContains(members, 'Unverändert Müller')
             self.assertContains(members, '1 record' if code == 'en' else '1 Eintrag')
-            self.assertContains(members, 'Club & access' if code == 'en' else 'Verein & Zugänge')
+            self.assertNotContains(members, 'class="language-switch"')
+            self.assertContains(self.client.get('/app-einstellungen/'), 'Club & access' if code == 'en' else 'Verein & Zugänge')
             form = self.client.get('/mitglieder/neu/')
             self.assertContains(form, 'First name' if code == 'en' else 'Vorname')
         self.member.refresh_from_db()
@@ -191,9 +192,10 @@ class LanguageTests(TestCase):
         self.assertIn('Open this link within one hour:',mail.outbox[0].body)
         self.assertIn('/passwort/neu/',mail.outbox[0].body)
         self.client.force_login(self.user)
-        page = self.client.get('/konto/')
-        self.assertContains(page,'data-label-dark="Enable dark mode"')
-        self.assertContains(page,'data-label-light="Enable light mode"')
+        page = self.client.get('/app-einstellungen/')
+        self.assertContains(page,'id="theme-choice"')
+        self.assertContains(page,'>Light</option>')
+        self.assertContains(page,'>Dark</option>')
         Audit.objects.create(club=self.club,actor=self.user,action='Anmeldung')
         self.assertContains(self.client.get('/einstellungen/'),'Sign-in')
 

@@ -1,0 +1,29 @@
+{% load i18n %}
+<section class="panel detail-panel">
+  <h2>{% translate 'TOTP-Rettungscodes' %}</h2>
+  <p>{% blocktranslate count count=recovery_count %}{{ count }} unbenutzter Rettungscode{% plural %}{{ count }} unbenutzte Rettungscodes{% endblocktranslate %}</p>
+  {% if not recovery_count %}<p class="message warning">{% translate 'Es sind keine Rettungscodes vorhanden.' %}</p>{% endif %}
+  <p class="muted">{% translate 'Jeder Code ermöglicht eine einmalige Anmeldung ohne Authenticator-App. Neue Codes ersetzen alle bisherigen.' %}</p>
+  <details><summary>{% translate 'Rettungscodes erstellen' %}</summary>
+    <form method="post" class="record-form">
+      {% csrf_token %}<input type="hidden" name="action" value="recovery-codes">
+      <div class="field"><label for="recovery-password">{% translate 'Aktuelles Passwort' %}</label><input id="recovery-password" type="password" name="password" autocomplete="current-password" required></div>
+      {% if not recent_passkey %}<div class="field"><label for="recovery-otp">{% translate 'Authenticator-Code' %}</label><input id="recovery-otp" name="otp" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" required></div>{% endif %}
+      <button class="button secondary">{% translate 'Neue Codes erstellen' %}</button>
+    </form>
+  </details>
+  {% if recovered %}
+  <h3>{% translate 'Authenticator-App ersetzen' %}</h3>
+  <p>{% translate 'Du hast dich mit einem Rettungscode angemeldet. Du kannst innerhalb von fünf Minuten eine neue Authenticator-App einrichten.' %}</p>
+  <form method="post" class="record-form">
+    {% csrf_token %}
+    {% if replacement_secret %}
+      <input type="hidden" name="action" value="confirm-replacement">
+      <div class="field"><label for="replacement-secret">{% translate 'Einrichtungsschlüssel' %}</label><div class="copy-field"><input readonly id="replacement-secret" value="{{ replacement_secret }}"><button type="button" class="button secondary" data-copy="replacement-secret" data-label-copied="{% translate 'Kopiert' %}" data-label-copy-fallback="{% translate 'Bitte kopieren' %}">{% translate 'Kopieren' %}</button></div></div>
+      <div class="field"><label for="replacement-code">{% translate 'Sechsstelliger Code' %}</label><input name="otp" id="replacement-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required></div>
+    {% else %}<input type="hidden" name="action" value="replace-mfa">{% endif %}
+    <div class="field"><label for="replacement-password">{% translate 'Aktuelles Passwort' %}</label><input name="password" id="replacement-password" type="password" autocomplete="current-password" required></div>
+    <button class="button primary">{% if replacement_secret %}{% translate 'Aktivierung bestätigen' %}{% else %}{% translate 'Authenticator-App ersetzen' %}{% endif %}</button>
+  </form>
+  {% endif %}
+</section>

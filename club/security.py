@@ -60,3 +60,38 @@ def verify_totp(user, code):
                 mfa.save(update_fields=['last_step'])
                 return True
         return False
+
+
+def _recovery_digest(factor, code):
+    import hmac
+    return hmac.new(settings.SECRET_KEY.encode(), f'recovery:{factor.pk}:{code}'.encode(), hashlib.sha256).hexdigest()
+
+
+def generate_recovery_codes(factor):
+    """Replace all codes atomically; the caller must authorize factor management."""
+    import secrets
+    from .models import RecoveryCode
+    with transaction.atomic():
+        factor = TwoFactor.objects.select_for_update().get(pk=factor.pk, enabled=True)
+        raw_codes = [secrets.token_hex(10).upper() for _ in range(10)]
+        factor.recovery_codes.all().delete()
+        RecoveryCode.objects.bulk_create([
+            RecoveryCode(factor=factor, digest=_recovery_digest(factor, code)) for code in raw_codes
+        ])
+    return ['-'.join(code[i:i+5] for i in range(0, 20, 5)) for code in raw_codes]
+
+
+def verify_recovery_code(user, code):
+    import re
+    from .models import RecoveryCode
+    if len(code) > 40:
+        return False
+    normalized = code.replace('-', '').replace(' ', '').upper()
+    if not re.fullmatch(r'[0-9A-F]{20}', normalized):
+        return False
+    with transaction.atomic():
+        factor = TwoFactor.objects.select_for_update().filter(user=user, enabled=True).first()
+        if not factor:
+            return False
+        count, _ = RecoveryCode.objects.filter(factor=factor, digest=_recovery_digest(factor, normalized)).delete()
+        return count == 1

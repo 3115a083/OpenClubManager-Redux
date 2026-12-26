@@ -4,7 +4,7 @@
 
 OpenClubManager Redux is a self-hosted club-management application with a manual cash journal, membership dues, document storage and optional integrations. It is an independent AGPL-licensed continuation of [OpenClubManager](https://github.com/AnSieger/OpenClubManager), based on upstream commit `14b1493041c42a48a70af70da8aa30fca9bb3eba`.
 
-**Version 0.1.1-beta.** Test with synthetic data before using real club data. A successful CI run and an independent review are required before production use.
+**Version 0.1.2-beta.** Test with synthetic data before using real club data. A successful CI run and an independent review are required before production use.
 
 ## Funktionen
 
@@ -146,3 +146,12 @@ Entwicklungsmodus nutzt SQLite. Produktion erfordert PostgreSQL. Die Legacy-Test
 ## Lizenz und Herkunft
 
 GNU Affero General Public License v3.0 only, siehe [LICENSE](LICENSE). Ursprüngliches Projekt: [AnSieger/OpenClubManager](https://github.com/AnSieger/OpenClubManager). Copyright- und Lizenzvermerke bleiben erhalten. Redux führt eigene Änderungen auf Basis des oben genannten Quellstands und neues Branding; der ursprüngliche Git-Verlauf wurde nicht in dieses neu angelegte Repository übertragen. Das unüberprüfte zusätzliche SEPA-Generator-ZIP wurde nicht übernommen. Quellcode einschließlich Änderungen muss entsprechend der AGPL zugänglich bleiben.
+
+### Version 0.1.2-beta: Bedienung und Kontosicherheit
+
+- Das Dashboard konzentriert sich auf Ausgaben, Einnahmen und Belege. Einstellungen bündeln Sprache, Farbschema (System, Hell, Dunkel), Dashboard, Konto, Vereinszugänge und Stammdaten.
+- Vereinsadministration und Vorstand können optionale Module pro Verein ausblenden. Familien sind standardmäßig ausgeblendet. Daten und Berechtigungen bleiben unverändert; direkte Links funktionieren weiterhin.
+- Zum Anlegen eines Mitglieds genügen Vor- und Nachname. Eine freie Mitgliedsnummer im Format `M-0001` wird automatisch vergeben, wenn keine Nummer angegeben ist. Aktiv ist der Standardstatus. Gruppen können direkt im Mitgliedsformular zugeordnet werden.
+- Unter Einstellungen → Konto und Sicherheit können bestehende TOTP-Nutzer zehn einmalige Rettungscodes erzeugen. Neue TOTP-Einrichtungen zeigen die Codes automatisch. Codes werden nur einmal angezeigt, bei Erneuerung werden alte Codes ungültig. Nach Anmeldung mit einem Rettungscode kann die Authenticator-App innerhalb von fünf Minuten mit dem aktuellen Passwort ersetzt werden.
+- Die installierbare PWA benötigt HTTPS. Sie speichert keine Vereins-, Finanz- oder Anmeldedaten im Service-Worker-Cache und führt keine Offline-Buchungen aus. Bei fehlender Verbindung erscheint eine allgemeine Offline-Seite.
+- Das Update führt die Migration automatisch aus. Die Datenbank und bestehende Datenträger bleiben erhalten.

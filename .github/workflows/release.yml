@@ -26,8 +26,8 @@ jobs:
         run: |
           set -eu
           image="ghcr.io/${REPO,,}"
-          docker build --platform linux/amd64 --provenance=false --sbom=false --label "org.opencontainers.image.source=https://github.com/$REPO" --label "org.opencontainers.image.revision=$REVISION" --label org.opencontainers.image.licenses=AGPL-3.0-only -t "$image:0.1.1-beta" .
-          docker build -f Dockerfile.mcp --platform linux/amd64 --provenance=false --sbom=false --label "org.opencontainers.image.source=https://github.com/$REPO" --label "org.opencontainers.image.revision=$REVISION" --label org.opencontainers.image.licenses=AGPL-3.0-only -t "$image-mcp:0.1.1-beta" .
+          docker build --platform linux/amd64 --provenance=false --sbom=false --label "org.opencontainers.image.source=https://github.com/$REPO" --label "org.opencontainers.image.revision=$REVISION" --label org.opencontainers.image.licenses=AGPL-3.0-only -t "$image:0.1.2-beta" .
+          docker build -f Dockerfile.mcp --platform linux/amd64 --provenance=false --sbom=false --label "org.opencontainers.image.source=https://github.com/$REPO" --label "org.opencontainers.image.revision=$REVISION" --label org.opencontainers.image.licenses=AGPL-3.0-only -t "$image-mcp:0.1.2-beta" .
       - name: Push to GHCR
         env:
           REPO: ${{ github.repository }}
@@ -37,8 +37,8 @@ jobs:
           set -eu
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
           image="ghcr.io/${REPO,,}"
-          docker push --platform linux/amd64 "$image:0.1.1-beta"
-          docker push --platform linux/amd64 "$image-mcp:0.1.1-beta"
+          docker push --platform linux/amd64 "$image:0.1.2-beta"
+          docker push --platform linux/amd64 "$image-mcp:0.1.2-beta"
           docker logout ghcr.io
       - name: Verify published tags by anonymous pull
         env:
@@ -48,6 +48,6 @@ jobs:
           image="ghcr.io/${REPO,,}"
           export DOCKER_CONFIG="$(mktemp -d)"
           trap 'rm -rf "$DOCKER_CONFIG"' EXIT
-          docker pull --platform linux/amd64 "$image:0.1.1-beta"
-          docker pull --platform linux/amd64 "$image-mcp:0.1.1-beta"
-          docker image inspect --format '{{json .RepoDigests}}' "$image:0.1.1-beta" "$image-mcp:0.1.1-beta"
+          docker pull --platform linux/amd64 "$image:0.1.2-beta"
+          docker pull --platform linux/amd64 "$image-mcp:0.1.2-beta"
+          docker image inspect --format '{{json .RepoDigests}}' "$image:0.1.2-beta" "$image-mcp:0.1.2-beta"

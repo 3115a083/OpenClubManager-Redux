@@ -604,3 +604,163 @@ msgstr "Connect"
 
 msgid "Richte für die externe Anmeldung zuerst eine Authenticator-App ein."
 msgstr "Set up an authenticator app before using external sign-in."
+
+msgid "Einstellungen"
+msgstr "Settings"
+
+msgid "Organisation"
+msgstr "Organization"
+
+msgid "Ehemalig"
+msgstr "Former"
+
+msgid "Leer lassen für eine automatisch vergebene Mitgliedsnummer."
+msgstr "Leave blank to assign a member number automatically."
+
+msgid "Diese Mitgliedsnummer ist bereits vergeben."
+msgstr "This member number is already in use."
+
+msgid ""
+"Der Eintrag konnte nicht gespeichert werden. Prüfe, ob er bereits vorhanden "
+"ist."
+msgstr "The record could not be saved. Check whether it already exists."
+
+msgid "Moduleinstellungen geändert"
+msgstr "Module preferences changed"
+
+msgid "Moduleinstellungen gespeichert."
+msgstr "Module preferences saved."
+
+msgid "Rettungscode verwendet"
+msgstr "Recovery code used"
+
+msgid "Der Rettungscode ist ungültig oder wurde bereits verwendet."
+msgstr "The recovery code is invalid or has already been used."
+
+msgid "Rettungscodes erneuert"
+msgstr "Recovery codes regenerated"
+
+msgid "Rettungscodes"
+msgstr "Recovery codes"
+
+msgid "Authenticator-App ersetzt"
+msgstr "Authenticator app replaced"
+
+msgid "Rettungscode verwenden"
+msgstr "Use a recovery code"
+
+msgid "Rettungscode"
+msgstr "Recovery code"
+
+msgid "TOTP-Rettungscodes"
+msgstr "TOTP recovery codes"
+
+msgid "Es sind keine Rettungscodes vorhanden."
+msgstr "No recovery codes are available."
+
+msgid ""
+"Jeder Code ermöglicht eine einmalige Anmeldung ohne Authenticator-App. Neue "
+"Codes ersetzen alle bisherigen."
+msgstr ""
+"Each code allows one sign-in without the authenticator app. New codes "
+"replace all previous codes."
+
+msgid "Rettungscodes erstellen"
+msgstr "Create recovery codes"
+
+msgid "Neue Codes erstellen"
+msgstr "Generate new codes"
+
+msgid "Authenticator-App ersetzen"
+msgstr "Replace authenticator app"
+
+msgid ""
+"Du hast dich mit einem Rettungscode angemeldet. Du kannst innerhalb von fünf"
+" Minuten eine neue Authenticator-App einrichten."
+msgstr ""
+"You signed in with a recovery code. You can set up a new authenticator app "
+"within five minutes."
+
+msgid ""
+"Speichere diese Codes jetzt an einem sicheren Ort. Sie werden nur einmal "
+"angezeigt. Jeder Code funktioniert genau einmal."
+msgstr ""
+"Save these codes in a safe place now. They are displayed only once. Each "
+"code works exactly once."
+
+msgid "Fertig"
+msgstr "Done"
+
+msgid "Vor- und Nachname reichen zum Anlegen eines Mitglieds."
+msgstr "First and last name are enough to create a member."
+
+msgid "Pflichtfelder sind mit * gekennzeichnet."
+msgstr "Required fields are marked with *."
+
+msgid ""
+"Bitte korrigiere die markierten Felder. Deine Eingaben bleiben erhalten."
+msgstr "Correct the highlighted fields. Your entries are retained."
+
+msgid "Schnellaktionen"
+msgstr "Quick actions"
+
+msgid "Ausgabe erfassen"
+msgstr "Record expense"
+
+msgid "Beleg hochladen"
+msgstr "Upload receipt"
+
+msgid "Einnahme erfassen"
+msgstr "Record income"
+
+msgid "Keine Nachrichten"
+msgstr "No news"
+
+msgid "Darstellung"
+msgstr "Appearance"
+
+msgid "Sprache"
+msgstr "Language"
+
+msgid "Farbschema"
+msgstr "Color scheme"
+
+msgid "Hell"
+msgstr "Light"
+
+msgid "Dunkel"
+msgstr "Dark"
+
+msgid "Konto und Sicherheit"
+msgstr "Account and security"
+
+msgid "Passwort, Passkeys, TOTP und OAuth"
+msgstr "Password, passkeys, TOTP and OAuth"
+
+msgid "Meine Vereine"
+msgstr "My clubs"
+
+msgid "Sichtbare Module"
+msgstr "Visible modules"
+
+msgid ""
+"Wähle die Bereiche für deinen Verein. Ausgeblendete Module behalten ihre "
+"Daten und bleiben über direkte Links erreichbar."
+msgstr ""
+"Choose sections for your club. Hidden modules retain their data and remain "
+"accessible through direct links."
+
+msgid "Mitgliederdaten"
+msgstr "Member data"
+
+msgid "Finanzeinstellungen"
+msgstr "Finance settings"
+
+msgid "Über die Anwendung"
+msgstr "About the application"
+
+#, python-format
+msgid "%(count)s unbenutzter Rettungscode"
+msgid_plural "%(count)s unbenutzte Rettungscodes"
+msgstr[0] "%(count)s unused recovery code"
+msgstr[1] "%(count)s unused recovery codes"

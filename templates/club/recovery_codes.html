@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% load i18n %}
+{% block content %}
+<div class="page-heading"><h1>{% translate 'Rettungscodes' %}</h1></div>
+<section class="panel recovery-panel">
+  <p class="message warning">{% translate 'Speichere diese Codes jetzt an einem sicheren Ort. Sie werden nur einmal angezeigt. Jeder Code funktioniert genau einmal.' %}</p>
+  <label for="recovery-list">{% translate 'Rettungscodes' %}</label>
+  <textarea id="recovery-list" class="recovery-list" readonly rows="10" spellcheck="false">{% for code in codes %}{{ code }}{% if not forloop.last %}
+{% endif %}{% endfor %}</textarea>
+  <div class="form-actions"><button type="button" class="button secondary" data-copy="recovery-list" data-label-copied="{% translate 'Kopiert' %}" data-label-copy-fallback="{% translate 'Bitte kopieren' %}">{% translate 'Kopieren' %}</button><a class="button primary" href="{% url 'account' %}">{% translate 'Fertig' %}</a></div>
+</section>
+{% endblock %}

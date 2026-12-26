@@ -31,10 +31,12 @@ from django.utils import formats, timezone
 from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_http_methods, require_POST
 from .models import *
-from .forms import ScopedForm, FORM_FIELDS, SignupForm, InviteForm, ProfileForm, RELATED_LABELS, ClubLogoForm
+from .forms import ScopedForm, MemberForm, FORM_FIELDS, SignupForm, InviteForm, ProfileForm, RELATED_LABELS, ClubLogoForm
 from .permissions import RESOURCES, MANAGERS, FINANCE, scoped, can_write, audience, own_members
-from .security import cipher, audit, throttle, clear_throttle, recent_passkey, verify_totp
+from .security import cipher, audit, throttle, clear_throttle, recent_passkey, verify_totp, generate_recovery_codes, verify_recovery_code
 from .birthdays import annual_birthdays
+from .modules import MODULES, hidden_modules
+from django.utils.translation import gettext_lazy as _
 
 def club_required(view):
     @login_required
@@ -69,6 +71,8 @@ def health(request):
 
 def _finish_password_login(request, user, *, verified_totp, oauth_identity_id=None):
     request.session.pop('pending_totp', None)
+    request.session.pop('recovery_verified_at', None)
+    request.session.pop('recovery_setup', None)
     login(request, user, backend='club.auth.EmailBackend')
     request.session['login_time'] = int(time.time())
     request.session['mfa_verified'] = verified_totp
@@ -84,11 +88,11 @@ def _finish_password_login(request, user, *, verified_totp, oauth_identity_id=No
 
 
 def begin_primary_login(request, user, oauth_identity_id=None):
-    factor_id = TwoFactor.objects.filter(user=user, enabled=True).values_list('pk', flat=True).first()
-    if factor_id is not None:
+    factor = TwoFactor.objects.filter(user=user, enabled=True).first()
+    if factor is not None:
         request.session.cycle_key()
         request.session['pending_totp'] = {
-            'user_id': user.pk, 'factor_id': factor_id, 'auth_hash': user.get_session_auth_hash(),
+            'user_id': user.pk, 'factor_id': factor.pk, 'generation': str(factor.generation), 'auth_hash': user.get_session_auth_hash(),
             'expires_at': int(time.time()) + 300, 'oauth_identity_id': oauth_identity_id,
         }
         return redirect('login_otp')
@@ -134,7 +138,7 @@ def signin(request):
     return render(request, 'auth/login.html', {'error': error, 'entered': entered, 'focus_field': focus_field, 'oauth_providers': providers()})
 
 
-@sensitive_post_parameters('otp')
+@sensitive_post_parameters('otp', 'recovery_code')
 @require_http_methods(['GET', 'POST'])
 @transaction.atomic
 def signin_otp(request):
@@ -151,7 +155,7 @@ def signin_otp(request):
     user = users.first()
     from .oauth import identity_enabled
     oauth_id = pending.get('oauth_identity_id')
-    if (user is None or (oauth_id and not identity_enabled(oauth_id, user))
+    if (user is None or pending.get('generation') != str(user.twofactor.generation) or (oauth_id and not identity_enabled(oauth_id, user))
             or time.time() >= pending['expires_at']
             or not secrets.compare_digest(pending['auth_hash'], user.get_session_auth_hash())):
         request.session.pop('pending_totp')
@@ -164,12 +168,19 @@ def signin_otp(request):
             request.session.pop('pending_totp')
             messages.error(request, gettext_lazy('Zu viele Anmeldeversuche. Bitte versuche es in 15 Minuten erneut.'))
             return redirect('login')
-        if verify_totp(user, request.POST.get('otp', '').strip()):
+        recovery = request.POST.get('recovery_code', '')
+        verified = verify_recovery_code(user, recovery) if recovery else verify_totp(user, request.POST.get('otp', '').strip())
+        if verified:
             clear_throttle('login-otp', str(user.pk))
-            return _finish_password_login(request, user, verified_totp=True, oauth_identity_id=oauth_id)
+            response = _finish_password_login(request, user, verified_totp=True, oauth_identity_id=oauth_id)
+            if recovery:
+                request.session['recovery_verified_at'] = int(time.time())
+                audit(request, gettext_noop('Rettungscode verwendet'))
+                return redirect('account')
+            return response
         audit(request, gettext_noop('Anmeldung fehlgeschlagen'))
-        error = gettext_lazy('Der Authenticator-Code ist ungültig. Bitte verwende einen neuen Code.')
-    return render(request, 'auth/login_otp.html', {'error': error})
+        error = _('Der Rettungscode ist ungültig oder wurde bereits verwendet.') if recovery else gettext_lazy('Der Authenticator-Code ist ungültig. Bitte verwende einen neuen Code.')
+    return render(request, 'auth/login_otp.html', {'error': error, 'recovery_attempt': request.method == 'POST' and 'recovery_code' in request.POST})
 
 @login_required
 @require_POST
@@ -256,7 +267,7 @@ def dashboard(request):
                 except ValueError: next_date = today.replace(year=today.year + 1, month=2, day=28)
             birthdays.append({'member': member, 'date': next_date, 'age': next_date.year - member.birthday.year})
         birthdays.sort(key=lambda b: b['date'])
-    return render(request, 'club/dashboard.html', {'active': 'dashboard', 'today': today, 'member_count': members.exclude(status='left').count() if request.role in MANAGERS else own_members(request).count(), 'new_members': members.filter(joined__gte=today - timedelta(days=30)).count() if request.role in MANAGERS else None, 'event_count': events.count(), 'task_count': tasks.count(), 'widgets':pref.widgets if pref else ['members','events','tasks','finance','news'], 'open_amount': redux_summary['open'] if redux_summary else (payments.filter(paid_on=None).aggregate(total=Sum('amount'))['total'] or Decimal(0)), 'paid_amount': redux_summary['balance'] if redux_summary else (payments.exclude(paid_on=None).aggregate(total=Sum('amount'))['total'] or Decimal(0)), 'next_event': events.first(), 'events': events, 'tasks': tasks, 'news': audience(request, News.objects.filter(club=request.club)), 'birthdays': birthdays, 'own_members': own_members(request)})
+    return render(request, 'club/dashboard.html', {'active': 'dashboard', 'today': today, 'member_count': members.exclude(status='left').count() if request.role in MANAGERS else own_members(request).count(), 'new_members': members.filter(joined__gte=today - timedelta(days=30)).count() if request.role in MANAGERS else None, 'event_count': events.count(), 'task_count': tasks.count(), 'widgets':[widget for widget in (pref.widgets if pref else ['finance','members','events','tasks','news']) if widget not in hidden_modules(request.club)], 'open_amount': redux_summary['open'] if redux_summary else (payments.filter(paid_on=None).aggregate(total=Sum('amount'))['total'] or Decimal(0)), 'paid_amount': redux_summary['balance'] if redux_summary else (payments.exclude(paid_on=None).aggregate(total=Sum('amount'))['total'] or Decimal(0)), 'next_event': events.first(), 'events': events, 'tasks': tasks, 'news': audience(request, News.objects.filter(club=request.club)), 'birthdays': birthdays, 'own_members': own_members(request)})
 
 ACTIVE = {'mitglieder': 'members', 'familien': 'family', 'gruppen': 'groups', 'termine': 'events', 'news': 'news', 'aufgaben': 'tasks', 'dienste': 'shifts', 'protokolle': 'minutes', 'beitraege': 'finance', 'beitragsarten': 'finance'}
 
@@ -293,6 +304,8 @@ def detail(request, key, pk):
     obj = get_object_or_404(scoped(request, key), pk=pk)
     fields = []
     for name in FORM_FIELDS[key]:
+        if key == 'mitglieder' and name == 'family' and 'family' in hidden_modules(request.club):
+            continue
         field = obj._meta.get_field(name)
         value = getattr(obj, 'get_' + name + '_display')() if field.choices else getattr(obj, name)
         if field.many_to_many: value = ', '.join(str(x) for x in value.all()) or '—'
@@ -303,6 +316,8 @@ def detail(request, key, pk):
         context['response_counts'] = {s: obj.responses.filter(status=s).count() for s in ('yes', 'maybe', 'no')}
         if request.role in MANAGERS: context['responses'] = obj.responses.select_related('member')
     if key == 'mitglieder':
+        if 'groups' not in hidden_modules(request.club):
+            fields.append({'label': _('Gruppen'), 'value': ', '.join(str(group) for group in obj.groups.all()), 'long': False})
         context['history'] = Audit.objects.filter(club=request.club, object_type='Member', object_id=str(obj.pk)).select_related('actor')
         from ledger.models import CustomValue
         fields.extend({'label': v.field.name,'value': v.value,'long':False} for v in CustomValue.objects.filter(club=request.club,member=obj,field__active=True).select_related('field'))
@@ -316,21 +331,41 @@ def edit(request, key, pk=None):
     scoped(request, key)
     obj = get_object_or_404(scoped(request, key), pk=pk) if pk else RESOURCES[key][0](club=request.club)
     if not can_write(request, key, obj if pk else None): raise Http404
-    Form = forms.modelform_factory(RESOURCES[key][0], form=ScopedForm, fields=FORM_FIELDS[key])
+    Form = MemberForm if key == 'mitglieder' else forms.modelform_factory(RESOURCES[key][0], form=ScopedForm, fields=FORM_FIELDS[key])
     initial = {'year': timezone.localdate().year} if key == 'beitraege' else {}
     if key == 'aufgaben' and request.GET.get('minutes'):
         initial['minutes'] = get_object_or_404(scoped(request, 'protokolle'), pk=checked_uuid(request.GET['minutes']))
-    form = Form(request.POST or None, instance=obj, request=request, initial=initial)
+    form = Form(request.POST if request.method == 'POST' else None, instance=obj, request=request, initial=initial)
     if request.method == 'POST' and form.is_valid():
-        with transaction.atomic():
-            saved = form.save(commit=False)
-            saved.club = request.club
-            if hasattr(saved, 'author') and not saved.author_id: saved.author = request.user
-            saved.save()
-            form.save_m2m()
-            audit(request, gettext_noop('Geändert') if pk else gettext_noop('Angelegt'), saved)
-        messages.success(request, gettext_lazy('%(resource)s gespeichert.') % {'resource': RESOURCES[key][2]})
-        return redirect('detail', key=key, pk=saved.pk)
+        try:
+            with transaction.atomic():
+                saved = form.save(commit=False)
+                saved.club = request.club
+                if key == 'mitglieder':
+                    Club.objects.select_for_update().get(pk=request.club.pk)
+                    numbers = Member.objects.filter(club=request.club).exclude(pk=saved.pk)
+                    if not saved.number:
+                        existing = set(numbers.filter(number__startswith='M-').values_list('number', flat=True))
+                        n = 1
+                        while f'M-{n:04d}' in existing:
+                            n += 1
+                        saved.number = f'M-{n:04d}'
+                    elif numbers.filter(number=saved.number).exists():
+                        raise ValidationError(_('Diese Mitgliedsnummer ist bereits vergeben.'))
+                if hasattr(saved, 'author') and not saved.author_id:
+                    saved.author = request.user
+                saved.save()
+                form.save_m2m()
+                if key == 'mitglieder' and 'groups' in form.cleaned_data:
+                    saved.groups.set(form.cleaned_data['groups'])
+                audit(request, gettext_noop('Geändert') if pk else gettext_noop('Angelegt'), saved)
+        except ValidationError as exc:
+            form.add_error('number' if key == 'mitglieder' else None, exc)
+        except IntegrityError:
+            form.add_error(None, _('Der Eintrag konnte nicht gespeichert werden. Prüfe, ob er bereits vorhanden ist.'))
+        else:
+            messages.success(request, gettext_lazy('%(resource)s gespeichert.') % {'resource': RESOURCES[key][2]})
+            return redirect('detail', key=key, pk=saved.pk)
     return render(request, 'club/form.html', {'form': form, 'title': (gettext_lazy('%(resource)s bearbeiten') if pk else gettext_lazy('%(resource)s anlegen')) % {'resource': RESOURCES[key][2]}, 'key': key, 'active': ACTIVE[key], 'obj': obj if pk else None})
 
 @club_required
@@ -514,6 +549,7 @@ def revoke_access(request, pk):
     return render(request, 'club/revoke_access.html', {'title': gettext_lazy('Vereinszugang beenden'), 'active': 'settings', 'access': access})
 
 @login_required
+@sensitive_post_parameters()
 def account(request):
     if request.method == 'POST':
         with transaction.atomic():
@@ -528,17 +564,49 @@ def _account(request):
     passkeys = request.user.passkeys.order_by('created_at', 'pk')
     fresh_key = recent_passkey(request)
     password_form = PasswordChangeForm(request.user, request.POST if request.method == 'POST' and request.POST.get('action') == 'password' else None)
+    recovered = 0 <= time.time() - request.session.get('recovery_verified_at', 0) <= 300
+    recovery_setup = request.session.get('recovery_setup') if recovered else None
     if request.method == 'POST':
         if throttle('account', str(request.user.pk), limit=15):
             messages.error(request, gettext_lazy('Zu viele Versuche. Bitte in 15 Minuten erneut versuchen.'))
         elif request.POST.get('action') == 'password' and password_form.is_valid():
             user = password_form.save(); update_session_auth_hash(request, user); audit(request, gettext_noop('Passwort geändert')); messages.success(request, gettext_lazy('Passwort geändert. Andere Sitzungen sind damit ungültig.')); return redirect('account')
+        elif request.POST.get('action') == 'recovery-codes' and mfa and mfa.enabled:
+            if request.user.check_password(request.POST.get('password', '')) and (fresh_key or verify_totp(request.user, request.POST.get('otp', ''))):
+                audit(request, gettext_noop('Rettungscodes erneuert'))
+                return render(request, 'club/recovery_codes.html', {'title': _('Rettungscodes'), 'codes': generate_recovery_codes(mfa)})
+            messages.error(request, gettext_lazy('Passwort oder Code ungültig.'))
+        elif request.POST.get('action') == 'replace-mfa' and mfa and mfa.enabled and recovered:
+            if request.user.check_password(request.POST.get('password', '')):
+                secret = pyotp.random_base32()
+                request.session['recovery_setup'] = cipher().encrypt(secret.encode()).decode()
+                return redirect('account')
+            messages.error(request, gettext_lazy('Passwort oder Code ungültig.'))
+        elif request.POST.get('action') == 'confirm-replacement' and mfa and mfa.enabled and recovered and recovery_setup:
+            secret = cipher().decrypt(recovery_setup.encode()).decode()
+            code = request.POST.get('otp', '')
+            totp = pyotp.TOTP(secret)
+            step = int(time.time()) // 30
+            matched = next((s for s in (step-1, step, step+1) if pyotp.utils.strings_equal(totp.at(s*30), code)), None)
+            if request.user.check_password(request.POST.get('password', '')) and matched is not None:
+                mfa.secret = cipher().encrypt(secret.encode())
+                mfa.generation = uuid.uuid4()
+                mfa.last_step = matched
+                mfa.save()
+                PasskeyChallenge.objects.filter(user=request.user).delete()
+                request.session.cycle_key()
+                request.session['mfa_generation'] = str(mfa.generation)
+                request.session.pop('recovery_setup', None)
+                request.session.pop('recovery_verified_at', None)
+                audit(request, gettext_noop('Authenticator-App ersetzt'))
+                return render(request, 'club/recovery_codes.html', {'title': _('Rettungscodes'), 'codes': generate_recovery_codes(mfa)})
+            messages.error(request, gettext_lazy('Passwort oder Code ungültig.'))
         elif request.POST.get('action') in ('start-mfa', 'confirm-mfa') and passkeys.exists() and not fresh_key:
             messages.error(request, gettext_lazy('Melde dich erneut mit einem Passkey an, um eine Authenticator-App einzurichten.'))
         elif request.POST.get('action') == 'start-mfa':
             if request.user.check_password(request.POST.get('password', '')) and not (mfa and mfa.enabled):
                 secret = pyotp.random_base32()
-                mfa, _ = TwoFactor.objects.update_or_create(user=request.user, defaults={'secret': cipher().encrypt(secret.encode()), 'enabled': False, 'last_step': -1})
+                mfa, created = TwoFactor.objects.update_or_create(user=request.user, defaults={'secret': cipher().encrypt(secret.encode()), 'enabled': False, 'last_step': -1})
             else: messages.error(request, gettext_lazy('Passwort ungültig oder Zwei-Faktor-Anmeldung bereits aktiv.'))
         elif request.POST.get('action') == 'confirm-mfa' and mfa and not mfa.enabled:
             secret = cipher().decrypt(bytes(mfa.secret)).decode()
@@ -554,7 +622,9 @@ def _account(request):
                 request.session.cycle_key()
                 request.session['mfa_verified'] = True
                 request.session['mfa_generation'] = str(mfa.generation)
-                audit(request, gettext_noop('Zwei-Faktor-Anmeldung aktiviert')); messages.success(request, gettext_lazy('Zwei-Faktor-Anmeldung ist jetzt aktiv.')); return redirect('account')
+                audit(request, gettext_noop('Zwei-Faktor-Anmeldung aktiviert'))
+                messages.success(request, gettext_lazy('Zwei-Faktor-Anmeldung ist jetzt aktiv.'))
+                return render(request, 'club/recovery_codes.html', {'title': _('Rettungscodes'), 'codes': generate_recovery_codes(mfa)})
             messages.error(request, gettext_lazy('Der Code ist ungültig. Bitte erneut versuchen.'))
         elif request.POST.get('action') == 'disable-mfa' and mfa and mfa.enabled:
             privileged = Access.objects.filter(user=request.user).exclude(role='member').exists()
@@ -573,7 +643,7 @@ def _account(request):
     oauth_available = [provider for provider in providers() if provider['key'] not in connected]
     secret = cipher().decrypt(bytes(mfa.secret)).decode() if mfa and not mfa.enabled else None
     provision_uri = pyotp.TOTP(secret).provisioning_uri(request.user.email, issuer_name='OpenClubManager') if secret else None
-    return render(request, 'club/account.html', {'title': gettext_lazy('Mein Konto'), 'active': 'account', 'mfa': mfa, 'mfa_secret': secret, 'provision_uri': provision_uri, 'password_form': password_form, 'passkeys': passkeys, 'recent_passkey': fresh_key, 'mfa_required': settings.REQUIRE_PRIVILEGED_MFA and Access.objects.filter(user=request.user).exclude(role='member').exists(), 'profiles': own_members(request) if request.club else [], 'oauth_available': oauth_available, 'oauth_identities': identities})
+    return render(request, 'club/account.html', {'title': gettext_lazy('Mein Konto'), 'active': 'account', 'mfa': mfa, 'mfa_secret': secret, 'provision_uri': provision_uri, 'password_form': password_form, 'passkeys': passkeys, 'recent_passkey': fresh_key, 'mfa_required': settings.REQUIRE_PRIVILEGED_MFA and Access.objects.filter(user=request.user).exclude(role='member').exists(), 'profiles': own_members(request) if request.club else [], 'oauth_available': oauth_available, 'oauth_identities': identities, 'recovery_count': mfa.recovery_codes.count() if mfa and mfa.enabled else 0, 'recovered': recovered, 'replacement_secret': cipher().decrypt(recovery_setup.encode()).decode() if recovery_setup else None})
 
 @login_required
 def mfa_qr(request):
@@ -734,4 +804,35 @@ def import_template(request):
     buf = io.BytesIO(); wb.save(buf)
     response = HttpResponse(buf.getvalue(), content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
     response['Content-Disposition'] = 'attachment; filename="mitgliedervorlage.xlsx"'
+    return response
+
+
+@login_required
+@require_http_methods(['GET', 'POST'])
+def app_settings(request):
+    club = getattr(request, 'club', None)
+    if request.method == 'POST':
+        if not club or request.role not in ('admin', 'board'):
+            raise Http404
+        selected = set(request.POST.getlist('modules'))
+        keys = {key for key, label in MODULES}
+        if not selected <= keys:
+            raise Http404
+        with transaction.atomic():
+            locked = Club.objects.select_for_update().get(pk=club.pk)
+            locked.hidden_modules = sorted(keys - selected)
+            locked.save(update_fields=['hidden_modules'])
+            audit(request, gettext_noop('Moduleinstellungen geändert'), locked)
+        messages.success(request, _('Moduleinstellungen gespeichert.'))
+        return redirect('app_settings')
+    return render(request, 'club/app_settings.html', {
+        'title': _('Einstellungen'), 'active': 'settings', 'modules': MODULES,
+    })
+
+
+@require_http_methods(['GET', 'HEAD'])
+def service_worker(request):
+    response = HttpResponse((settings.BASE_DIR / 'static' / 'sw.js').read_text(encoding='utf-8'), content_type='application/javascript')
+    response['Service-Worker-Allowed'] = '/'
+    response['Cache-Control'] = 'no-store'
     return response

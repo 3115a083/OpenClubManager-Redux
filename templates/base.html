@@ -4,8 +4,8 @@
 {% active_locale as language %}
 <html lang="{{ language }}" dir="{{ language|text_direction }}">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb"><meta name="color-scheme" content="light">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7fb"><meta name="color-scheme" content="light dark">
   <title>{% if title %}{{ title }} · {% endif %}OpenClubManager Redux</title>
   {% if has_club_logo %}<link rel="icon" href="{% url 'club_logo' current_club.pk %}" type="image/png">{% else %}<link rel="icon" href="{% static 'icons/flechtband-64.png' %}" sizes="64x64" type="image/png">{% endif %}
   <link rel="apple-touch-icon" href="{% static 'icons/flechtband-192.png' %}">
@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="{% static 'finance.css' %}">
   <link rel="stylesheet" href="{% static 'branding.css' %}">
   <link rel="stylesheet" href="{% static 'ui.css' %}">
+  <link rel="stylesheet" href="{% static 'redux.css' %}">
   <script src="{% static 'app.js' %}" defer></script>
   <script src="{% static 'sorting.js' %}" defer></script>
 </head>
@@ -24,22 +25,25 @@
   {% if user.is_authenticated and not first_login_required %}
   <div class="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="{% translate 'Hauptnavigation' %}">
-      <button class="sidebar-close button quiet" id="menu-close" type="button" aria-label="{% translate 'Menü schließen' %}">{% translate 'Menü schließen' %}</button>
-      <a class="brand" href="{% url 'dashboard' %}"><img src="{% static 'icons/flechtband-192.png' %}" alt="" width="34" height="34"><span>OpenClub<span class="brand-light">Manager Redux</span></span></a>
-      {% if current_club %}<a class="club-switch" href="{% url 'clubs' %}">{% include 'includes/club_emblem.html' with club=current_club has_logo=has_club_logo %}<span><strong>{{ current_club.name }}</strong><small>{{ role_label }}</small></span><svg class="icon small"><use href="{% static 'icons/sprite.svg' %}#chevrons"/></svg></a>{% endif %}
-      <div class="nav-caption">{% translate 'DEIN VEREIN' %}</div>
-      <nav>
-        {% for item in nav %}<a href="{{ item.url }}" class="nav-link {% if active == item.key %}selected{% endif %}" {% if active == item.key %}aria-current="page"{% endif %}><svg class="icon"><use href="{% static 'icons/sprite.svg' %}#{{ item.icon }}"/></svg>{{ item.label }}</a>{% endfor %}
+      <div class="sidebar-header">
+        <a class="brand" href="{% url 'dashboard' %}"><img src="{% static 'icons/flechtband-192.png' %}" alt="" width="34" height="34"><span class="brand-name">OpenClubManager<small>Redux</small></span></a>
+        <button class="sidebar-close icon-button" id="menu-close" type="button" aria-label="{% translate 'Menü schließen' %}"><span aria-hidden="true">×</span></button>
+      </div>
+      {% if current_club %}<div class="club-switch">{% include 'includes/club_emblem.html' with club=current_club has_logo=has_club_logo %}<span><strong>{{ current_club.name }}</strong><small>{{ role_label }}</small></span></div>{% endif %}
+      <nav class="main-nav">
+        {% for item in nav %}
+          {% ifchanged item.section %}{% if item.section %}<div class="nav-caption">{{ item.section }}</div>{% endif %}{% endifchanged %}
+          <a href="{{ item.url }}" class="nav-link {% if active == item.key %}selected{% endif %}" {% if active == item.key %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#{{ item.icon }}"/></svg>{{ item.label }}</a>
+        {% endfor %}
       </nav>
       <div class="sidebar-bottom">
-        {% if can_manage_access %}<a class="nav-link {% if active == 'settings' %}selected{% endif %}" href="{% url 'settings' %}"><svg class="icon"><use href="{% static 'icons/sprite.svg' %}#settings"/></svg>{% translate 'Verein & Zugänge' %}</a>{% endif %}
-        <a class="nav-link {% if active == 'account' %}selected{% endif %}" href="{% url 'account' %}"><svg class="icon"><use href="{% static 'icons/sprite.svg' %}#shield"/></svg>{% translate 'Mein Konto' %}</a>
-        <div class="hosting-note"><svg class="icon small"><use href="{% static 'icons/sprite.svg' %}#server"/></svg><span>{% translate 'Dein Verein. Deine Daten.' %}<small>{% translate 'Open Source · Selbst gehostet' %}</small></span></div>
-        <div class="user-area"><a href="{% url 'account' %}" class="user-link"><span class="avatar">{{ user|initials }}</span><span><strong>{{ user|label }}</strong><small>{{ role_label|default:_('Mein Konto') }}</small></span></a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="icon-button" title="{% translate 'Abmelden' %}" aria-label="{% translate 'Abmelden' %}"><svg class="icon"><use href="{% static 'icons/sprite.svg' %}#logout"/></svg></button></form></div>
+        <a class="nav-link {% if active == 'settings' or active == 'account' %}selected{% endif %}" href="{% url 'app_settings' %}"><svg class="icon" aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#settings"/></svg>{% translate 'Einstellungen' %}</a>
+        <div class="user-area"><div class="user-link"><span class="avatar">{{ user|initials }}</span><span><strong>{{ user|label }}</strong><small>{{ role_label|default:_('Mein Konto') }}</small></span></div><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="icon-button" title="{% translate 'Abmelden' %}" aria-label="{% translate 'Abmelden' %}"><svg class="icon"><use href="{% static 'icons/sprite.svg' %}#logout"/></svg></button></form></div>
       </div>
     </aside>
-    <div class="main-shell">
-      <header class="topbar"><div><button class="icon-button mobile-menu" id="menu-button" aria-controls="sidebar" aria-expanded="false" aria-label="{% translate 'Menü öffnen' %}"><svg class="icon"><use href="{% static 'icons/sprite.svg' %}#menu"/></svg></button>{% if has_club_logo %}<img class="topbar-club-logo" src="{% url 'club_logo' current_club.pk %}" alt="" width="28" height="28">{% endif %}<span class="breadcrumb">{{ current_club.name|default:'OpenClubManager Redux' }}</span><span class="breadcrumb-divider">/</span><span>{{ title|default:_('Übersicht') }}</span></div><div class="topbar-actions">{% include 'includes/language_switch.html' %}{% include 'includes/theme_toggle.html' %}<a class="topbar-account" href="{% url 'account' %}" title="{% translate 'Mein Konto' %}"><svg class="icon"><use href="{% static 'icons/sprite.svg' %}#shield"/></svg><span>{% translate 'Mein Konto' %}</span></a></div></header>
+    <div id="menu-backdrop" class="menu-backdrop" hidden aria-hidden="true"></div>
+    <div class="main-shell" id="main-shell">
+      <header class="topbar"><div><button class="icon-button mobile-menu" id="menu-button" aria-controls="sidebar" aria-expanded="false" aria-label="{% translate 'Menü öffnen' %}"><svg class="icon" aria-hidden="true"><use href="{% static 'icons/sprite.svg' %}#menu"/></svg></button>{% if has_club_logo %}<img class="topbar-club-logo" src="{% url 'club_logo' current_club.pk %}" alt="" width="28" height="28">{% endif %}<span class="breadcrumb">{{ current_club.name|default:'OpenClubManager Redux' }}</span><span class="breadcrumb-divider">/</span><span class="topbar-title">{{ title|default:_('Übersicht') }}</span></div></header>
       <main id="main" class="content" tabindex="-1">
   {% else %}
   <div class="auth-shell"><header class="auth-header"><a class="brand auth-brand" href="{% url 'login' %}"><img src="{% static 'icons/flechtband-192.png' %}" alt="" width="38" height="38"><span>OpenClub<span class="brand-light">Manager Redux</span></span></a><div class="topbar-actions">{% include 'includes/language_switch.html' %}{% include 'includes/theme_toggle.html' %}</div></header><main id="main" class="auth-main" tabindex="-1">
@@ -47,6 +51,6 @@
         {% if messages %}<div class="messages" role="status">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
         {% block content %}{% endblock %}
       </main>
-  {% if user.is_authenticated and not first_login_required %}<footer class="app-footer"><span>OpenClubManager Redux</span><span>{% translate 'Gemeinsam mehr bewegen.' %}</span></footer></div></div>{% else %}<footer class="auth-footer">{% translate 'Open Source. Auf deiner Hardware. In deiner Hand.' %}</footer></div>{% endif %}
+  {% if user.is_authenticated and not first_login_required %}<footer class="app-footer"><span>OpenClubManager Redux</span><span>v{{ app_version }}</span></footer></div></div>{% else %}<footer class="auth-footer">{% translate 'Open Source. Auf deiner Hardware. In deiner Hand.' %}</footer></div>{% endif %}
 </body>
 </html>
