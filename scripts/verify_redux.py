@@ -24,6 +24,8 @@ def main():
             run("config","--quiet")
             run("up","-d","--wait","--wait-timeout","180","db","app","worker","proxy")
             run("exec","-T","app","python","manage.py","check_production","--configuration-only")
+            run("exec","-T","app","python","manage.py","shell","-c",
+                "from django.contrib.auth import get_user_model; from club.models import FirstLoginRequired, Access; u=get_user_model().objects.get(username='admin'); assert u.check_password('admin') and FirstLoginRequired.objects.filter(user=u,completed_at__isnull=True).exists() and not Access.objects.filter(user=u).exists()")
             run("exec","-T","proxy","wget","-q","-O","/dev/null","--header=Host: redux.test","http://127.0.0.1:8080/healthz/")
             run("exec","-T","app","python","-c","from pathlib import Path; p=Path('/data/receipts/.probe'); p.write_text('ok'); p.unlink()")
             denied=run("exec","-T","db","psql","-v","ON_ERROR_STOP=1","-U","openclubmanager","-d","openclubmanager","-c","CREATE ROLE forbidden_qa",check=False)
@@ -33,7 +35,7 @@ def main():
             # run the app suite and restore as the restricted production runtime role.
             for database in ("test_openclubmanager","redux_restore_qa"):
                 run("exec","-T","db","psql","-v","ON_ERROR_STOP=1","-U","openclubmanager_bootstrap","-d","openclubmanager","-c","CREATE DATABASE "+database+" OWNER openclubmanager")
-            run("exec","-T","-e","DJANGO_DEBUG=1","-e","REQUIRE_PRIVILEGED_MFA=0","app","python","manage.py","test","ledger","--keepdb","--noinput")
+            run("exec","-T","-e","DJANGO_DEBUG=1","-e","REQUIRE_PRIVILEGED_MFA=0","app","python","manage.py","test","ledger","club.test_redux_auth","--keepdb","--noinput")
             print("Redux regression suite passed using PostgreSQL.",flush=True)
             fixture="""import os
 os.environ.setdefault('DJANGO_SETTINGS_MODULE','config.settings')

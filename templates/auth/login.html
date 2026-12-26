@@ -11,8 +11,8 @@
     {% csrf_token %}
     <input type="hidden" name="focus_field" value="{{ focus_field|default:'password' }}">
     <div class="field">
-      <label for="email">{% translate 'E-Mail-Adresse' %}</label>
-      <input type="email" id="email" name="email" value="{{ entered.email }}" autocomplete="username" maxlength="254" placeholder="you@example.org" {% if focus_field == 'email' %}autofocus aria-describedby="login-error" {% endif %}required>
+      <label for="email">{% translate 'Benutzername oder E-Mail-Adresse' %}</label>
+      <input type="text" id="email" name="email" value="{{ entered.email }}" autocomplete="username" maxlength="254"  {% if focus_field == 'email' %}autofocus aria-describedby="login-error" {% endif %}required>
     </div>
     <div class="field">
       <label for="password">{% translate 'Passwort' %}</label>
@@ -25,6 +25,11 @@
     <button type="submit" class="button secondary full-width">{% translate 'Mit Passkey anmelden' %}</button>
   </form>
   {% include 'includes/passkey_status.html' %}
+  {% for provider in oauth_providers %}
+  <form method="post" action="{% url 'oauth_login' provider.key %}" class="record-form">
+    {% csrf_token %}<button class="button secondary full-width" type="submit">{% blocktranslate with name=provider.label %}Mit {{ name }} anmelden{% endblocktranslate %}</button>
+  </form>
+  {% endfor %}
   <a class="text-link auth-help" href="{% url 'password_reset' %}">{% translate 'Passwort vergessen?' %}</a>
   <div class="auth-note">{% translate 'Noch kein Zugang? Bitte deine Vereinsadministration um eine persönliche Einladung.' %}</div>
 </section>

@@ -4,7 +4,7 @@
 
 OpenClubManager Redux is a self-hosted club-management application with a manual cash journal, membership dues, document storage and optional integrations. It is an independent AGPL-licensed continuation of [OpenClubManager](https://github.com/AnSieger/OpenClubManager), based on upstream commit `14b1493041c42a48a70af70da8aa30fca9bb3eba`.
 
-**Version 0.1.0-beta.** Test with synthetic data before using real club data. A successful CI run and an independent review are required before production use.
+**Version 0.1.1-beta.** Test with synthetic data before using real club data. A successful CI run and an independent review are required before production use.
 
 ## Funktionen
 
@@ -16,6 +16,7 @@ OpenClubManager Redux is a self-hosted club-management application with a manual
 | Dokumente | Lokale PDF-, PNG- und JPEG-Belege, Zugriff nach Rolle, Finanzbelegverknüpfungen, optionale Übergabe an Paperless-ngx |
 | Organisation | Termine, Aufgaben, Dienstpläne, Protokolle, Beschlüsse, Inventar und Leihgaben, iCal-Dateiexport |
 | Berichte | Jahresbericht als PDF mit Vereinslogo und CSV, manuelle und automatische PDF-Archivierung, Abschluss vergangener Buchungsjahre |
+| Anmeldung | Erstlogin mit verpflichtendem Zugangsdatenwechsel, TOTP-Authenticator, Passkeys und optional GitHub OAuth / OpenID Connect |
 | Komfort | Persönliche Dashboard-Auswahl, Deutsch und Englisch |
 | Integration | REST-API, signierte Webhooks für n8n, privater Telegram-Bot, optionaler MCP-Server. Externe Schreibvorschläge brauchen eine Bestätigung in der Web-App. |
 
@@ -47,14 +48,44 @@ Voraussetzungen: Docker Compose mit Unterstützung für `configs.content`, HTTPS
    ```
 
 5. Pangolin-Ressource einrichten: HTTPS-Domain wie `CLUB_DOMAIN`; Ziel `http://openclubmanager-redux-proxy-1:8080` über das gemeinsame Netzwerk `newt`. Host-Header der Domain beibehalten. Kein veröffentlichter Host-Port für Datenbank oder App. HTTPS endet am vorgeschalteten Proxy; das interne Docker-Netz gilt als vertrauenswürdig.
-6. Ersten Administrator und Verein über den einmaligen Setup-Link anlegen:
+6. **Erstlogin nur in einem privaten, zugriffsbeschränkten Netz durchführen.** Bei einer leeren Datenbank erstellt Redux einmalig den Zugang `admin` / `admin`. Vor allen Vereinsfunktionen müssen Benutzername, Passwort (mindestens 12 Zeichen), E-Mail-Adresse und Vereinsname festgelegt werden. Danach unter „Mein Konto“ TOTP oder einen Passkey einrichten. Erst nach Einrichtung der MFA die öffentliche Pangolin-Ressource freigeben. Andere Sitzungen mit dem Standardpasswort werden ungültig. Bestehende Konten und Vereine werden nie überschrieben.
+
+   **Sicherere Alternative für öffentlich erreichbare Erstinstallationen:** Vor dem allerersten Start `REDUX_BOOTSTRAP_ADMIN=0` in `.env` setzen. Dann wie bisher den einmaligen Setup-Link über die Serverkonsole erzeugen:
 
    ```bash
    docker compose exec app python manage.py prepare_installation \
      --email admin@example.org --club "Mein Verein" --name "Administration"
    ```
 
-   Den ausgegebenen Link privat öffnen. Passwort und anschließend Passkey oder TOTP einrichten. Schreibende Verwaltungsrollen benötigen in Produktion MFA. Einladungen richten sich an Verwaltungsnutzer, nicht an normale Vereinsmitglieder.
+   Den Link privat öffnen und anschließend MFA einrichten. Die Einstellung wirkt nur vor dem Erstellen des Standardkontos; sie löscht keine existierenden Konten. Einladungen richten sich an Verwaltungsnutzer, nicht an normale Vereinsmitglieder.
+
+### Anmeldung und Mehrfaktor-Authentifizierung
+
+- **TOTP:** In „Mein Konto“ das aktuelle Passwort eingeben, QR-Code mit einer Authenticator-App scannen und den sechsstelligen Code bestätigen. Bei künftigen Passwort- oder OAuth-Anmeldungen ist ein frischer Code erforderlich.
+- **Passkeys:** Unter „Mein Konto“ einen Passkey oder FIDO2-Sicherheitsschlüssel registrieren. Die App benötigt HTTPS und eine stabile Domain. Passkey-Anmeldung ist eigenständig und passwortlos. Ist ausschließlich ein Passkey eingerichtet, bleibt dieser der Anmeldeweg; für Passwort- oder OAuth-Anmeldung zusätzlich TOTP einrichten. Für Verwaltungsrollen setzt die OAuth-Verknüpfung und -Anmeldung eine aktive Authenticator-App voraus.
+- Verwaltungsrollen müssen in Produktion einen lokalen Sicherheitsfaktor eingerichtet haben. Bei Verlust aller Faktoren muss der Serverbetreiber nach Identitätsprüfung `docker compose exec app python manage.py reset_mfa --email NAME_ODER_EMAIL` ausführen. Dies entfernt TOTP und Passkeys und beendet bestehende Sitzungen. Danach MFA erneut einrichten.
+
+### Optional: GitHub OAuth oder eigener OpenID-Connect-Anbieter
+
+Externe Anmeldung ist standardmäßig deaktiviert. Verwende ausdrücklich vertrauenswürdige Anbieter. OAuth legt keine Konten an und ordnet sie nicht anhand einer E-Mail-Adresse oder externer Rollen zu. Die Vereinsberechtigungen bleiben ausschließlich lokal. Anbieter-Zugangstokens werden nicht gespeichert.
+
+**GitHub:** In GitHub unter Settings → Developer settings → OAuth Apps eine OAuth-App erstellen. Homepage URL `https://DEINE.DOMAIN`, Authorization callback URL `https://DEINE.DOMAIN/anmelden/oauth/github/callback/`. Client-ID und Client-Secret in der privaten `.env` eintragen:
+
+```dotenv
+REDUX_GITHUB_CLIENT_ID=
+REDUX_GITHUB_CLIENT_SECRET=
+```
+
+**Self-hosted (OpenID Connect, z. B. Authentik oder Keycloak):** Einen vertraulichen Client mit Authorization Code Flow, S256-PKCE, Redirect-URI `https://DEINE.DOMAIN/anmelden/oauth/oidc/callback/` und dem Scope `openid` konfigurieren. Der Anbieter muss HTTPS, Discovery unter `/.well-known/openid-configuration`, signierte ID-Tokens und einen HTTPS-JWKS-Endpunkt bereitstellen. Issuer einschließlich ggf. abschließendem Slash exakt übernehmen:
+
+```dotenv
+REDUX_OIDC_ISSUER=https://sso.example.org/realms/verein
+REDUX_OIDC_CLIENT_ID=
+REDUX_OIDC_CLIENT_SECRET=
+REDUX_OIDC_TOKEN_AUTH_METHOD=client_secret_basic
+```
+
+Falls der Anbieter Client-Authentifizierung im POST-Body voraussetzt, `client_secret_post` statt `client_secret_basic` setzen. Die App muss Discovery, Token- und JWKS-Endpunkte direkt über HTTPS erreichen können; HTTP-Weiterleitungen werden nicht unterstützt. Der Authorization-Endpunkt muss denselben HTTPS-Origin wie der Issuer verwenden. Beide Provider können parallel aktiviert werden. Nach Anpassung `docker compose up -d` ausführen. „Mein Konto“ öffnen, den gewünschten Provider verbinden und die lokale Passwort-/MFA-Bestätigung durchführen. Erst danach funktioniert der entsprechende Login-Button. Das Entfernen der Verknüpfung widerruft auch Sitzungen, die über diese Identität begonnen wurden. Die OAuth-Kontoanmeldung ist unabhängig vom statischen MCP-Bearer-Token.
 
 Die PostgreSQL-Daten und lokalen Belege liegen in getrennten Docker-Volumes. Redux läuft als UID/GID 10001, nicht als Root. Named Volumes vermeiden die üblichen TrueNAS-ACL-Probleme. Wer Belege als Host-Pfad mountet, muss **nur das dedizierte Redux-Dataset** für UID/GID 10001 beschreibbar machen. Keine Rechtevergabe an übergeordnete Datensätze, kein `chmod 777`.
 

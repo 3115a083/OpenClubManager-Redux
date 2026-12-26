@@ -126,3 +126,38 @@ for url in (REDUX_WEBHOOK_URL,REDUX_PAPERLESS_URL):
             raise ImproperlyConfigured("Invalid Redux integration URL.")
 if REDUX_WEBHOOK_URL and len(REDUX_WEBHOOK_SECRET)<32:
     raise ImproperlyConfigured("Set a webhook signing secret with at least 32 characters.")
+
+# Default credentials are enabled by the Redux Compose file only.
+REDUX_BOOTSTRAP_ADMIN = os.environ.get("REDUX_BOOTSTRAP_ADMIN", "0") == "1"
+
+# Register explicitly configured identity providers. Never derive URLs from a request Host.
+REDUX_OAUTH_PROVIDERS = {}
+REDUX_OAUTH_ORIGIN = os.environ.get('REDUX_OAUTH_ORIGIN', '').rstrip('/')
+
+
+def _oauth_https(value, origin=False):
+    try:
+        parsed = urlsplit(value)
+        port = parsed.port  # reject invalid ports
+        if port is not None and not 1 <= port <= 65535:
+            return False
+        return (parsed.scheme == 'https' and bool(parsed.hostname) and not parsed.username and not parsed.password
+                and parsed.netloc.isascii() and not any(ch in parsed.netloc for ch in " ;'\"\\")
+                and not any(ord(ch) < 33 or ord(ch) == 127 for ch in value)
+                and not parsed.query and not parsed.fragment and (not origin or not parsed.path))
+    except (TypeError, ValueError):
+        return False
+
+
+for _provider, _prefix in (('github', 'GITHUB'), ('oidc', 'OIDC')):
+    _id = os.environ.get(f'REDUX_{_prefix}_CLIENT_ID', '')
+    _secret = os.environ.get(f'REDUX_{_prefix}_CLIENT_SECRET', '')
+    _issuer = 'https://github.com' if _provider == 'github' else os.environ.get('REDUX_OIDC_ISSUER', '')
+    if _id or _secret or (_provider == 'oidc' and _issuer):
+        if not _id or not _secret or not _oauth_https(_issuer) or len(_issuer) > 512 or not _oauth_https(REDUX_OAUTH_ORIGIN, origin=True):
+            raise ImproperlyConfigured('OAuth requires a complete provider configuration and fixed HTTPS origin.')
+        _auth = os.environ.get('REDUX_OIDC_TOKEN_AUTH_METHOD', 'client_secret_basic')
+        if _provider == 'oidc' and _auth not in ('client_secret_basic', 'client_secret_post'):
+            raise ImproperlyConfigured('Unsupported OIDC token endpoint authentication method.')
+        REDUX_OAUTH_PROVIDERS[_provider] = {'client_id': _id, 'client_secret': _secret, 'issuer': _issuer,
+                                           'token_auth_method': _auth if _provider == 'oidc' else 'client_secret_post'}

@@ -417,3 +417,28 @@ class PasskeyChallenge(models.Model):
     origin = models.CharField(max_length=300)
     state = models.JSONField()
     expires_at = models.DateTimeField(db_index=True)
+
+
+class FirstLoginRequired(models.Model):
+    """Persistent gate for the one-time default administrator account."""
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, primary_key=True)
+    completed_at = models.DateTimeField(null=True)
+
+
+class OAuthIdentity(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='oauth_identities')
+    provider = models.CharField(max_length=16)
+    issuer = models.CharField(max_length=512)
+    subject = models.CharField(max_length=255)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['provider', 'issuer', 'subject'], name='unique_oauth_subject'),
+            models.UniqueConstraint(fields=['user', 'provider'], name='unique_user_oauth_provider'),
+        ]
+
+
+class OAuthAttempt(models.Model):
+    state_hash = models.CharField(max_length=64, primary_key=True)
+    expires_at = models.DateTimeField(db_index=True)

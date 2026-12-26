@@ -5,15 +5,22 @@ from club import views
 from club import finance_views
 from club import bank_views
 from club import passkey_views
+from club.first_login import first_login
+from club import oauth
 from club.installation import installation
 
 urlpatterns = [
     path("", include("ledger.urls")),
+    path('erstlogin/', first_login, name='first_login'),
     path('einrichten/', installation, name='installation'),
     path('sprache/', change_language, name='set_language'),
     path('', views.dashboard, name='dashboard'),
     path('healthz/', views.health, name='health'),
     path('anmelden/', views.signin, name='login'),
+    path('anmelden/oauth/<str:provider>/start/', oauth.oauth_login, name='oauth_login'),
+    path('anmelden/oauth/<str:provider>/callback/', oauth.oauth_callback, name='oauth_callback'),
+    path('konto/oauth/<str:provider>/verbinden/', oauth.oauth_link, name='oauth_link'),
+    path('konto/oauth/<int:pk>/entfernen/', oauth.oauth_unlink, name='oauth_unlink'),
     path('anmelden/code/', views.signin_otp, name='login_otp'),
     path('anmelden/passkey/start/', passkey_views.passkey_login_begin, name='passkey_login_begin'),
     path('anmelden/passkey/bestaetigen/', passkey_views.passkey_login_finish, name='passkey_login_finish'),

@@ -1,0 +1,27 @@
+{% load i18n %}
+{% if oauth_available or oauth_identities %}
+<section class="panel detail-panel">
+  <h2>{% translate 'Externe Anmeldung' %}</h2>
+  <p>{% translate 'Verknüpfe ein bestehendes Konto mit einem Anmeldeanbieter. Deine lokalen Sicherheitsfaktoren bleiben erforderlich.' %}</p>
+  {% for identity in oauth_identities %}
+    <details><summary>{% if identity.provider == 'github' %}GitHub{% else %}OpenID Connect{% endif %} · {% translate 'Aktiv' %}</summary>
+      <form class="record-form" method="post" action="{% url 'oauth_unlink' identity.pk %}">{% csrf_token %}
+        {% include 'includes/passkey_confirmation.html' with field_id=identity.pk|stringformat:"s"|add:"-oauth" %}
+        <button class="button danger">{% translate 'Verknüpfung entfernen' %}</button>
+      </form>
+    </details>
+  {% endfor %}
+  {% if not mfa.enabled and mfa_required or not mfa.enabled and passkeys %}
+    <p>{% translate 'Richte für die externe Anmeldung zuerst eine Authenticator-App ein.' %}</p>
+  {% else %}
+    {% for provider in oauth_available %}
+      <details><summary>{% blocktranslate with name=provider.label %}Mit {{ name }} verbinden{% endblocktranslate %}</summary>
+        <form class="record-form" method="post" action="{% url 'oauth_link' provider.key %}">{% csrf_token %}
+          {% include 'includes/passkey_confirmation.html' with field_id=provider.key %}
+          <button class="button primary">{% translate 'Verbinden' %}</button>
+        </form>
+      </details>
+    {% endfor %}
+  {% endif %}
+</section>
+{% endif %}

@@ -22,3 +22,9 @@ PyMuPDF==1.28.2
 sqlparse==0.6.1
 typing_extensions==4.16.0
 whitenoise==6.12.0
+Authlib==1.10.0
+joserfc==1.8.0
+requests==2.34.2
+urllib3==2.8.1
+certifi==2026.11.20
+idna==3.22

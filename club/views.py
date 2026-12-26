@@ -67,16 +67,34 @@ def health(request):
         return JsonResponse({'status': 'unavailable'}, status=503)
     return JsonResponse({'status': 'ok'})
 
-def _finish_password_login(request, user, *, verified_totp):
+def _finish_password_login(request, user, *, verified_totp, oauth_identity_id=None):
     request.session.pop('pending_totp', None)
     login(request, user, backend='club.auth.EmailBackend')
     request.session['login_time'] = int(time.time())
     request.session['mfa_verified'] = verified_totp
+    if oauth_identity_id:
+        request.session['oauth_identity_id'] = oauth_identity_id
+    else:
+        request.session.pop('oauth_identity_id', None)
     factor = TwoFactor.objects.filter(user=user,enabled=True).first() if verified_totp else None
     request.session['mfa_generation'] = str(factor.generation) if factor else ''
     clear_throttle('login-email', user.get_username())
     audit(request, gettext_noop('Anmeldung'))
-    return redirect('dashboard')
+    return redirect('first_login' if FirstLoginRequired.objects.filter(user=user, completed_at__isnull=True).exists() else 'dashboard')
+
+
+def begin_primary_login(request, user, oauth_identity_id=None):
+    factor_id = TwoFactor.objects.filter(user=user, enabled=True).values_list('pk', flat=True).first()
+    if factor_id is not None:
+        request.session.cycle_key()
+        request.session['pending_totp'] = {
+            'user_id': user.pk, 'factor_id': factor_id, 'auth_hash': user.get_session_auth_hash(),
+            'expires_at': int(time.time()) + 300, 'oauth_identity_id': oauth_identity_id,
+        }
+        return redirect('login_otp')
+    if not user.passkeys.exists():
+        return _finish_password_login(request, user, verified_totp=False, oauth_identity_id=oauth_identity_id)
+    return None
 
 
 @sensitive_post_parameters('password')
@@ -85,6 +103,8 @@ def signin(request):
     if request.user.is_authenticated: return redirect('dashboard')
     # Returning to the password form starts a fresh attempt, including account switches.
     request.session.pop('pending_totp', None)
+    from .oauth import _clear_flow
+    _clear_flow(request)
     error = ''
     focus_field = None
     # Keep failed input only in this response, never in the session or audit log.
@@ -94,27 +114,24 @@ def signin(request):
         focus_field = 'email' if request.POST.get('focus_field') == 'email' else 'password'
         email = request.POST.get('email', '').strip().lower()[:254]
         blocked_ip = throttle('login-ip', request.META.get('REMOTE_ADDR', ''), limit=60)
-        blocked_account = False if blocked_ip else throttle('login-email', email)
+        from .auth import find_login_user
+        candidate = None if blocked_ip else find_login_user(email)
+        blocked_account = False if blocked_ip else throttle('login-email', candidate.get_username() if candidate else email)
         if blocked_account or blocked_ip:
             error = gettext_lazy('Zu viele Anmeldeversuche. Bitte versuche es in 15 Minuten erneut.')
         else:
-            user = authenticate(request, username=email, password=request.POST.get('password', '')[:128])
+            password = request.POST.get('password', '')
+            user = authenticate(request, username=email, password=password) if len(password) <= 128 else None
             if user is not None:
-                factor_id = TwoFactor.objects.filter(user=user, enabled=True).values_list('pk', flat=True).first()
-                if factor_id is not None:
-                    request.session.cycle_key()
-                    request.session['pending_totp'] = {
-                        'user_id': user.pk, 'factor_id': factor_id, 'auth_hash': user.get_session_auth_hash(),
-                        'expires_at': int(time.time()) + 300,
-                    }
-                    return redirect('login_otp')
-                if not user.passkeys.exists():
-                    return _finish_password_login(request, user, verified_totp=False)
+                response = begin_primary_login(request, user)
+                if response is not None:
+                    return response
                 error = gettext_lazy('Verwende für dieses Konto die Anmeldung mit Passkey.')
             else:
-                error = gettext_lazy('Anmeldung fehlgeschlagen. Prüfe E-Mail und Passwort.')
+                error = gettext_lazy('Anmeldung fehlgeschlagen. Prüfe Benutzername und Passwort.')
             audit(request, gettext_noop('Anmeldung fehlgeschlagen'))
-    return render(request, 'auth/login.html', {'error': error, 'entered': entered, 'focus_field': focus_field})
+    from .oauth import providers
+    return render(request, 'auth/login.html', {'error': error, 'entered': entered, 'focus_field': focus_field, 'oauth_providers': providers()})
 
 
 @sensitive_post_parameters('otp')
@@ -132,7 +149,10 @@ def signin_otp(request):
     if request.method == 'POST':
         users = users.select_for_update()
     user = users.first()
-    if (user is None or time.time() >= pending['expires_at']
+    from .oauth import identity_enabled
+    oauth_id = pending.get('oauth_identity_id')
+    if (user is None or (oauth_id and not identity_enabled(oauth_id, user))
+            or time.time() >= pending['expires_at']
             or not secrets.compare_digest(pending['auth_hash'], user.get_session_auth_hash())):
         request.session.pop('pending_totp')
         messages.error(request, gettext_lazy('Die Anmeldung ist abgelaufen. Bitte gib E-Mail und Passwort erneut ein.'))
@@ -146,7 +166,7 @@ def signin_otp(request):
             return redirect('login')
         if verify_totp(user, request.POST.get('otp', '').strip()):
             clear_throttle('login-otp', str(user.pk))
-            return _finish_password_login(request, user, verified_totp=True)
+            return _finish_password_login(request, user, verified_totp=True, oauth_identity_id=oauth_id)
         audit(request, gettext_noop('Anmeldung fehlgeschlagen'))
         error = gettext_lazy('Der Authenticator-Code ist ungültig. Bitte verwende einen neuen Code.')
     return render(request, 'auth/login_otp.html', {'error': error})
@@ -174,7 +194,7 @@ def signup(request):
                 if not invite: form.add_error(None, gettext_lazy('Diese Einladung ist ungültig, abgelaufen oder wurde bereits verwendet.'))
                 else:
                     User = get_user_model()
-                    user = User.objects.filter(username=invite.email.lower()).first()
+                    user = User.objects.filter(Q(username=invite.email.lower()) | Q(email__iexact=invite.email)).first()
                     if user:
                         if not request.user.is_authenticated or request.user.pk != user.pk:
                             form.add_error(None, gettext_lazy('Für diese E-Mail besteht bereits ein Konto. Melde dich zuerst an und öffne die Einladung erneut.'))
@@ -547,9 +567,13 @@ def _account(request):
                 audit(request, gettext_noop('Zwei-Faktor-Anmeldung deaktiviert'))
                 return redirect('account')
             else: messages.error(request, gettext_lazy('Passwort oder Code ungültig.'))
+    from .oauth import providers
+    identities = list(request.user.oauth_identities.all())
+    connected = {identity.provider for identity in identities}
+    oauth_available = [provider for provider in providers() if provider['key'] not in connected]
     secret = cipher().decrypt(bytes(mfa.secret)).decode() if mfa and not mfa.enabled else None
     provision_uri = pyotp.TOTP(secret).provisioning_uri(request.user.email, issuer_name='OpenClubManager') if secret else None
-    return render(request, 'club/account.html', {'title': gettext_lazy('Mein Konto'), 'active': 'account', 'mfa': mfa, 'mfa_secret': secret, 'provision_uri': provision_uri, 'password_form': password_form, 'passkeys': passkeys, 'recent_passkey': fresh_key, 'mfa_required': settings.REQUIRE_PRIVILEGED_MFA and Access.objects.filter(user=request.user).exclude(role='member').exists(), 'profiles': own_members(request) if request.club else []})
+    return render(request, 'club/account.html', {'title': gettext_lazy('Mein Konto'), 'active': 'account', 'mfa': mfa, 'mfa_secret': secret, 'provision_uri': provision_uri, 'password_form': password_form, 'passkeys': passkeys, 'recent_passkey': fresh_key, 'mfa_required': settings.REQUIRE_PRIVILEGED_MFA and Access.objects.filter(user=request.user).exclude(role='member').exists(), 'profiles': own_members(request) if request.club else [], 'oauth_available': oauth_available, 'oauth_identities': identities})
 
 @login_required
 def mfa_qr(request):

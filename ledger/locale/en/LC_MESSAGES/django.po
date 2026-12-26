@@ -524,3 +524,83 @@ msgstr "The interval of a used tariff cannot be changed."
 
 msgid "Beitragszuweisungen dürfen sich nicht überschneiden."
 msgstr "Contribution assignments must not overlap."
+
+msgid "Benutzername oder E-Mail-Adresse"
+msgstr "Username or email address"
+
+msgid "Anmeldung fehlgeschlagen. Prüfe Benutzername und Passwort."
+msgstr "Sign-in failed. Check your username and password."
+
+msgid "Benutzername"
+msgstr "Username"
+
+msgid "Erstzugang einrichten"
+msgstr "Set up your initial account"
+
+msgid ""
+"Ändere Benutzername und Passwort, bevor du Vereinsdaten verwalten kannst."
+msgstr "Change your username and password before managing club data."
+
+msgid ""
+"Wähle einen neuen Benutzernamen aus Buchstaben, Zahlen, Punkten, "
+"Unterstrichen oder Bindestrichen."
+msgstr ""
+"Choose a new username using letters, numbers, periods, underscores or "
+"hyphens."
+
+msgid "Dieser Benutzername ist bereits vergeben."
+msgstr "This username is already taken."
+
+msgid "Diese E-Mail-Adresse ist bereits vergeben."
+msgstr "This email address is already in use."
+
+msgid "Erstzugang eingerichtet"
+msgstr "Initial account set up"
+
+msgid "Zugang speichern"
+msgstr "Save account"
+
+msgid "OAuth-Anmeldung oder Verknüpfung fehlgeschlagen."
+msgstr "OAuth sign-in or account linking failed."
+
+msgid "Richte zuerst eine Zwei-Faktor-Anmeldung ein."
+msgstr "Set up two-factor authentication first."
+
+msgid "OAuth-Konto verknüpft"
+msgstr "OAuth account linked"
+
+msgid "OAuth-Konto verknüpft."
+msgstr "OAuth account linked."
+
+msgid "OAuth-Verknüpfung entfernt"
+msgstr "OAuth account unlinked"
+
+msgid "OAuth-Verknüpfung entfernt."
+msgstr "OAuth account unlinked."
+
+msgid "Externe Anmeldung"
+msgstr "External sign-in"
+
+msgid ""
+"Verknüpfe ein bestehendes Konto mit einem Anmeldeanbieter. Deine lokalen "
+"Sicherheitsfaktoren bleiben erforderlich."
+msgstr ""
+"Link your existing account to an identity provider. Your local security "
+"factors remain required."
+
+msgid "Verknüpfung entfernen"
+msgstr "Unlink account"
+
+#, python-format
+msgid "Mit %(name)s anmelden"
+msgstr "Sign in with %(name)s"
+
+#, python-format
+msgid "Mit %(name)s verbinden"
+msgstr "Connect %(name)s"
+
+msgid "Verbinden"
+msgstr "Connect"
+
+msgid "Richte für die externe Anmeldung zuerst eine Authenticator-App ein."
+msgstr "Set up an authenticator app before using external sign-in."

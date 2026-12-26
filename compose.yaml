@@ -38,7 +38,7 @@ services:
 
   app:
     <<: *runtime
-    image: ${REDUX_IMAGE:-ghcr.io/3115a083/openclubmanager-redux:0.1.0-beta}
+    image: ${REDUX_IMAGE:-ghcr.io/3115a083/openclubmanager-redux:0.1.1-beta}
     environment: &app_env
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY}
       DJANGO_DEBUG: "0"
@@ -50,6 +50,14 @@ services:
       POSTGRES_USER: openclubmanager
       POSTGRES_PASSWORD: ${REDUX_DB_PASSWORD}
       REQUIRE_PRIVILEGED_MFA: "1"
+      REDUX_BOOTSTRAP_ADMIN: ${REDUX_BOOTSTRAP_ADMIN:-1}
+      REDUX_OAUTH_ORIGIN: https://${CLUB_DOMAIN}
+      REDUX_GITHUB_CLIENT_ID: ${REDUX_GITHUB_CLIENT_ID:-}
+      REDUX_GITHUB_CLIENT_SECRET: ${REDUX_GITHUB_CLIENT_SECRET:-}
+      REDUX_OIDC_ISSUER: ${REDUX_OIDC_ISSUER:-}
+      REDUX_OIDC_CLIENT_ID: ${REDUX_OIDC_CLIENT_ID:-}
+      REDUX_OIDC_CLIENT_SECRET: ${REDUX_OIDC_CLIENT_SECRET:-}
+      REDUX_OIDC_TOKEN_AUTH_METHOD: ${REDUX_OIDC_TOKEN_AUTH_METHOD:-client_secret_basic}
       REDUX_RECEIPT_ROOT: /data/receipts
       REDUX_API_ENABLED: ${REDUX_API_ENABLED:-0}
       REDUX_AUTO_REPORT: ${REDUX_AUTO_REPORT:-1}
@@ -80,9 +88,15 @@ services:
 
   worker:
     <<: *runtime
-    image: ${REDUX_IMAGE:-ghcr.io/3115a083/openclubmanager-redux:0.1.0-beta}
+    image: ${REDUX_IMAGE:-ghcr.io/3115a083/openclubmanager-redux:0.1.1-beta}
     command: [python, manage.py, redux_worker, --watch]
-    environment: *app_env
+    environment:
+      <<: *app_env
+      REDUX_GITHUB_CLIENT_ID: ""
+      REDUX_GITHUB_CLIENT_SECRET: ""
+      REDUX_OIDC_ISSUER: ""
+      REDUX_OIDC_CLIENT_ID: ""
+      REDUX_OIDC_CLIENT_SECRET: ""
     volumes: [receipts:/data/receipts]
     networks: [backend, app_egress]
     depends_on:
@@ -138,7 +152,7 @@ services:
   telegram:
     <<: *runtime
     profiles: [telegram]
-    image: ${REDUX_IMAGE:-ghcr.io/3115a083/openclubmanager-redux:0.1.0-beta}
+    image: ${REDUX_IMAGE:-ghcr.io/3115a083/openclubmanager-redux:0.1.1-beta}
     command: [python, -m, integrations.telegram]
     environment:
       CLUB_DOMAIN: ${CLUB_DOMAIN}
@@ -154,7 +168,7 @@ services:
   mcp:
     <<: *runtime
     profiles: [mcp]
-    image: ${REDUX_MCP_IMAGE:-ghcr.io/3115a083/openclubmanager-redux-mcp:0.1.0-beta}
+    image: ${REDUX_MCP_IMAGE:-ghcr.io/3115a083/openclubmanager-redux-mcp:0.1.1-beta}
     command: [python, -m, integrations.mcp_server]
     environment:
       CLUB_DOMAIN: ${CLUB_DOMAIN}
