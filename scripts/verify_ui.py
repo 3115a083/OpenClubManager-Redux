@@ -11,7 +11,7 @@ from urllib.request import urlopen
 
 
 def main():
-    from playwright.sync_api import sync_playwright
+    from playwright.sync_api import sync_playwright, expect
     root = Path(__file__).resolve().parents[1]
     with tempfile.TemporaryDirectory(prefix='redux-ui-') as tmp:
         tmp = Path(tmp)
@@ -64,12 +64,17 @@ def main():
                     tab.wait_for_url(base+'/')
                 login(page)
                 page.locator('#menu-button').click()
-                assert page.locator('#menu-close').is_visible()
+                expect(page.locator('#menu-button')).to_have_attribute('aria-expanded','true')
+                try:
+                    expect(page.locator('#menu-close')).to_be_visible(timeout=3000)
+                except AssertionError:
+                    print('Menu diagnostics:',page.evaluate("({width:innerWidth,sidebar:getComputedStyle(document.getElementById('sidebar')).visibility,close:getComputedStyle(document.getElementById('menu-close')).display,open:document.getElementById('sidebar').className})"),errors)
+                    raise
                 page.mouse.click(375,200)
-                assert page.locator('#menu-button').get_attribute('aria-expanded')=='false'
+                expect(page.locator('#menu-button')).to_have_attribute('aria-expanded','false')
                 page.locator('#menu-button').click()
                 page.keyboard.press('Escape')
-                assert page.locator('#menu-button').get_attribute('aria-expanded')=='false'
+                expect(page.locator('#menu-button')).to_have_attribute('aria-expanded','false')
                 page.goto(base+'/mitglieder/')
                 assert page.locator('.search-input input').evaluate('(el)=>parseFloat(getComputedStyle(el).paddingInlineStart)')>=40
                 page.get_by_role('link',name='Mitglied anlegen').click()
@@ -88,6 +93,7 @@ def main():
                 assert page.locator('html').get_attribute('data-theme')=='dark'
                 for path in ['/','/finanzen/','/mitglieder/','/dokumente/','/app-einstellungen/','/konto/','/finanzen/buchen/?kind=expense']:
                     page.goto(base+path)
+                    page.wait_for_load_state('networkidle')
                     sizes=page.evaluate('({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth})')
                     assert sizes['scroll']<=sizes['width']+1,(path,sizes)
                 page.goto(base+'/')

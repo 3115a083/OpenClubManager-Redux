@@ -92,7 +92,7 @@
     .main-shell { width:100%; max-width:100%; margin:0; }
     .topbar { height:calc(56px + env(safe-area-inset-top)); padding-top:env(safe-area-inset-top); }
     .sidebar { display:flex; visibility:hidden; transform:translateX(var(--drawer-offset,-100%)); width:min(300px,88vw); padding:calc(12px + env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom)); z-index:40; box-shadow:none; transition:transform .18s ease,visibility .18s; }
-    .sidebar.is-open { visibility:visible; transform:none; box-shadow:0 0 35px #0005; }
+    .sidebar.is-open { visibility:visible; transform:none; box-shadow:0 0 35px #0005; transition:transform .18s ease; }
     .sidebar-close { display:inline-flex; margin:0; padding:0; align-self:center; font-size:1.6rem; line-height:1; flex:0 0 44px; }
     .menu-backdrop:not([hidden]) { display:block; position:fixed; inset:0; z-index:35; background:#0008; }
     body.menu-open { overflow:hidden; }
