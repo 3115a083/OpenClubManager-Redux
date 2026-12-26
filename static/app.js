@@ -18,23 +18,33 @@ document.querySelectorAll('.language-switch select[name="language"]').forEach(se
 });
 const menu = document.getElementById('menu-button');
 const closeMenu = document.getElementById('menu-close');
-function hideMenu() {
+const sidebar = document.getElementById('sidebar');
+const backdrop = document.getElementById('menu-backdrop');
+const mainShell = document.getElementById('main-shell');
+const mobile = window.matchMedia('(max-width: 760px)');
+function setMenu(open, restoreFocus = true) {
   if (!menu) return;
-  menu.setAttribute('aria-expanded', 'false');
-  document.getElementById('sidebar').classList.remove('is-open');
-  menu.focus();
-}
-if (closeMenu) closeMenu.addEventListener('click', hideMenu);
-if (menu) menu.addEventListener('click', () => {
-  const open = menu.getAttribute('aria-expanded') !== 'true';
+  open = open && mobile.matches;
   menu.setAttribute('aria-expanded', String(open));
-  document.getElementById('sidebar').classList.toggle('is-open', open);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu) {
-    hideMenu();
-  }
-});
+  sidebar.classList.toggle('is-open', open);
+  sidebar.inert = mobile.matches && !open;
+  backdrop.hidden = !open;
+  mainShell.inert = open;
+  document.body.classList.toggle('menu-open', open);
+  if (open) closeMenu.focus();
+  else if (restoreFocus && mobile.matches) menu.focus();
+}
+if (menu) {
+  setMenu(false, false);
+  menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  closeMenu.addEventListener('click', () => setMenu(false));
+  backdrop.addEventListener('click', () => setMenu(false));
+  mobile.addEventListener('change', () => setMenu(false, false));
+  sidebar.querySelectorAll('a[href]').forEach(link => link.addEventListener('click', () => setMenu(false, false)));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') setMenu(false);
+  });
+}
 document.querySelectorAll('[data-copy]').forEach(button => {
   button.addEventListener('click', async () => {
     const input = document.getElementById(button.dataset.copy);
@@ -51,7 +61,10 @@ if (token && window.location.hash.length > 1) {
   token.value = window.location.hash.slice(1);
   history.replaceState(null, '', window.location.pathname);
 }
-// Deliberately no service worker: confidential views are never cached offline.
+// Network-only PWA. No club data, responses or credentials enter CacheStorage.
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register('/sw.js', {scope: '/'}).catch(() => {});
+}
 document.querySelectorAll('[data-select-contributions]').forEach(button => {
   button.addEventListener('click', () => {
     document.querySelectorAll('input[name="payments"]:not(:disabled)').forEach(input => {

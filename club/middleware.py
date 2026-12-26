@@ -10,6 +10,8 @@ class SecurityMiddleware:
     def __call__(self, request):
         request.club = None
         request.role = None
+        if request.path == '/sw.js':
+            return self.secure_response(request, self.get_response(request))
         if request.user.is_authenticated:
             now = int(timezone.now().timestamp())
             if now - request.session.get('last_activity', now) > 1800 or now - request.session.get('login_time', now) > 28800:

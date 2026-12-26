@@ -20,6 +20,7 @@
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]').content =
       theme === 'dark' ? '#11151e' : '#f5f7fb';
+    document.querySelectorAll('[data-theme-choice]').forEach(select => { select.value = preference || 'auto'; });
     document.querySelectorAll('[data-theme-toggle]').forEach(button => {
       button.setAttribute('aria-pressed', String(theme === 'dark'));
       button.title = theme === 'dark' ? button.dataset.labelLight : button.dataset.labelDark;
@@ -42,6 +43,16 @@
         preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         // Only this display preference is stored, never account or club data.
         try { localStorage.setItem(key, preference); } catch { /* Private storage may be unavailable. */ }
+        apply();
+      });
+    });
+    document.querySelectorAll('[data-theme-choice]').forEach(select => {
+      select.addEventListener('change', () => {
+        preference = ['light', 'dark'].includes(select.value) ? select.value : null;
+        try {
+          if (preference) localStorage.setItem(key, preference);
+          else localStorage.removeItem(key);
+        } catch { /* Private storage may be unavailable. */ }
         apply();
       });
     });

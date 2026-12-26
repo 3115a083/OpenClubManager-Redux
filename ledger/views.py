@@ -88,6 +88,8 @@ def generate_view(request):
 def booking(request):
     allowed(request,FINANCE)
     initial={"kind":"payment","date":timezone.localdate(),"request_id":uuid.uuid4()} if request.GET.get("demand") else {"date":timezone.localdate(),"request_id":uuid.uuid4()}
+    if request.GET.get("kind") in ("expense", "income") and not request.GET.get("demand"):
+        initial["kind"] = request.GET["kind"]
     if request.GET.get("demand"):
         d=get_object_or_404(Demand,club=request.club,pk=request.GET["demand"]);initial.update(demands=[d.pk],amount=outstanding(d),text=str(d))
     form=BookingForm(request.POST if request.method=="POST" else None,club=request.club,initial=initial)
@@ -172,7 +174,7 @@ def resource(request,key,pk=None):
 @club_required
 def documents(request):
     allowed(request,ORG|READ_FIN)
-    form=DocumentForm(request.POST if request.method=="POST" else None,request.FILES if request.method=="POST" else None)
+    form=DocumentForm(request.POST if request.method=="POST" else None,request.FILES if request.method=="POST" else None, initial={"financial": request.role in FINANCE})
     if request.method=="POST":
         allowed(request,ORG|FINANCE)
         if form.is_valid():
@@ -320,10 +322,13 @@ def calendar_export(request):
 
 @club_required
 def preferences(request):
-    choices=[("members",_("Mitglieder")),("events",_("Termine")),("tasks",_("Aufgaben")),("finance",_("Finanzen")),("news",_("Vereinsnews"))]
-    instance,_created=Preferences.objects.get_or_create(club=request.club,user=request.user,defaults={"widgets":[x[0] for x in choices]})
+    from club.modules import hidden_modules
+    all_choices=[("members",_("Mitglieder")),("events",_("Termine")),("tasks",_("Aufgaben")),("finance",_("Finanzen")),("news",_("Vereinsnews"))]
+    instance,_created=Preferences.objects.get_or_create(club=request.club,user=request.user,defaults={"widgets":[x[0] for x in all_choices]})
+    choices=[(key,label) for key,label in all_choices if key not in hidden_modules(request.club) and (key != "finance" or request.role in FINANCE)]
+    visible={key for key,label in choices}
     class F(forms.Form):widgets=forms.MultipleChoiceField(choices=choices,widget=forms.CheckboxSelectMultiple,required=False,label=_("Dashboard-Elemente"))
     form=F(request.POST if request.method=="POST" else None,initial={"widgets":instance.widgets})
     if form.is_valid():
-        instance.widgets=form.cleaned_data["widgets"];instance.save();return redirect("dashboard")
+        instance.widgets=form.cleaned_data["widgets"] + [key for key in instance.widgets if key not in visible];instance.save();return redirect("dashboard")
     return render(request,"ledger/form.html",{"title":_("Dashboard anpassen"),"form":form,"back":"dashboard"})

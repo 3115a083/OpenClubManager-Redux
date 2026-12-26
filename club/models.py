@@ -1,5 +1,6 @@
 from django.utils.translation import gettext, gettext_lazy, gettext_noop
 import uuid
+from .modules import default_hidden_modules
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
@@ -9,6 +10,7 @@ class Club(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(gettext_lazy('Vereinsname'), max_length=160)
     city = models.CharField(gettext_lazy('Ort'), max_length=100, blank=True)
+    hidden_modules = models.JSONField(default=default_hidden_modules, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     def __str__(self): return self.name
 
@@ -56,7 +58,7 @@ class Member(Scoped):
     birthday = models.DateField(gettext_lazy('Geburtsdatum'), null=True, blank=True)
     joined = models.DateField(gettext_lazy('Eintrittsdatum'), default=timezone.localdate)
     number = models.CharField(gettext_lazy('Mitgliedsnummer'), max_length=30)
-    status = models.CharField(gettext_lazy('Status'), max_length=20, choices=[('active', gettext_lazy('Aktiv')), ('passive', gettext_lazy('Passiv')), ('left', gettext_lazy('Ausgetreten'))], default='active')
+    status = models.CharField(gettext_lazy('Status'), max_length=20, choices=[('active', gettext_lazy('Aktiv')), ('passive', gettext_lazy('Passiv')), ('left', gettext_lazy('Ehemalig'))], default='active')
     family = models.ForeignKey(Family, on_delete=models.SET_NULL, null=True, blank=True, related_name='members')
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name='member_profiles')
     class Meta:
@@ -442,3 +444,11 @@ class OAuthIdentity(models.Model):
 class OAuthAttempt(models.Model):
     state_hash = models.CharField(max_length=64, primary_key=True)
     expires_at = models.DateTimeField(db_index=True)
+
+
+class RecoveryCode(models.Model):
+    factor = models.ForeignKey(TwoFactor, on_delete=models.CASCADE, related_name='recovery_codes')
+    digest = models.CharField(max_length=64)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['factor', 'digest'], name='unique_recovery_digest')]

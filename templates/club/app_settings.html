@@ -1,0 +1,47 @@
+{% extends 'base.html' %}{% load i18n static %}
+{% block content %}
+<div class="page-heading"><h1>{% translate 'Einstellungen' %}</h1></div>
+<div class="settings-grid app-settings-grid">
+  <section class="panel">
+    <h2>{% translate 'Darstellung' %}</h2>
+    <div class="settings-row"><div><strong>{% translate 'Sprache' %}</strong></div>{% include 'includes/language_switch.html' %}</div>
+    <div class="settings-row"><label for="theme-choice">{% translate 'Farbschema' %}</label><select id="theme-choice" data-theme-choice><option value="auto">{% translate 'Systemeinstellung' %}</option><option value="light">{% translate 'Hell' %}</option><option value="dark">{% translate 'Dunkel' %}</option></select></div>
+    {% if current_club %}<a class="settings-link" href="{% url 'redux_preferences' %}">{% translate 'Dashboard anpassen' %}<span aria-hidden="true">›</span></a>{% endif %}
+  </section>
+  <section class="panel">
+    <h2>{% translate 'Konto und Sicherheit' %}</h2>
+    <a class="settings-link" href="{% url 'account' %}">{% translate 'Passwort, Passkeys, TOTP und OAuth' %}<span aria-hidden="true">›</span></a>
+    <a class="settings-link" href="{% url 'clubs' %}">{% translate 'Meine Vereine' %}<span aria-hidden="true">›</span></a>
+    {% if can_manage_access %}<a class="settings-link" href="{% url 'settings' %}">{% translate 'Verein & Zugänge' %}<span aria-hidden="true">›</span></a>{% endif %}
+  </section>
+  {% if can_manage_access and not legacy_finance %}
+  <section class="panel module-panel">
+    <h2>{% translate 'Sichtbare Module' %}</h2>
+    <p class="muted">{% translate 'Wähle die Bereiche für deinen Verein. Ausgeblendete Module behalten ihre Daten und bleiben über direkte Links erreichbar.' %}</p>
+    <form method="post" class="record-form">{% csrf_token %}
+      <div class="module-grid">
+      {% for key, label in modules %}<label class="module-choice"><input type="checkbox" name="modules" value="{{ key }}" {% if key not in hidden_modules %}checked{% endif %}><span>{{ label }}</span></label>{% endfor %}
+      </div>
+      <button class="button primary">{% translate 'Speichern' %}</button>
+    </form>
+  </section>
+  {% endif %}
+  {% if is_manager and not legacy_finance %}
+  <section class="panel">
+    <h2>{% translate 'Mitgliederdaten' %}</h2>
+    <a class="settings-link" href="{% url 'redux_resource' 'fields' %}">{% translate 'Eigene Mitgliedsfelder' %}<span aria-hidden="true">›</span></a>
+    <a class="settings-link" href="{% url 'redux_resource' 'values' %}">{% translate 'Mitgliedsfeldwerte' %}<span aria-hidden="true">›</span></a>
+  </section>
+  {% endif %}
+  {% if is_finance and not legacy_finance %}
+  <section class="panel">
+    <h2>{% translate 'Finanzeinstellungen' %}</h2>
+    <a class="settings-link" href="{% url 'redux_resource' 'accounts' %}">{% translate 'Konten und Kassen' %}<span aria-hidden="true">›</span></a>
+    <a class="settings-link" href="{% url 'redux_resource' 'categories' %}">{% translate 'Kategorien' %}<span aria-hidden="true">›</span></a>
+    <a class="settings-link" href="{% url 'redux_resource' 'tariffs' %}">{% translate 'Beitragsarten' %}<span aria-hidden="true">›</span></a>
+    {% if redux_api_enabled %}<a class="settings-link" href="/integrationen/">{% translate 'Integrationen' %}<span aria-hidden="true">›</span></a>{% endif %}
+  </section>
+  {% endif %}
+  <section class="panel"><h2>{% translate 'Über die Anwendung' %}</h2><p>OpenClubManager Redux · v{{ app_version }}</p></section>
+</div>
+{% endblock %}

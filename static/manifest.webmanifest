@@ -1,6 +1,7 @@
 {
   "name": "OpenClubManager Redux",
-  "short_name": "OpenClub",
+  "short_name": "OCM Redux",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

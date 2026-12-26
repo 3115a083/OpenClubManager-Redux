@@ -56,6 +56,44 @@ class ScopedForm(forms.ModelForm):
             self.add_error('member', gettext_lazy('Ungültiges Mitglied.'))
         return data
 
+
+class MemberForm(ScopedForm):
+    groups = forms.ModelMultipleChoiceField(label=gettext_lazy('Gruppen'), queryset=Group.objects.none(), required=False)
+
+    class Meta:
+        model = Member
+        fields = ['first_name', 'last_name', 'number', 'status', 'joined', 'email', 'phone', 'address', 'birthday', 'family', 'groups']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        from .modules import hidden_modules
+        hidden = hidden_modules(self.request.club)
+        self.fields['number'].required = False
+        self.fields['number'].help_text = gettext_lazy('Leer lassen für eine automatisch vergebene Mitgliedsnummer.')
+        self.fields['joined'].required = False
+        self.fields['status'].required = False
+        if 'family' in hidden:
+            self.fields.pop('family')
+        if 'groups' in hidden:
+            self.fields.pop('groups')
+        else:
+            self.fields['groups'].queryset = Group.objects.filter(club=self.request.club).order_by('name')
+            if not self.instance._state.adding:
+                self.initial['groups'] = self.instance.groups.all()
+
+    def clean_number(self):
+        number = self.cleaned_data['number'].strip() or (self.instance.number if not self.instance._state.adding else '')
+        if number and Member.objects.filter(club=self.request.club, number=number).exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError(gettext_lazy('Diese Mitgliedsnummer ist bereits vergeben.'))
+        return number
+
+    def clean_joined(self):
+        return self.cleaned_data['joined'] or self.instance.joined or timezone.localdate()
+
+    def clean_status(self):
+        return self.cleaned_data['status'] or self.instance.status or 'active'
+
+
 FORM_FIELDS = {
     'mitglieder': ['first_name', 'last_name', 'number', 'email', 'phone', 'address', 'birthday', 'joined', 'status', 'family'],
     'familien': ['name', 'guardians'], 'gruppen': ['name', 'description', 'leader', 'members'],

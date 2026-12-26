@@ -51,7 +51,14 @@ jobs:
         run: python manage.py test ledger
         env:
           DJANGO_DEBUG: '1'
-      - run: node --test tests/test_sorting.js
+      - run: node --test tests/test_sorting.js tests/test_ui.js
+      - name: Browser smoke tests (synthetic data)
+        run: |
+          pip install playwright==1.62.0
+          if ! command -v google-chrome >/dev/null && ! command -v chromium >/dev/null; then
+            python -m playwright install --with-deps chromium
+          fi
+          python scripts/verify_ui.py
       - run: python manage.py makemigrations --check --dry-run
         env:
           DJANGO_DEBUG: '1'
